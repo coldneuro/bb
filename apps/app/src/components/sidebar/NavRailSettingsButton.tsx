@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@bb/shared-ui/button";
 import { Icon } from "@bb/shared-ui/icon";
@@ -13,11 +14,12 @@ export function NavRailSettingsButton({
   isSettingsActive: boolean;
   settingsRoutePath: string;
 }) {
+  const { t } = useLingui();
   const navigate = useNavigate();
   const settingsShortcut = useAppCommandShortcut("settings.open");
   const label = settingsShortcut
-    ? `Settings (${settingsShortcut.label})`
-    : "Settings";
+    ? t`Settings (${settingsShortcut.label})`
+    : t`Settings`;
   return (
     <Tooltip>
       <TooltipTrigger asChild>

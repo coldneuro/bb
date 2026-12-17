@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro";
 import { useMemo } from "react";
 import { toast } from "sonner";
 import {
@@ -110,7 +111,7 @@ function parentNotificationsAction(
     ? first.parentNotifications
     : null;
   return {
-    label: "Notify parent",
+    label: t`Notify parent`,
     detail: shared === null ? "Mixed" : PARENT_NOTIFICATIONS_LABELS[shared],
     icon: "Megaphone02",
     choices: {
@@ -181,7 +182,7 @@ export default definePluginApp((app) => {
       const environment = thread.environment;
       if (!isCompact || !acceptsNewThreads(environment)) return null;
       return {
-        label: "New thread in environment",
+        label: t`New thread in environment`,
         icon: "MessageSquarePlus",
         run: () =>
           navigate.toCompose({
@@ -203,7 +204,7 @@ export default definePluginApp((app) => {
     title: "Copy link",
     icon: "Copy",
     item: ({ thread, navigate }) => ({
-      label: "Copy link",
+      label: t`Copy link`,
       icon: "Copy",
       run: async () => {
         const url = new URL(
@@ -225,7 +226,7 @@ export default definePluginApp((app) => {
     title: "Mark read / unread",
     icon: "MailOpen",
     item: ({ thread, sdk }) => ({
-      label: thread.isUnread ? "Mark read" : "Mark unread",
+      label: thread.isUnread ? t`Mark read` : t`Mark unread`,
       icon: thread.isUnread ? "MailOpen" : "Mail",
       run: async () => {
         try {
@@ -247,7 +248,7 @@ export default definePluginApp((app) => {
     experimental_bulkItem: ({ threads, sdk }) => {
       const anyUnread = threads.some((thread) => thread.isUnread);
       return {
-        label: anyUnread ? "Mark read" : "Mark unread",
+        label: anyUnread ? t`Mark read` : t`Mark unread`,
         icon: anyUnread ? "MailOpen" : "Mail",
         run: () =>
           runForEach(
@@ -273,7 +274,7 @@ export default definePluginApp((app) => {
       const isPinned = thread.pinnedAt !== null;
       if (thread.isHidden && !isPinned) return null;
       return {
-        label: isPinned ? "Unpin" : "Pin",
+        label: isPinned ? t`Unpin` : t`Pin`,
         icon: isPinned ? "PinOff" : "Pin",
         run: async () => {
           try {
@@ -296,7 +297,7 @@ export default definePluginApp((app) => {
     experimental_bulkItem: ({ threads, sdk }) => {
       const allPinned = threads.every((thread) => thread.pinnedAt !== null);
       return {
-        label: allPinned ? "Unpin" : "Pin",
+        label: allPinned ? t`Unpin` : t`Pin`,
         icon: allPinned ? "PinOff" : "Pin",
         run: async () => {
           if (allPinned) {
@@ -341,7 +342,7 @@ export default definePluginApp((app) => {
     title: "Rename",
     icon: "Edit",
     item: ({ thread }) => ({
-      label: "Rename",
+      label: t`Rename`,
       icon: "Edit",
       run: ({ requestRename }) => requestRename(thread.id),
     }),
@@ -353,7 +354,7 @@ export default definePluginApp((app) => {
     title: "Regenerate title",
     icon: "RotateCcw",
     item: ({ thread, sdk }) => ({
-      label: "Regenerate title",
+      label: t`Regenerate title`,
       icon: "RotateCcw",
       run: async () => {
         const toastId = toast.loading("Regenerating title");
@@ -380,7 +381,7 @@ export default definePluginApp((app) => {
     item: ({ thread, sdk, threadRequests }) => {
       const isArchived = thread.archivedAt !== null;
       return {
-        label: isArchived ? "Unarchive" : "Archive",
+        label: isArchived ? t`Unarchive` : t`Archive`,
         icon: isArchived ? "ArchiveRestore" : "Archive",
         run: async () => {
           if (!isArchived) {
@@ -439,7 +440,7 @@ export default definePluginApp((app) => {
     title: "Delete",
     icon: "Trash2",
     item: ({ thread, threadRequests }) => ({
-      label: "Delete",
+      label: t`Delete`,
       icon: "Trash2",
       variant: "destructive",
       run: () =>

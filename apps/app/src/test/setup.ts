@@ -42,6 +42,33 @@ vi.mock("@/lib/define-split", async (importOriginal) => {
   return { ...actual, defineSplit };
 });
 
+vi.mock("@lingui/react", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@lingui/react")>();
+  const { i18n } = await import("@/i18n/i18n");
+  const { createElement } = await import("react");
+  const translate = i18n._.bind(i18n);
+  return {
+    ...actual,
+    Trans: (props: Parameters<typeof actual.Trans>[0]) =>
+      createElement(
+        actual.I18nProvider,
+        { i18n },
+        createElement(actual.Trans, props),
+      ),
+    useLingui: () => {
+      try {
+        return actual.useLingui();
+      } catch {
+        return {
+          i18n,
+          _: translate,
+          defaultComponent: undefined,
+        };
+      }
+    },
+  };
+});
+
 if (typeof globalThis.navigator === "undefined") {
   Object.defineProperty(globalThis, "navigator", {
     configurable: true,

@@ -12,6 +12,7 @@ const packageRoot = process.cwd();
 const releaseDir = join(packageRoot, "release");
 const releaseConfig = createDesktopReleaseConfig(
   resolveDesktopReleaseChannel(process.env),
+  process.env,
 );
 
 function createElectronAppEnv(env) {

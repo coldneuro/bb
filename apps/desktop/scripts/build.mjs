@@ -2,7 +2,10 @@ import { execFileSync } from "node:child_process";
 import { readFile, rm } from "node:fs/promises";
 import { resolve } from "node:path";
 import { build } from "esbuild";
-import { resolveDesktopReleaseChannel } from "./desktop-release-channel.mjs";
+import {
+  isRussianDesktopBuild,
+  resolveDesktopReleaseChannel,
+} from "./desktop-release-channel.mjs";
 
 const packageRoot = process.cwd();
 const distDir = resolve(packageRoot, "dist");
@@ -77,6 +80,9 @@ const commonOptions = {
   bundle: true,
   conditions: ["source"],
   define: {
+    "process.env.BB_DESKTOP_RUSSIAN_BUILD": JSON.stringify(
+      isRussianDesktopBuild(process.env) ? "1" : "0",
+    ),
     "process.env.BB_DESKTOP_BUILD_DATE": JSON.stringify(desktopBuildDate),
     "process.env.BB_DESKTOP_COMMIT": JSON.stringify(desktopCommit),
     "process.env.BB_DESKTOP_PLUGIN_SDK_VERSION":

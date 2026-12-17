@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react";
 import {
   Component,
   createContext,
@@ -558,6 +559,7 @@ function useThreadEntries(
   options: PluginThreadActionsOptions | undefined,
   placement: PluginThreadActionPlacement,
 ): readonly PluginThreadActionEntry[] {
+  useLingui();
   const [owner] = useState(() => ({}));
   const thread = useThreadActionTarget(threadId);
   const entries = useSyncExternalStore(subscribe, () =>
@@ -600,6 +602,7 @@ export function useThreadHeaderActionEntries(thread: {
 export function useThreadBulkActionEntries(
   selection: readonly { id: string }[],
 ): readonly PluginThreadActionEntry[] {
+  useLingui();
   const registry = useSyncExternalStore(subscribe, getSnapshot);
   const surfaceVisible = useContext(ThreadActionSurfaceVisibleContext);
   const threadIds = useStableThreadIds(selection);

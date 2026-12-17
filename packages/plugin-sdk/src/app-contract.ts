@@ -556,6 +556,8 @@ export type ExperimentalSidebarNavigationPlacement = "rail" | "list";
  * {@link PluginSdkApp.experimental_useSidebarNavigation}.
  */
 export interface ExperimentalSidebarNavigationProps {
+  /** Active interface language, updated when the user switches language. */
+  experimental_language?: string;
   isCompactViewport: boolean;
   placement: ExperimentalSidebarNavigationPlacement;
   /**
@@ -594,6 +596,8 @@ export interface ExperimentalSidebarHeaderProps {
  * scrolling thread area, replaced wholesale by one plugin.
  */
 export interface PluginThreadListProps {
+  /** Active interface language, updated when the user switches language. */
+  experimental_language?: string;
   /** The thread the route currently shows; null on non-thread routes. */
   activeThreadId: string | null;
   /** The project the route currently shows; null when none is selected. */

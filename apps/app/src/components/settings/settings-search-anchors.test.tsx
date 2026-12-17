@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 /// <reference types="vitest/jsdom" />
 
+import type { MessageDescriptor } from "@lingui/core";
+import { i18n } from "@/i18n/i18n";
 import { cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
@@ -99,6 +101,10 @@ afterEach(() => {
   jsdom.reconfigure({ url: LOCAL_URL });
 });
 
+function resolveTitle(title: string | MessageDescriptor): string {
+  return typeof title === "string" ? title : i18n._(title);
+}
+
 describe("settings search index", () => {
   it.each(sectionsWithSettings)(
     "renders every $label setting once each condition is met",
@@ -107,8 +113,8 @@ describe("settings search index", () => {
       registerReplacementPlugin();
       renderSection(section);
 
-      const titles = SETTINGS_SEARCH_INDEX[section.id].settings.map(
-        (setting) => setting.title,
+      const titles = SETTINGS_SEARCH_INDEX[section.id].settings.map((setting) =>
+        resolveTitle(setting.title),
       );
       await waitFor(() => {
         expect(missingAnchors(titles)).toEqual([]);

@@ -4,7 +4,7 @@ import { useCliCommandStatus } from "@/hooks/queries/system-settings-queries";
 import { useLocalHostDaemonAccess } from "@/hooks/useHostDaemon";
 import { useIsDesktopLocalServerActive } from "@/hooks/useServerChoices";
 import { isDesktopBrowserAvailable } from "@/lib/bb-desktop";
-import { localhostLinkRewriteDescription } from "@/lib/localhost-link-rewrite-description";
+import { localhostLinkRewriteExample } from "@/lib/localhost-link-rewrite-description";
 import { hasKeyedChoices, usePluginChoices } from "./PluginChoiceSettings";
 import type { SettingsSearchCondition } from "./settings-search";
 
@@ -23,7 +23,7 @@ export function useSettingsSearchConditions(): ReadonlySet<SettingsSearchConditi
   const desktopQuitConfirmationAvailable = useIsDesktopLocalServerActive();
   const [rewritesLocalhostLinks] = useState(
     () =>
-      localhostLinkRewriteDescription(
+      localhostLinkRewriteExample(
         typeof window === "undefined" ? undefined : window.location.hostname,
       ) !== null,
   );

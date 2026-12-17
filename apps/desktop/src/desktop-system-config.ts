@@ -1,6 +1,9 @@
 import {
   appCommandIdSchema,
   appKeybindingSchema,
+  appLanguageSchema,
+  defaultAppSettings,
+  type AppLanguage,
   appShortcutSchema,
   type AppKeybinding,
   type AppKeybindings,
@@ -18,11 +21,15 @@ const desktopDefaultKeybindingSchema = z.object({
 });
 
 const desktopSystemConfigSchema = z.object({
+  generalSettings: z
+    .object({ language: appLanguageSchema.optional() })
+    .optional(),
   defaultKeybindings: z.array(desktopDefaultKeybindingSchema).max(256),
   keybindings: z.array(desktopKeybindingSchema).max(256),
 });
 
 interface DesktopSystemConfig {
+  language: AppLanguage;
   keybindings: AppKeybindings;
 }
 
@@ -44,5 +51,8 @@ export function parseDesktopSystemConfig(
     }
     keybindings.push({ ...binding, command: command.data });
   }
-  return { keybindings };
+  return {
+    keybindings,
+    language: parsed.generalSettings?.language ?? defaultAppSettings.language,
+  };
 }

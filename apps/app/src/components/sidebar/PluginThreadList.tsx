@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react";
 import { useCallback, useState } from "react";
 import {
   PluginSlotMount,
@@ -51,6 +52,7 @@ function PluginThreadList({
   scrollElement,
   onNavigate,
 }: PluginThreadListProps) {
+  const { i18n } = useLingui();
   const { projectId, threadId } = useRouteState();
   const { isCompactViewport } = useSidebar();
   const bootSettled = usePluginFrontendsSettled();
@@ -99,6 +101,7 @@ function PluginThreadList({
     isCompactViewport,
     onNavigate,
     experimental_scrollElement: scrollElement,
+    experimental_language: i18n.locale,
     searchQuery: "",
   };
   const List = registration.component;

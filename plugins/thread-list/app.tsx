@@ -1,3 +1,4 @@
+import { LanguageContext } from "./app/language.js";
 import {
   definePluginApp,
   type PluginThreadListProps,
@@ -16,22 +17,25 @@ function ThreadList({
   isCompactViewport,
   onNavigate,
   experimental_scrollElement,
+  experimental_language = "en",
 }: PluginThreadListProps) {
   return (
-    <CompactViewportOverrideProvider isCompactViewport={isCompactViewport}>
-      <SidebarScrollAreaProvider scrollElement={experimental_scrollElement}>
-        <TooltipProvider>
-          <PreferencesSync />
-          <ThreadListReveal />
-          <ThreadSelectionProvider activeThreadId={activeThreadId}>
-            <ProjectList
-              activeThreadId={activeThreadId}
-              onProjectSelect={onNavigate}
-            />
-          </ThreadSelectionProvider>
-        </TooltipProvider>
-      </SidebarScrollAreaProvider>
-    </CompactViewportOverrideProvider>
+    <LanguageContext.Provider value={experimental_language}>
+      <CompactViewportOverrideProvider isCompactViewport={isCompactViewport}>
+        <SidebarScrollAreaProvider scrollElement={experimental_scrollElement}>
+          <TooltipProvider>
+            <PreferencesSync />
+            <ThreadListReveal />
+            <ThreadSelectionProvider activeThreadId={activeThreadId}>
+              <ProjectList
+                activeThreadId={activeThreadId}
+                onProjectSelect={onNavigate}
+              />
+            </ThreadSelectionProvider>
+          </TooltipProvider>
+        </SidebarScrollAreaProvider>
+      </CompactViewportOverrideProvider>
+    </LanguageContext.Provider>
   );
 }
 

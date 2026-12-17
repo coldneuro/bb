@@ -1,3 +1,4 @@
+import { useTranslate } from "./language.js";
 import { useState, type ReactNode } from "react";
 import {
   experimental_SidebarNavigationIcon as SidebarNavigationIcon,
@@ -26,6 +27,7 @@ export type SidebarNavigationSurface = "rail" | "sidebar";
 type MenuSurface = "context" | "dropdown";
 
 function useDisablePlugin(itemId: string) {
+  const t = useTranslate();
   const { actions } = experimental_useSidebarNavigation();
   const [disablePending, setDisablePending] = useState(false);
   return {
@@ -51,6 +53,7 @@ function SidebarNavigationItemMenuItems({
   menu: MenuSurface;
   canOpenInSplit: boolean;
 }) {
+  const t = useTranslate();
   const { actions } = experimental_useSidebarNavigation();
   const { disablePending, disable } = useDisablePlugin(item.id);
   const Item = menu === "context" ? ContextMenuItem : DropdownMenuItem;
@@ -66,30 +69,30 @@ function SidebarNavigationItemMenuItems({
               onSelect={() => actions.activate(item.id, { target: "split" })}
             >
               <Icon name="Columns2" aria-hidden="true" />
-              Open in split
+              {t("Open in split")}
             </Item>
           ) : null}
           <Item onSelect={() => actions.openDetails(item.id)}>
             <Icon name="Info" aria-hidden="true" />
-            View details
+            {t("View details")}
           </Item>
           <Separator />
         </>
       ) : null}
       <Item onSelect={() => actions.setVisible(item.id, false)}>
         <Icon name="EyeOff" aria-hidden="true" />
-        Hide from {surface}
+        {t(`Hide from ${surface}`)}
       </Item>
       <Item onSelect={() => actions.openCustomize()}>
         <Icon name="SlidersHorizontal" aria-hidden="true" />
-        Customize navigation
+        {t("Customize navigation")}
       </Item>
       {isPluginItem ? (
         <>
           <Separator />
           <Item disabled={disablePending} onSelect={disable}>
             <Icon name="Unavailable" aria-hidden="true" />
-            Disable
+            {t("Disable")}
           </Item>
         </>
       ) : null}
@@ -181,6 +184,7 @@ export function SidebarNavigationMoreMenu({
   sideOffset: number;
   testId: string;
 }) {
+  const t = useTranslate();
   const { actions } = experimental_useSidebarNavigation();
   return (
     <DropdownMenu>
@@ -214,7 +218,7 @@ export function SidebarNavigationMoreMenu({
         {hidden.length > 0 ? <DropdownMenuSeparator /> : null}
         <DropdownMenuItem onSelect={() => actions.openCustomize()}>
           <Icon name="SlidersHorizontal" aria-hidden="true" />
-          Customize navigation
+          {t("Customize navigation")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react";
 import { matchPath } from "react-router-dom";
 import type { ExperimentalPageTitle } from "@get-bb/plugin-sdk/app";
 import { splitPluginDisplayName } from "@bb/domain/plugin-display-name";
@@ -36,9 +38,11 @@ function isSettingsPath(pathname: string): boolean {
 
 function settingsTitle(trail: readonly SettingsCrumb[]): ExperimentalPageTitle {
   const leaf = trail.at(-1)?.label;
+  const settingsLabel = t`Settings`;
   return {
-    breadcrumbs: [{ label: "Settings", to: SETTINGS_ROUTE_PATH }, ...trail],
-    windowTitle: leaf === undefined ? "Settings" : `${leaf} · Settings`,
+    breadcrumbs: [{ label: settingsLabel, to: SETTINGS_ROUTE_PATH }, ...trail],
+    windowTitle:
+      leaf === undefined ? settingsLabel : `${leaf} · ${settingsLabel}`,
   };
 }
 
@@ -116,6 +120,7 @@ export function useSettingsPageTitle(
   pathname: string,
   search: string,
 ): ExperimentalPageTitle | null {
+  useLingui();
   const onSettings = isSettingsPath(pathname);
   const onMachine =
     onSettings && matchPath(SETTINGS_MACHINE_ROUTE_PATH, pathname) !== null;

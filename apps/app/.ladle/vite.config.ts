@@ -8,6 +8,8 @@ import { corePluginSdkApp } from "../vite-core-plugin-sdk-app.js";
 import { pluginZodRuntime } from "../vite-plugin-zod-runtime.js";
 import { signInLocalLadleRequests } from "./dev-server-auth.js";
 import { sharedUiEnvSeam } from "../vite-shared-ui-seam.js";
+import { lingui } from "@lingui/vite-plugin";
+import { linguiMacro } from "../vite-lingui-macro.js";
 
 const repoRoot = path.resolve(__dirname, "../../..");
 const devInstance = resolveCurrentDevInstanceConfig(repoRoot);
@@ -25,6 +27,8 @@ export default defineConfig({
     forkablePluginPaths(path.resolve(__dirname, "../src")),
     corePluginSdkApp(),
     sharedUiEnvSeam(),
+    lingui({ configPath: path.resolve(__dirname, "../lingui.config.ts") }),
+    linguiMacro(),
     tailwindcss(),
   ],
   cacheDir: "node_modules/.vite/ladle",

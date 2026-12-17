@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import {
   useCallback,
   useEffect,
@@ -223,6 +224,7 @@ export function PluginSidebarFooterItems({
   const isCompactViewport = useIsCompactViewport();
   const previousHidden = useRef(preferences.hidden);
   const customizeAfterClose = useRef(false);
+  const { t } = useLingui();
   const footerShownAfterClose = useRef<boolean | null>(null);
   const menuRef = useRef<HTMLUListElement>(null);
   const moreRef = useRef<HTMLButtonElement>(null);
@@ -375,11 +377,11 @@ export function PluginSidebarFooterItems({
                     onSelect={() => preferences.hideFromFooter(item.key)}
                   >
                     <Icon name="EyeOff" />
-                    Hide from footer
+                    {t`Hide from footer`}
                   </ContextMenuItem>
                   <ContextMenuItem onSelect={customize}>
                     <Icon name="SlidersHorizontal" />
-                    Customize footer
+                    {t`Customize footer`}
                   </ContextMenuItem>
                 </ContextMenuContent>
               </ContextMenu>
@@ -391,12 +393,12 @@ export function PluginSidebarFooterItems({
                 <SidebarMenuButton
                   ref={moreRef}
                   id={SIDEBAR_FOOTER_MORE_ID}
-                  aria-label="More footer actions"
+                  aria-label={t`More footer actions`}
                   tooltip={{ children: "More", hidden: false, side: "top" }}
                   className={SIDEBAR_FOOTER_ACTION_CLASS}
                 >
                   <Icon name="MoreHorizontal" />
-                  <span className="sr-only">More</span>
+                  <span className="sr-only">{t`More`}</span>
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -419,14 +421,14 @@ export function PluginSidebarFooterItems({
                   onSelect={isCompactViewport ? onCustomize : customize}
                 >
                   <Icon name="SlidersHorizontal" />
-                  Customize footer
+                  {t`Customize footer`}
                 </DropdownMenuItem>
                 {items.length > 0 && (
                   <DropdownMenuItem
                     onSelect={() => setFooterShown(footerHidden)}
                   >
                     <Icon name={footerHidden ? "Eye" : "EyeOff"} />
-                    {footerHidden ? "Show footer" : "Hide footer"}
+                    {footerHidden ? t`Show footer` : t`Hide footer`}
                   </DropdownMenuItem>
                 )}
               </DropdownMenuContent>

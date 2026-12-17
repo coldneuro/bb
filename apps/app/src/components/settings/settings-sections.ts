@@ -1,34 +1,37 @@
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
+import type { MessageDescriptor } from "@lingui/core";
 import type { IconName } from "@bb/shared-ui/icon";
 import type { ExperimentalSettingsSection } from "@get-bb/plugin-sdk";
 import { SETTINGS_ROUTE_PATH } from "@/lib/route-paths";
 
 export const SETTINGS_NAV_SECTIONS = [
-  { icon: "Settings", id: "general", label: "General" },
-  { icon: "Bot", id: "providers", label: "Providers" },
-  { icon: "AiBrain01", id: "ai-services", label: "AI services" },
-  { icon: "Palette", id: "appearance", label: "Appearance" },
-  { icon: "SlidersHorizontal", id: "keyboard", label: "Keyboard" },
-  { icon: "Browser", id: "browser", label: "Browser" },
-  { icon: "File", id: "files", label: "Files" },
-  { icon: "FolderGit", id: "projects", label: "Projects" },
-  { icon: "Laptop", id: "machines", label: "Machines" },
-  { icon: "Smartphone", id: "mobile", label: "Mobile" },
-  { icon: "SquareUnlock02", id: "devices", label: "Devices" },
+  { icon: "Settings", id: "general", label: msg`General` },
+  { icon: "Bot", id: "providers", label: msg`Providers` },
+  { icon: "AiBrain01", id: "ai-services", label: msg`AI services` },
+  { icon: "Palette", id: "appearance", label: msg`Appearance` },
+  { icon: "SlidersHorizontal", id: "keyboard", label: msg`Keyboard` },
+  { icon: "Browser", id: "browser", label: msg`Browser` },
+  { icon: "File", id: "files", label: msg`Files` },
+  { icon: "FolderGit", id: "projects", label: msg`Projects` },
+  { icon: "Laptop", id: "machines", label: msg`Machines` },
+  { icon: "Smartphone", id: "mobile", label: msg`Mobile` },
+  { icon: "SquareUnlock02", id: "devices", label: msg`Devices` },
   {
     icon: "Lock",
     id: "environment-variables",
-    label: "Environment variables",
+    label: msg`Environment variables`,
   },
-  { icon: "PackageReceive", id: "updates", label: "Updates" },
-  { icon: "Plug02", id: "plugins", label: "Installed plugins" },
-  { icon: "Puzzle", id: "marketplaces", label: "Plugin marketplaces" },
-  { icon: "Beaker", id: "experiments", label: "Experiments" },
-  { icon: "MessageSquare", id: "community", label: "Help & community" },
-  { icon: "Archive", id: "archived", label: "Archived threads" },
+  { icon: "PackageReceive", id: "updates", label: msg`Updates` },
+  { icon: "Plug02", id: "plugins", label: msg`Installed plugins` },
+  { icon: "Puzzle", id: "marketplaces", label: msg`Plugin marketplaces` },
+  { icon: "Beaker", id: "experiments", label: msg`Experiments` },
+  { icon: "MessageSquare", id: "community", label: msg`Help & community` },
+  { icon: "Archive", id: "archived", label: msg`Archived threads` },
 ] as const satisfies readonly {
   icon: IconName;
   id: ExperimentalSettingsSection;
-  label: string;
+  label: MessageDescriptor;
 }[];
 
 export type SettingsNavSection = (typeof SETTINGS_NAV_SECTIONS)[number];
@@ -42,7 +45,7 @@ export function isSettingsSectionId(value: string): value is SettingsSectionId {
 export function getSettingsSectionLabel(id: SettingsSectionId): string {
   const section = SETTINGS_NAV_SECTIONS.find((entry) => entry.id === id);
   if (section === undefined) throw new Error(`Unknown settings section ${id}`);
-  return section.label;
+  return i18n._(section.label);
 }
 
 export type SettingsTarget =

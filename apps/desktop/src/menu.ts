@@ -1,3 +1,5 @@
+import { menuLabel, roleLabel } from "./desktop-menu-labels.js";
+import type { AppLanguage } from "@bb/domain";
 import {
   app,
   Menu,
@@ -44,6 +46,7 @@ interface ApplicationMenuServerItem {
 
 export interface InstallApplicationMenuArgs {
   accelerators: ApplicationMenuAccelerators;
+  language?: AppLanguage;
   isMac: boolean;
   showBuiltinServer: boolean;
   toggleBuiltinServer(): void;
@@ -75,7 +78,7 @@ function createLocalLogsMenuItems(
   return [
     { type: "separator" },
     {
-      label: LOCAL_LOGS_MENU_LABEL,
+      label: menuLabel(args.language, LOCAL_LOGS_MENU_LABEL),
       click() {
         args.openLocalLogs();
       },
@@ -86,6 +89,7 @@ function createLocalLogsMenuItems(
 export type ServerMenuArgs = Pick<
   InstallApplicationMenuArgs,
   | "isMac"
+  | "language"
   | "showBuiltinServer"
   | "toggleBuiltinServer"
   | "addServer"
@@ -119,14 +123,14 @@ export function createServerMenuItems(
       ? []
       : [
           {
-            label: signInLabel,
+            label: menuLabel(args.language, signInLabel),
             click() {
               args.signInToConnect();
             },
           },
         ]),
     {
-      label: "Add Server…",
+      label: menuLabel(args.language, "Add Server…"),
       click() {
         args.addServer();
       },
@@ -137,7 +141,7 @@ export function createServerMenuItems(
           server.checked &&
           (server.id.startsWith("custom:") || server.id.startsWith("connect:")),
       ),
-      label: SET_SERVER_URL_MENU_LABEL,
+      label: menuLabel(args.language, SET_SERVER_URL_MENU_LABEL),
       click() {
         args.setServerUrl();
       },
@@ -148,7 +152,12 @@ export function createServerMenuItems(
       enabled: !args.servers.some(
         (server) => server.id === "builtin" && server.checked,
       ),
-      label: `Show ${builtinServerName(args.isMac ? "darwin" : "linux")}`,
+      label:
+        args.language === "ru"
+          ? args.isMac
+            ? "Показывать этот Mac"
+            : "Показывать этот компьютер"
+          : `Show ${builtinServerName(args.isMac ? "darwin" : "linux")}`,
       type: "checkbox",
       click() {
         args.toggleBuiltinServer();
@@ -165,7 +174,10 @@ export function buildApplicationMenuTemplate(
       label: app.name,
       submenu: [
         {
-          label: `About ${app.name}`,
+          label:
+            args.language === "ru"
+              ? `О программе ${app.name}`
+              : `About ${app.name}`,
           click() {
             args.openAbout();
           },
@@ -176,14 +188,14 @@ export function buildApplicationMenuTemplate(
           click() {
             args.openSettings();
           },
-          label: OPEN_SETTINGS_MENU_LABEL,
+          label: menuLabel(args.language, OPEN_SETTINGS_MENU_LABEL),
         },
         {
-          label: DESKTOP_SETTINGS_MENU_LABEL,
+          label: menuLabel(args.language, DESKTOP_SETTINGS_MENU_LABEL),
           submenu: [
             {
               id: DESKTOP_SETTINGS_SERVER_MENU_ITEM_ID,
-              label: SERVER_MENU_LABEL,
+              label: menuLabel(args.language, SERVER_MENU_LABEL),
               submenu: createServerMenuItems(args),
             },
           ],
@@ -191,47 +203,56 @@ export function buildApplicationMenuTemplate(
         { type: "separator" },
         ...(args.isMac
           ? [
-              { role: "services" as const },
+              {
+                role: "services" as const,
+                ...roleLabel(args.language, "services"),
+              },
               { type: "separator" as const },
-              { role: "hide" as const },
-              { role: "hideOthers" as const },
-              { role: "unhide" as const },
+              { role: "hide" as const, ...roleLabel(args.language, "hide") },
+              {
+                role: "hideOthers" as const,
+                ...roleLabel(args.language, "hideOthers"),
+              },
+              {
+                role: "unhide" as const,
+                ...roleLabel(args.language, "unhide"),
+              },
               { type: "separator" as const },
             ]
           : []),
-        { role: "quit" },
+        { role: "quit", ...roleLabel(args.language, "quit") },
       ],
     },
     {
-      label: "File",
+      label: menuLabel(args.language, "File"),
       submenu: [
         {
           accelerator: args.accelerators.openNewTab,
           click() {
             args.openNewTab();
           },
-          label: OPEN_NEW_TAB_MENU_LABEL,
+          label: menuLabel(args.language, OPEN_NEW_TAB_MENU_LABEL),
         },
         {
           accelerator: args.accelerators.reopenClosedTab,
           click() {
             args.reopenClosedTab();
           },
-          label: REOPEN_CLOSED_TAB_MENU_LABEL,
+          label: menuLabel(args.language, REOPEN_CLOSED_TAB_MENU_LABEL),
         },
         {
           accelerator: args.accelerators.openNewThread,
           click() {
             args.openNewThread();
           },
-          label: NEW_THREAD_MENU_LABEL,
+          label: menuLabel(args.language, NEW_THREAD_MENU_LABEL),
         },
         {
           accelerator: args.accelerators.createNewWindow,
           click() {
             args.createNewWindow();
           },
-          label: NEW_WINDOW_MENU_LABEL,
+          label: menuLabel(args.language, NEW_WINDOW_MENU_LABEL),
         },
         { type: "separator" },
         {
@@ -245,28 +266,28 @@ export function buildApplicationMenuTemplate(
             }
             args.closeWindowOrSideTab(browserWindow);
           },
-          label: CLOSE_WINDOW_MENU_LABEL,
+          label: menuLabel(args.language, CLOSE_WINDOW_MENU_LABEL),
         },
       ],
     },
     {
-      label: "Edit",
+      label: menuLabel(args.language, "Edit"),
       submenu: [
-        { role: "undo" },
-        { role: "redo" },
+        { role: "undo", ...roleLabel(args.language, "undo") },
+        { role: "redo", ...roleLabel(args.language, "redo") },
         { type: "separator" },
-        { role: "cut" },
-        { role: "copy" },
-        { role: "paste" },
-        { role: "selectAll" },
+        { role: "cut", ...roleLabel(args.language, "cut") },
+        { role: "copy", ...roleLabel(args.language, "copy") },
+        { role: "paste", ...roleLabel(args.language, "paste") },
+        { role: "selectAll", ...roleLabel(args.language, "selectAll") },
       ],
     },
     {
-      label: "View",
+      label: menuLabel(args.language, "View"),
       submenu: [
         {
           accelerator: args.accelerators.reloadWindow,
-          label: "Reload",
+          label: menuLabel(args.language, "Reload"),
           registerAccelerator: false,
           click(_menuItem, browserWindow) {
             args.reloadWindow(browserWindow, false);
@@ -274,7 +295,7 @@ export function buildApplicationMenuTemplate(
         },
         {
           accelerator: args.accelerators.forceReloadWindow,
-          label: "Force Reload",
+          label: menuLabel(args.language, "Force Reload"),
           registerAccelerator: false,
           click(_menuItem, browserWindow) {
             args.reloadWindow(browserWindow, true);
@@ -284,20 +305,20 @@ export function buildApplicationMenuTemplate(
           accelerator: args.isMac
             ? TOGGLE_DEVELOPER_TOOLS_ACCELERATOR
             : "Control+Shift+I",
-          label: TOGGLE_DEVELOPER_TOOLS_MENU_LABEL,
+          label: menuLabel(args.language, TOGGLE_DEVELOPER_TOOLS_MENU_LABEL),
           role: "toggleDevTools",
         },
         { type: "separator" },
         {
           accelerator: "CommandOrControl+0",
-          label: "Actual Size",
+          label: menuLabel(args.language, "Actual Size"),
           click() {
             args.zoomFocusedPage("reset");
           },
         },
         {
           accelerator: "CommandOrControl+Plus",
-          label: "Zoom In",
+          label: menuLabel(args.language, "Zoom In"),
           click() {
             args.zoomFocusedPage("in");
           },
@@ -307,7 +328,7 @@ export function buildApplicationMenuTemplate(
           : [
               {
                 accelerator: "CommandOrControl+=",
-                label: "Zoom In",
+                label: menuLabel(args.language, "Zoom In"),
                 visible: false,
                 click() {
                   args.zoomFocusedPage("in");
@@ -316,43 +337,52 @@ export function buildApplicationMenuTemplate(
             ]),
         {
           accelerator: "CommandOrControl+-",
-          label: "Zoom Out",
+          label: menuLabel(args.language, "Zoom Out"),
           click() {
             args.zoomFocusedPage("out");
           },
         },
         { type: "separator" },
-        { role: "togglefullscreen" },
+        {
+          role: "togglefullscreen",
+          ...roleLabel(args.language, "togglefullscreen"),
+        },
         ...createLocalLogsMenuItems(args),
       ],
     },
     {
-      label: "Window",
+      label: menuLabel(args.language, "Window"),
       submenu: [
-        { role: "minimize" },
-        ...(args.isMac ? [{ role: "zoom" as const }] : []),
+        { role: "minimize", ...roleLabel(args.language, "minimize") },
+        ...(args.isMac
+          ? [{ role: "zoom" as const, ...roleLabel(args.language, "zoom") }]
+          : []),
         { type: "separator" },
         {
           id: WINDOW_SERVER_MENU_ITEM_ID,
-          label: SERVER_MENU_LABEL,
+          label: menuLabel(args.language, SERVER_MENU_LABEL),
           submenu: createServerMenuItems(args),
         },
         ...(args.isMac
-          ? [{ type: "separator" as const }, { role: "front" as const }]
+          ? [
+              { type: "separator" as const },
+              { role: "front" as const, ...roleLabel(args.language, "front") },
+            ]
           : []),
       ],
     },
     {
       role: "help",
+      ...roleLabel(args.language, "help"),
       submenu: [
         {
-          label: VIEW_LICENSE_MENU_LABEL,
+          label: menuLabel(args.language, VIEW_LICENSE_MENU_LABEL),
           click: () => {
             void shell.openExternal(LICENSE_URL);
           },
         },
         {
-          label: UNINSTALL_MENU_LABEL,
+          label: menuLabel(args.language, UNINSTALL_MENU_LABEL),
           click: () => {
             void shell.openExternal(UNINSTALL_URL);
           },

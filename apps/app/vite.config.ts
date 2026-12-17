@@ -12,6 +12,8 @@ import { cachedReactCompiler } from "./vite-react-compiler.js";
 import { journeyChunkGroups } from "./vite-journey-chunks.js";
 import { pluginZodRuntime } from "./vite-plugin-zod-runtime.js";
 import { corePluginSdkApp } from "./vite-core-plugin-sdk-app.js";
+import { lingui } from "@lingui/vite-plugin";
+import { linguiMacro } from "./vite-lingui-macro.js";
 
 const appDir = dirname(fileURLToPath(import.meta.url));
 
@@ -21,6 +23,8 @@ export const sharedViteConfig = {
     corePluginSdkApp(),
     sharedUiEnvSeam(),
     react(),
+    lingui(),
+    linguiMacro(),
     cachedReactCompiler(),
     tailwindcss(),
     bundleStats(),

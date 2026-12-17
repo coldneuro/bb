@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import type {
   PluginBoundThreadAction,
   PluginThreadActionsInlineItem,
@@ -245,6 +246,7 @@ function ThreadActionDrawerStep({
   entry: ThreadActionMenuEntry;
   onBack: () => void;
 }) {
+  const { t } = useLingui();
   return (
     <>
       <DropdownMenuItem
@@ -254,7 +256,7 @@ function ThreadActionDrawerStep({
         }}
       >
         <Icon name="ChevronLeft" aria-hidden="true" />
-        Back
+        {t`Back`}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuLabel>

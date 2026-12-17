@@ -47,6 +47,8 @@ import {
 import {
   appCommandIdSchema,
   appSettingsSchema,
+  defaultAppSettings,
+  type AppLanguage,
   type AppCommandId,
   type AppKeybindings,
 } from "@bb/domain";
@@ -216,6 +218,7 @@ import {
   createDesktopUpdateFeedUrl,
   DESKTOP_RELEASE_CHANNEL,
   DESKTOP_RELEASE_INFO,
+  IS_RUSSIAN_DESKTOP_BUILD,
   resolveDesktopUpdateSupport,
 } from "./desktop-update-provider.js";
 import type { DesktopUpdateService } from "./desktop-update-scheduler.js";
@@ -440,6 +443,7 @@ let desktopBrowserBroker: DesktopBrowserBroker | null = null;
 let desktopBrowserBrokerClient: ReturnType<
   typeof createDesktopBrowserBrokerClient
 > | null = null;
+let currentMenuLanguage: AppLanguage = defaultAppSettings.language;
 let currentAppKeybindings: AppKeybindings = STARTUP_RELOAD_KEYBINDINGS;
 let currentApplicationMenuAccelerators = DEFAULT_APPLICATION_MENU_ACCELERATORS;
 let desktopUpdateService: DesktopUpdateService | null = null;
@@ -692,7 +696,7 @@ const desktopLogger = createDesktopLogger({ logDir: formatLogDirectory() });
 function resolveDataDirFromEnv(args: ResolveDataDirFromEnvArgs): string {
   const rawDataDir = args.env.BB_DATA_DIR?.trim();
   if (rawDataDir === undefined || rawDataDir.length === 0) {
-    return join(args.homeDir, ".bb");
+    return join(args.homeDir, IS_RUSSIAN_DESKTOP_BUILD ? ".bb-ru" : ".bb");
   }
   if (rawDataDir === "~") {
     return args.homeDir;
@@ -825,6 +829,7 @@ function buildMenuServerItems(connectServers: ConnectServerRef[]) {
 function buildServerMenuArgs(): ServerMenuArgs {
   const connectServers = listMenuConnectServers();
   return {
+    language: currentMenuLanguage,
     isMac: process.platform === "darwin",
     showBuiltinServer: serverTargetStore?.getShowBuiltinServer() ?? true,
     toggleBuiltinServer() {
@@ -1113,6 +1118,7 @@ async function refreshSystemConfig(
     if (token !== systemConfigRefreshToken) {
       return;
     }
+    currentMenuLanguage = config.language;
     currentAppKeybindings = config.keybindings;
     currentApplicationMenuAccelerators = resolveApplicationMenuAccelerators(
       currentAppKeybindings,
@@ -1195,7 +1201,10 @@ function registerApplicationWindow(browserWindow: DesktopBrowserWindow): void {
   registerApplicationRendererReloadShortcut(
     (browserWindow as BrowserWindow).webContents,
   );
-  registerDesktopContextMenu({ webContents: browserWindow.webContents });
+  registerDesktopContextMenu({
+    webContents: browserWindow.webContents,
+    getLanguage: () => currentMenuLanguage,
+  });
   browserWindow.on("enter-full-screen", () => {
     sendDesktopWindowStateChanged(browserWindow);
   });
@@ -3187,6 +3196,11 @@ async function runDesktopApp(): Promise<void> {
     ? DESKTOP_RELEASE_INFO.applicationName
     : "bb-dev";
   app.setName(applicationName);
+  if (IS_RUSSIAN_DESKTOP_BUILD) {
+    process.env.BB_DATA_DIR ??= join(homedir(), ".bb-ru");
+    process.env.BB_SERVER_PORT ??= "19272";
+    process.env.BB_HOST_DAEMON_PORT ??= "19273";
+  }
   installAboutPanel(applicationName);
 
   if (!app.requestSingleInstanceLock()) {
@@ -3277,11 +3291,7 @@ async function runDesktopApp(): Promise<void> {
     },
   });
 
-  app.setAppUserModelId(
-    DESKTOP_RELEASE_CHANNEL === "nightly"
-      ? "dev.bb.desktop.nightly"
-      : "dev.bb.desktop",
-  );
+  app.setAppUserModelId(DESKTOP_RELEASE_INFO.appId);
   if (app.isPackaged) {
     await hostToolchain.refresh();
     Object.assign(process.env, hostToolchain.environment());

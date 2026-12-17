@@ -1,3 +1,4 @@
+import { useTranslate } from "../language.js";
 import {
   ThreadListVisibility,
   ThreadListMore,
@@ -534,6 +535,7 @@ function ProjectModeSections({
   threads,
   threadsSection,
 }: ProjectModeSectionsProps) {
+  const t = useTranslate();
   const groupThreadsByEnvironment = useAtomValue(
     sidebarGroupThreadsByEnvironmentAtom,
   );
@@ -766,7 +768,7 @@ function ProjectModeSections({
       groups={visibilityGroups}
       order={persistedOrder}
       onOrderChange={onOrderChange}
-      label="Projects"
+      label={t("Projects")}
       selectedThreadId={selectedThreadId}
     >
       <ReorderableSidebarSectionOrderList order={order} threadDnd={threadDnd}>
@@ -1304,6 +1306,7 @@ function ProjectListComponent({
   activeThreadId,
   onProjectSelect,
 }: ProjectListProps) {
+  const t = useTranslate();
   const sdk = useSdk();
   const navigate = useBbNavigate();
   const { providers } = experimental_useProviders();
@@ -1666,14 +1669,14 @@ function ProjectListComponent({
   );
   const pinnedSection: BuiltInSidebarSectionOptions = {
     collapsedThreads: pinnedSectionThreads,
-    label: "Pinned",
+    label: t("Pinned"),
     content: pinnedSectionContent,
-    actions: renderSectionDisplayOptions("pinned", "Pinned"),
+    actions: renderSectionDisplayOptions("pinned", t("Pinned")),
     actionsOpen: isSectionDisplayOptionsOpen("pinned"),
   };
   const threadsSection = {
-    label: "Threads",
-    actions: renderSectionDisplayOptions("threads", "Threads"),
+    label: t("Threads"),
+    actions: renderSectionDisplayOptions("threads", t("Threads")),
     actionsOpen: isSectionDisplayOptionsOpen("threads"),
   } satisfies Omit<BuiltInSidebarSectionOptions, "content">;
   const sectionCreateDialog = (

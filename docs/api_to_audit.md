@@ -7057,3 +7057,7 @@ Before stabilization, decide whether the classification rules (chassis, battery,
 graphical session) belong to the server or should be a provider hook, whether
 `os` should name the marketing version (macOS "Tahoe"), and whether other
 attention kinds (cleanup failure) should be muted per machine too.
+
+## Sidebar slot interface language
+
+`ExperimentalSidebarNavigationProps.experimental_language` and `PluginThreadListProps.experimental_language` carry the host interface language when the slot renders and update when it changes. SidebarNavigationHost and PluginThreadList supply the current language to the bundled Navigation and Thread list plugins. Stabilize after confirming compatibility with older slots and language changes without remounting.

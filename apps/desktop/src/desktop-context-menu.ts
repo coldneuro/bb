@@ -1,3 +1,5 @@
+import type { AppLanguage } from "@bb/domain";
+import { menuLabel, roleLabel } from "./desktop-menu-labels.js";
 import {
   clipboard,
   Menu,
@@ -28,6 +30,7 @@ interface DesktopContextMenuSpellcheckContext {
 }
 
 interface BuildDesktopContextMenuTemplateArgs {
+  language?: AppLanguage;
   params: ContextMenuParams;
   allowSameOriginLinks: boolean;
   webContents: Pick<
@@ -37,6 +40,7 @@ interface BuildDesktopContextMenuTemplateArgs {
 }
 
 interface RegisterDesktopContextMenuArgs {
+  getLanguage?: () => AppLanguage;
   webContents: DesktopContextMenuWebContents;
 }
 
@@ -105,6 +109,7 @@ export function buildDesktopContextMenuTemplate({
   params,
   webContents,
   allowSameOriginLinks,
+  language,
 }: BuildDesktopContextMenuTemplateArgs): MenuItemConstructorOptions[] {
   const template: MenuItemConstructorOptions[] = [];
   const spellcheckContext = getSpellcheckContextFromParams(params);
@@ -121,12 +126,15 @@ export function buildDesktopContextMenuTemplate({
       }
     } else {
       template.push({
-        label: "No Spelling Suggestions",
+        label: menuLabel(language, "No Spelling Suggestions"),
         enabled: false,
       });
     }
     template.push({
-      label: `Add "${spellcheckContext.misspelledWord}" to Dictionary`,
+      label:
+        language === "ru"
+          ? `Добавить «${spellcheckContext.misspelledWord}» в словарь`
+          : `Add "${spellcheckContext.misspelledWord}" to Dictionary`,
       click: () => {
         webContents.session.addWordToSpellCheckerDictionary(
           spellcheckContext.misspelledWord,
@@ -138,7 +146,7 @@ export function buildDesktopContextMenuTemplate({
 
   if (isWebLink(params, allowSameOriginLinks)) {
     template.push({
-      label: "Open in Browser",
+      label: menuLabel(language, "Open in Browser"),
       click: () => {
         void shell.openExternal(params.linkURL);
       },
@@ -146,7 +154,7 @@ export function buildDesktopContextMenuTemplate({
   }
   if (params.linkURL.length > 0) {
     template.push({
-      label: "Copy Link",
+      label: menuLabel(language, "Copy Link"),
       click: () => {
         void copyLink(params.linkURL);
       },
@@ -157,14 +165,14 @@ export function buildDesktopContextMenuTemplate({
   if (params.mediaType === "image" && params.srcURL.length > 0) {
     template.push(
       {
-        label: "Copy Image",
+        label: menuLabel(language, "Copy Image"),
         enabled: params.hasImageContents,
         click: () => {
           webContents.copyImageAt(params.x, params.y);
         },
       },
       {
-        label: "Save Image As…",
+        label: menuLabel(language, "Save Image As…"),
         click: () => {
           webContents.downloadURL(params.srcURL);
         },
@@ -176,24 +184,56 @@ export function buildDesktopContextMenuTemplate({
   if (params.isEditable) {
     const { editFlags } = params;
     template.push(
-      { role: "undo", enabled: editFlags.canUndo },
-      { role: "redo", enabled: editFlags.canRedo },
+      {
+        role: "undo",
+        ...roleLabel(language, "undo"),
+        enabled: editFlags.canUndo,
+      },
+      {
+        role: "redo",
+        ...roleLabel(language, "redo"),
+        enabled: editFlags.canRedo,
+      },
       { type: "separator" },
-      { role: "cut", enabled: editFlags.canCut },
-      { role: "copy", enabled: editFlags.canCopy },
-      { role: "paste", enabled: editFlags.canPaste },
-      { role: "delete", enabled: editFlags.canDelete },
+      { role: "cut", ...roleLabel(language, "cut"), enabled: editFlags.canCut },
+      {
+        role: "copy",
+        ...roleLabel(language, "copy"),
+        enabled: editFlags.canCopy,
+      },
+      {
+        role: "paste",
+        ...roleLabel(language, "paste"),
+        enabled: editFlags.canPaste,
+      },
+      {
+        role: "delete",
+        ...roleLabel(language, "delete"),
+        enabled: editFlags.canDelete,
+      },
       { type: "separator" },
-      { role: "selectAll", enabled: editFlags.canSelectAll },
+      {
+        role: "selectAll",
+        ...roleLabel(language, "selectAll"),
+        enabled: editFlags.canSelectAll,
+      },
     );
     return trimTrailingSeparator(template);
   }
 
   if (params.selectionText.length > 0 && params.editFlags.canCopy) {
-    template.push({ role: "copy", enabled: true });
+    template.push({
+      role: "copy",
+      ...roleLabel(language, "copy"),
+      enabled: true,
+    });
   }
   if (params.editFlags.canSelectAll) {
-    template.push({ role: "selectAll", enabled: true });
+    template.push({
+      role: "selectAll",
+      ...roleLabel(language, "selectAll"),
+      enabled: true,
+    });
   }
 
   return trimTrailingSeparator(template);
@@ -202,11 +242,13 @@ export function buildDesktopContextMenuTemplate({
 function showDesktopContextMenu({
   params,
   webContents,
+  getLanguage,
 }: RegisterDesktopContextMenuArgs & {
   params: ContextMenuParams;
 }): void {
   const template = buildDesktopContextMenuTemplate({
     allowSameOriginLinks: false,
+    language: getLanguage?.(),
     params,
     webContents,
   });
@@ -218,9 +260,10 @@ function showDesktopContextMenu({
 
 export function registerDesktopContextMenu({
   webContents,
+  getLanguage,
 }: RegisterDesktopContextMenuArgs): void {
   webContents.session.setSpellCheckerEnabled(true);
   webContents.on("context-menu", (_event, params) => {
-    showDesktopContextMenu({ params, webContents });
+    showDesktopContextMenu({ params, webContents, getLanguage });
   });
 }

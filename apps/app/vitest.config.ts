@@ -13,6 +13,8 @@ import { sharedUiEnvSeam } from "./vite-shared-ui-seam.js";
 import { testReactCompiler } from "./vite-react-compiler.js";
 import { pluginZodRuntime } from "./vite-plugin-zod-runtime.js";
 import { trackTestLazyImports } from "./vite-test-lazy-imports.js";
+import { lingui } from "@lingui/vite-plugin";
+import { linguiMacro } from "./vite-lingui-macro.js";
 
 class AppTestSequencer extends SharedWorkerSequencer {
   override async sort(
@@ -33,6 +35,8 @@ export default defineWorkspaceTestConfig({
     corePluginSdkApp(),
     sharedUiEnvSeam(),
     react(),
+    lingui(),
+    linguiMacro(),
     testReactCompiler(),
     tailwindcss(),
     trackTestLazyImports(),

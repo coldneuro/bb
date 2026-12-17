@@ -1,0 +1,882 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-08 15:57+0300\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. placeholder {0}: known.length
+#: src/components/settings/CliSkillsSettingsSection.tsx:43
+msgid "{0, plural, one {Installed on # machine} other {Installed on # machines}}"
+msgstr "{0, plural, one {Installed on # machine} other {Installed on # machines}}"
+
+#. placeholder {0}: project.name
+#: src/components/project/ProjectActionsMenu.tsx:128
+msgid "{0} actions"
+msgstr "{0} actions"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:392
+msgid "{defaultsCount, plural, one {Default shortcut} other {Default shortcuts}} for {commandLabel}"
+msgstr "{defaultsCount, plural, one {Default shortcut} other {Default shortcuts}} for {commandLabel}"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:399
+msgid "{defaultsCount, plural, one {Default:} other {Defaults:}}"
+msgstr "{defaultsCount, plural, one {Default:} other {Defaults:}}"
+
+#: src/lib/command-palette/palette-settings-actions.ts:27
+#: src/lib/command-palette/palette-settings-actions.ts:39
+msgid "{label} settings"
+msgstr "{label} settings"
+
+#: src/components/settings/VoiceInputSettingsSection.tsx:82
+msgid "<0>Check microphone access</0> to see available devices."
+msgstr "<0>Check microphone access</0> to see available devices."
+
+#: src/components/project/ProjectActionsMenu.tsx:89
+msgid "Add local path"
+msgstr "Add local path"
+
+#: src/components/settings/settings-sections.ts:11
+msgid "AI services"
+msgstr "AI services"
+
+#. placeholder {0}: status.shadowedBy.path
+#: src/components/settings/CliCommandSettingsSection.tsx:32
+msgid "Already installed for use outside bb at {0}, by npm."
+msgstr "Already installed for use outside bb at {0}, by npm."
+
+#: src/components/settings/KeyboardSettingsSection.tsx:436
+msgid "Also used by {conflictNames}. Context determines which command runs."
+msgstr "Also used by {conflictNames}. Context determines which command runs."
+
+#: src/components/settings/ApplicationLinkApprovalsSettings.tsx:56
+msgid "Always allowed"
+msgstr "Always allowed"
+
+#: src/components/settings/settings-search.ts:121
+msgid "analytics"
+msgstr "analytics"
+
+#. placeholder {0}: status.shadowedBy.path
+#: src/components/settings/CliCommandSettingsSection.tsx:37
+msgid "Another bb at {0} comes first on your PATH. Remove it to install this one."
+msgstr "Another bb at {0} comes first on your PATH. Remove it to install this one."
+
+#: src/components/settings/ApplicationLinkApprovalsSettings.tsx:36
+msgid "App links"
+msgstr "App links"
+
+#: src/components/settings/settings-sections.ts:12
+msgid "Appearance"
+msgstr "Appearance"
+
+#: src/core-contributions/thread-actions.ts:384
+msgid "Archive"
+msgstr "Archive"
+
+#: src/components/settings/settings-sections.ts:30
+msgid "Archived threads"
+msgstr "Archived threads"
+
+#: src/views/SettingsView.tsx:1036
+msgid "Ask before archiving a thread with unarchived child threads."
+msgstr "Ask before archiving a thread with unarchived child threads."
+
+#: src/components/settings/settings-search.ts:60
+#: src/views/SettingsView.tsx:922
+msgid "Ask before quitting"
+msgstr "Ask before quitting"
+
+#: src/views/SettingsView.tsx:1023
+msgid "Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server."
+msgstr "Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server."
+
+#: src/views/SettingsView.tsx:1120
+msgid "Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently."
+msgstr "Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently."
+
+#: src/components/sidebar/sidebarNavigationItems.ts:114
+msgid "Automations"
+msgstr "Automations"
+
+#: src/components/thread/ThreadActionMenuItems.tsx:259
+msgid "Back"
+msgstr "Back"
+
+#: src/components/settings/settings-search.ts:57
+msgid "background"
+msgstr "background"
+
+#: src/components/settings/ApplicationLinkApprovalsSettings.tsx:37
+msgid "BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced."
+msgstr "BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced."
+
+#: src/components/settings/CliSkillsSettingsSection.tsx:64
+msgid "bb CLI skills"
+msgstr "bb CLI skills"
+
+#: src/views/SettingsView.tsx:675
+msgid "bb puts this in front of every branch it creates for a worktree, such as {draft}{MANAGED_BRANCH_PREFIX_EXAMPLE_SLUG}. Leave it empty for no prefix."
+msgstr "bb puts this in front of every branch it creates for a worktree, such as {draft}{MANAGED_BRANCH_PREFIX_EXAMPLE_SLUG}. Leave it empty for no prefix."
+
+#: src/components/settings/settings-search.ts:103
+msgid "branch name"
+msgstr "branch name"
+
+#: src/components/settings/settings-sections.ts:14
+msgid "Browser"
+msgstr "Browser"
+
+#: src/components/settings/InstallCliSkillsDialog.tsx:127
+#: src/components/settings/KeyboardSettingsSection.tsx:817
+msgid "Cancel"
+msgstr "Cancel"
+
+#: src/components/settings/settings-search.ts:70
+msgid "child threads"
+msgstr "child threads"
+
+#: src/components/settings/InstallCliSkillsDialog.tsx:77
+msgid "Choose the machines to install them onto. Each one gets the skills in ~/.agents/skills and ~/.claude/skills, replacing any copy already there."
+msgstr "Choose the machines to install them onto. Each one gets the skills in ~/.agents/skills and ~/.claude/skills, replacing any copy already there."
+
+#: src/components/settings/settings-search.ts:74
+msgid "clear context"
+msgstr "clear context"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:452
+msgid "Clear shortcut for {commandLabel}"
+msgstr "Clear shortcut for {commandLabel}"
+
+#: src/components/settings/CliCommandSettingsSection.tsx:48
+msgid "Command line"
+msgstr "Command line"
+
+#: src/components/settings/settings-search.ts:70
+msgid "confirm"
+msgstr "confirm"
+
+#: src/components/settings/CliSkillsSettingsSection.tsx:32
+msgid "Connect a machine to install them into ~/.agents/skills and ~/.claude/skills."
+msgstr "Connect a machine to install them into ~/.agents/skills and ~/.claude/skills."
+
+#: src/core-contributions/thread-actions.ts:207
+msgid "Copy link"
+msgstr "Copy link"
+
+#: src/views/SettingsView.tsx:921
+msgid "Copy on select"
+msgstr "Copy on select"
+
+#: src/components/settings/ApplicationLinkApprovalsSettings.tsx:28
+msgid "Couldn't remove app link approval"
+msgstr "Couldn't remove app link approval"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:385
+msgid "Custom"
+msgstr "Custom"
+
+#: src/components/plugin/PluginSidebarFooterItems.tsx:384
+#: src/components/plugin/PluginSidebarFooterItems.tsx:424
+#: src/components/sidebar/SidebarFooterCustomizeHeader.tsx:19
+msgid "Customize footer"
+msgstr "Customize footer"
+
+#: src/components/sidebar/SidebarNavigationCustomizePopover.tsx:35
+msgid "Customize navigation"
+msgstr "Customize navigation"
+
+#: src/components/settings/settings-search.ts:125
+msgid "debug"
+msgstr "debug"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:431
+msgid "Default shortcut left unbound: also used by {defaultConflictNames}."
+msgstr "Default shortcut left unbound: also used by {defaultConflictNames}."
+
+#: src/components/settings/settings-search.ts:65
+#: src/views/SettingsView.tsx:915
+msgid "Default thread followup behavior"
+msgstr "Default thread followup behavior"
+
+#: src/core-contributions/thread-actions.ts:443
+msgid "Delete"
+msgstr "Delete"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:360
+#: src/components/settings/KeyboardSettingsSection.tsx:384
+msgid "Desktop"
+msgstr "Desktop"
+
+#: src/components/settings/settings-sections.ts:19
+msgid "Devices"
+msgstr "Devices"
+
+#: src/components/settings/InstallCliSkillsDialog.tsx:47
+msgid "Disconnected"
+msgstr "Disconnected"
+
+#: src/components/sidebar/SidebarFooterCustomizeHeader.tsx:29
+msgid "Done"
+msgstr "Done"
+
+#: src/views/SettingsView.tsx:1048
+msgid "Earlier messages stay in the thread for you to read. The agent doesn't see them."
+msgstr "Earlier messages stay in the thread for you to read. The agent doesn't see them."
+
+#: src/views/SettingsView.tsx:630
+msgid "English"
+msgstr "English"
+
+#: src/components/settings/settings-search.ts:66
+msgid "enter"
+msgstr "enter"
+
+#: src/views/SettingsView.tsx:621
+msgid "Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run."
+msgstr "Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run."
+
+#: src/views/SettingsView.tsx:626
+msgid "Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later."
+msgstr "Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later."
+
+#: src/components/settings/settings-sections.ts:23
+msgid "Environment variables"
+msgstr "Environment variables"
+
+#: src/components/settings/settings-sections.ts:28
+msgid "Experiments"
+msgstr "Experiments"
+
+#: src/components/settings/settings-sections.ts:15
+msgid "Files"
+msgstr "Files"
+
+#: src/components/settings/settings-search.ts:66
+msgid "follow-up"
+msgstr "follow-up"
+
+#: src/components/settings/settings-sections.ts:9
+msgid "General"
+msgstr "General"
+
+#: src/components/settings/settings-search.ts:103
+msgid "git"
+msgstr "git"
+
+#: src/components/sidebar/SidebarHistoryNavigationControls.tsx:109
+msgid "Go back"
+msgstr "Go back"
+
+#: src/components/sidebar/SidebarHistoryNavigationControls.tsx:116
+msgid "Go forward"
+msgstr "Go forward"
+
+#: src/components/settings/settings-sections.ts:29
+msgid "Help & community"
+msgstr "Help & community"
+
+#: src/components/plugin/PluginSidebarFooterItems.tsx:431
+msgid "Hide footer"
+msgstr "Hide footer"
+
+#: src/components/plugin/PluginSidebarFooterItems.tsx:380
+msgid "Hide from footer"
+msgstr "Hide from footer"
+
+#: src/components/settings/settings-search.ts:117
+msgid "hide models"
+msgstr "hide models"
+
+#: src/views/SettingsView.tsx:1161
+msgid "Hide the custom models from config.json in every model picker, so a screen share does not show them."
+msgstr "Hide the custom models from config.json in every model picker, so a screen share does not show them."
+
+#: src/components/settings/settings-search.ts:74
+msgid "history"
+msgstr "history"
+
+#: src/components/settings/CliCommandSettingsSection.tsx:72
+#: src/components/settings/CliSkillsSettingsSection.tsx:81
+#: src/components/settings/InstallCliSkillsDialog.tsx:134
+msgid "Install"
+msgstr "Install"
+
+#: src/components/settings/CliCommandSettingsSection.tsx:69
+msgid "Install {CLI_COMMAND_SETTING_LABEL}"
+msgstr "Install {CLI_COMMAND_SETTING_LABEL}"
+
+#: src/components/settings/CliSkillsSettingsSection.tsx:79
+msgid "Install {settingLabel}"
+msgstr "Install {settingLabel}"
+
+#: src/components/settings/InstallCliSkillsDialog.tsx:74
+msgid "Install bb CLI skills"
+msgstr "Install bb CLI skills"
+
+#: src/components/settings/CliCommandSettingsSection.tsx:29
+msgid "Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it."
+msgstr "Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it."
+
+#: src/components/settings/CliSkillsSettingsSection.tsx:31
+msgid "Install them into ~/.agents/skills and ~/.claude/skills so agents outside bb can use the bb CLI."
+msgstr "Install them into ~/.agents/skills and ~/.claude/skills so agents outside bb can use the bb CLI."
+
+#: src/components/settings/CliCommandSettingsSection.tsx:52
+#: src/components/settings/CliSkillsSettingsSection.tsx:47
+#: src/components/settings/InstallCliSkillsDialog.tsx:29
+msgid "Installed"
+msgstr "Installed"
+
+#. placeholder {0}: status.installedPath
+#: src/components/settings/CliCommandSettingsSection.tsx:26
+msgid "Installed at {0}, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb."
+msgstr "Installed at {0}, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb."
+
+#. placeholder {0}: status.installedPath
+#: src/components/settings/CliCommandSettingsSection.tsx:25
+msgid "Installed at {0}. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex."
+msgstr "Installed at {0}. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex."
+
+#. placeholder {0}: known.length
+#: src/components/settings/CliSkillsSettingsSection.tsx:50
+msgid "Installed on {installed} of {0} machines"
+msgstr "Installed on {installed} of {0} machines"
+
+#: src/components/settings/settings-sections.ts:26
+msgid "Installed plugins"
+msgstr "Installed plugins"
+
+#. placeholder {0}: hostNames(installed)
+#: src/components/settings/CliSkillsSettingsSection.tsx:95
+msgid "Installed the bb CLI skills on {0}"
+msgstr "Installed the bb CLI skills on {0}"
+
+#: src/components/settings/CliSkillsSettingsSection.tsx:81
+#: src/components/settings/InstallCliSkillsDialog.tsx:134
+msgid "Installing…"
+msgstr "Installing…"
+
+#: src/components/settings/settings-search.ts:53
+msgid "interface"
+msgstr "interface"
+
+#: src/views/SettingsView.tsx:939
+msgid "Interface"
+msgstr "Interface"
+
+#: src/components/settings/settings-sections.ts:13
+msgid "Keyboard"
+msgstr "Keyboard"
+
+#: src/components/settings/settings-search.ts:52
+#: src/views/SettingsView.tsx:924
+msgid "Language"
+msgstr "Language"
+
+#: src/views/SettingsView.tsx:942
+msgid "Language of the bb interface."
+msgstr "Language of the bb interface."
+
+#: src/views/SettingsView.tsx:1083
+msgid "Links"
+msgstr "Links"
+
+#: src/components/settings/VoiceInputSettingsSection.tsx:134
+#: src/components/settings/VoiceInputSettingsSection.tsx:145
+msgid "Load microphones"
+msgstr "Load microphones"
+
+#: src/components/settings/VoiceInputSettingsSection.tsx:134
+msgid "Loading microphones"
+msgstr "Loading microphones"
+
+#: src/components/settings/VoiceInputSettingsSection.tsx:75
+msgid "Loading microphones."
+msgstr "Loading microphones."
+
+#: src/components/settings/LazySettingsSidebar.tsx:19
+msgid "Loading settings navigation"
+msgstr "Loading settings navigation"
+
+#: src/components/settings/ApplicationLinkApprovalsSettings.tsx:41
+msgid "Loading…"
+msgstr "Loading…"
+
+#: src/components/settings/settings-search.ts:53
+msgid "locale"
+msgstr "locale"
+
+#: src/components/settings/settings-search.ts:125
+msgid "logs"
+msgstr "logs"
+
+#: src/components/settings/settings-sections.ts:17
+msgid "Machines"
+msgstr "Machines"
+
+#: src/core-contributions/thread-actions.ts:229
+#: src/core-contributions/thread-actions.ts:251
+msgid "Mark read"
+msgstr "Mark read"
+
+#: src/core-contributions/thread-actions.ts:229
+#: src/core-contributions/thread-actions.ts:251
+msgid "Mark unread"
+msgstr "Mark unread"
+
+#: src/components/settings/VoiceInputSettingsSection.tsx:112
+msgid "Microphone"
+msgstr "Microphone"
+
+#: src/components/settings/settings-sections.ts:18
+msgid "Mobile"
+msgstr "Mobile"
+
+#: src/components/sidebar/sidebarFooterPreferences.ts:79
+msgid "Mobile apps"
+msgstr "Mobile apps"
+
+#: src/components/plugin/PluginSidebarFooterItems.tsx:401
+msgid "More"
+msgstr "More"
+
+#: src/components/plugin/PluginSidebarFooterItems.tsx:396
+msgid "More footer actions"
+msgstr "More footer actions"
+
+#: src/components/settings/settings-search.ts:56
+#: src/views/SettingsView.tsx:914
+msgid "Navigate to threads on creation"
+msgstr "Navigate to threads on creation"
+
+#: src/components/settings/settings-search.ts:102
+#: src/views/SettingsView.tsx:651
+msgid "New branch prefix"
+msgstr "New branch prefix"
+
+#: src/components/settings/settings-search.ts:57
+msgid "new thread"
+msgstr "new thread"
+
+#: src/components/sidebar/sidebarNavigationItems.ts:75
+msgid "New thread"
+msgstr "New thread"
+
+#: src/core-contributions/thread-actions.ts:185
+msgid "New thread in environment"
+msgstr "New thread in environment"
+
+#: src/components/settings/ApplicationLinkApprovalsSettings.tsx:48
+msgid "No apps are always allowed."
+msgstr "No apps are always allowed."
+
+#: src/views/SettingsView.tsx:689
+msgid "No prefix"
+msgstr "No prefix"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:857
+msgid "No shortcuts match “{search}”."
+msgstr "No shortcuts match “{search}”."
+
+#: src/components/settings/CliSkillsSettingsSection.tsx:54
+#: src/components/settings/InstallCliSkillsDialog.tsx:33
+msgid "Not installed"
+msgstr "Not installed"
+
+#: src/core-contributions/thread-actions.ts:114
+msgid "Notify parent"
+msgstr "Notify parent"
+
+#: src/components/settings/settings-search.ts:57
+msgid "open"
+msgstr "open"
+
+#: src/components/settings/settings-search.ts:92
+#: src/views/SettingsView.tsx:919
+msgid "Open links in the in-app browser"
+msgstr "Open links in the in-app browser"
+
+#: src/views/SettingsView.tsx:1088
+msgid "Open web links inside bb."
+msgstr "Open web links inside bb."
+
+#: src/components/settings/CliSkillsSettingsSection.tsx:53
+#: src/components/settings/InstallCliSkillsDialog.tsx:31
+msgid "Out of date"
+msgstr "Out of date"
+
+#: src/core-contributions/thread-actions.ts:277
+#: src/core-contributions/thread-actions.ts:300
+msgid "Pin"
+msgstr "Pin"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:511
+msgid "Plugin commands"
+msgstr "Plugin commands"
+
+#: src/components/settings/settings-sections.ts:27
+msgid "Plugin marketplaces"
+msgstr "Plugin marketplaces"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:517
+msgid "Plugin: {pluginId}"
+msgstr "Plugin: {pluginId}"
+
+#: src/components/sidebar/sidebarNavigationItems.ts:89
+msgid "Plugins"
+msgstr "Plugins"
+
+#: src/components/settings/settings-search.ts:98
+msgid "port"
+msgstr "port"
+
+#: src/components/settings/settings-search.ts:49
+msgid "preferences"
+msgstr "preferences"
+
+#: src/components/settings/VoiceInputSettingsSection.tsx:98
+msgid "Preferred microphone is disconnected. Using another input until it reconnects."
+msgstr "Preferred microphone is disconnected. Using another input until it reconnects."
+
+#: src/components/settings/KeyboardSettingsSection.tsx:116
+msgid "Press a non-modifier key."
+msgstr "Press a non-modifier key."
+
+#: src/components/settings/KeyboardSettingsSection.tsx:157
+msgid "Press keys"
+msgstr "Press keys"
+
+#: src/components/settings/settings-search.ts:117
+#: src/components/settings/settings-search.ts:121
+msgid "privacy"
+msgstr "privacy"
+
+#: src/views/SettingsView.tsx:1157
+msgid "Privacy & diagnostics"
+msgstr "Privacy & diagnostics"
+
+#: src/components/project/ProjectActionsMenu.tsx:69
+msgid "Project settings"
+msgstr "Project settings"
+
+#: src/components/settings/settings-sections.ts:16
+msgid "Projects"
+msgstr "Projects"
+
+#: src/components/settings/settings-sections.ts:10
+msgid "Providers"
+msgstr "Providers"
+
+#: src/components/settings/settings-search.ts:66
+msgid "queue"
+msgstr "queue"
+
+#: src/views/SettingsView.tsx:620
+#: src/views/SettingsView.tsx:980
+msgid "Queue"
+msgstr "Queue"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:134
+msgid "Record shortcut for {label}, current shortcut {formattedShortcut}"
+msgstr "Record shortcut for {label}, current shortcut {formattedShortcut}"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:133
+msgid "Recording shortcut for {label}. Press keys or Escape to cancel."
+msgstr "Recording shortcut for {label}. Press keys or Escape to cancel."
+
+#: src/core-contributions/thread-actions.ts:357
+msgid "Regenerate title"
+msgstr "Regenerate title"
+
+#: src/components/settings/settings-search.ts:98
+msgid "remote"
+msgstr "remote"
+
+#: src/components/project/ProjectActionsMenu.tsx:102
+#: src/components/settings/CliCommandSettingsSection.tsx:72
+msgid "Remove"
+msgstr "Remove"
+
+#: src/components/settings/CliCommandSettingsSection.tsx:68
+msgid "Remove {CLI_COMMAND_SETTING_LABEL}"
+msgstr "Remove {CLI_COMMAND_SETTING_LABEL}"
+
+#: src/components/settings/ApplicationLinkApprovalsSettings.tsx:74
+msgid "Remove {scheme} approval"
+msgstr "Remove {scheme} approval"
+
+#: src/components/project/ProjectActionsMenu.tsx:79
+#: src/core-contributions/thread-actions.ts:345
+msgid "Rename"
+msgstr "Rename"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:810
+msgid "Replace binding"
+msgstr "Replace binding"
+
+#: src/components/sidebar/sidebarFooterPreferences.ts:93
+msgid "Report a bug"
+msgstr "Report a bug"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:767
+msgid "Reset all"
+msgstr "Reset all"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:463
+msgid "Reset shortcut for {commandLabel}"
+msgstr "Reset shortcut for {commandLabel}"
+
+#: src/views/SettingsView.tsx:923
+msgid "Resume interrupted threads after a restart"
+msgstr "Resume interrupted threads after a restart"
+
+#: src/views/SettingsView.tsx:1060
+msgid "Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward."
+msgstr "Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward."
+
+#: src/components/settings/settings-search.ts:97
+#: src/views/SettingsView.tsx:920
+msgid "Rewrite localhost links"
+msgstr "Rewrite localhost links"
+
+#: src/views/SettingsView.tsx:631
+msgid "Russian"
+msgstr "Russian"
+
+#: src/components/settings/settings-search.ts:117
+msgid "screen share"
+msgstr "screen share"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:785
+msgid "Search keyboard shortcuts"
+msgstr "Search keyboard shortcuts"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:627
+msgid "Search results"
+msgstr "Search results"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:787
+msgid "Search shortcuts"
+msgstr "Search shortcuts"
+
+#: src/components/sidebar/sidebarNavigationItems.ts:83
+msgid "Search threads"
+msgstr "Search threads"
+
+#: src/views/SettingsView.tsx:1173
+msgid "Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server."
+msgstr "Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server."
+
+#: src/components/layout/AppLayout.tsx:684
+#: src/components/layout/AppLayout.tsx:715
+#: src/components/settings/LazySettingsSidebar.tsx:13
+#: src/components/settings/settings-page-title.ts:41
+#: src/components/settings/SettingsSidebar.tsx:366
+#: src/components/sidebar/AppSidebar.tsx:319
+#: src/components/sidebar/NavRailSettingsButton.tsx:22
+#: src/components/sidebar/sidebarFooterPreferences.ts:74
+msgid "Settings"
+msgstr "Settings"
+
+#. placeholder {0}: settingsShortcut.label
+#: src/components/sidebar/AppSidebar.tsx:318
+#: src/components/sidebar/NavRailSettingsButton.tsx:21
+msgid "Settings ({0})"
+msgstr "Settings ({0})"
+
+#: src/components/settings/settings-search.ts:120
+#: src/views/SettingsView.tsx:1154
+msgid "Share anonymous usage data"
+msgstr "Share anonymous usage data"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:796
+msgid "Shortcut already used by {pendingConflictNames}. Replace it with {pendingCommandName}?"
+msgstr "Shortcut already used by {pendingConflictNames}. Replace it with {pendingCommandName}?"
+
+#: src/components/settings/settings-search.ts:124
+#: src/views/SettingsView.tsx:1155
+msgid "Show diagnostic events"
+msgstr "Show diagnostic events"
+
+#: src/components/plugin/PluginSidebarFooterItems.tsx:431
+msgid "Show footer"
+msgstr "Show footer"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:773
+#: src/components/settings/KeyboardSettingsSection.tsx:776
+msgid "Show keyboard hints when holding CMD / Control"
+msgstr "Show keyboard hints when holding CMD / Control"
+
+#: src/components/settings/settings-search.ts:73
+#: src/views/SettingsView.tsx:917
+msgid "Show messages from before a context clear"
+msgstr "Show messages from before a context clear"
+
+#: src/views/SettingsView.tsx:1185
+msgid "Show provider environment resolution and unhandled provider events for troubleshooting."
+msgstr "Show provider environment resolution and unhandled provider events for troubleshooting."
+
+#: src/views/SettingsView.tsx:1072
+msgid "Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output."
+msgstr "Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output."
+
+#: src/components/settings/KeyboardSettingsSection.tsx:772
+msgid "Show shortcut badges after holding Command or Control."
+msgstr "Show shortcut badges after holding Command or Control."
+
+#: src/components/sidebar/SidebarNavigationCustomize.tsx:45
+#: src/components/sidebar/SidebarNavigationHost.tsx:212
+msgid "Sidebar navigation"
+msgstr "Sidebar navigation"
+
+#: src/components/settings/CliSkillsSettingsSection.tsx:66
+#: src/components/sidebar/sidebarNavigationItems.ts:112
+msgid "Skills"
+msgstr "Skills"
+
+#: src/components/settings/settings-search.ts:66
+msgid "steer"
+msgstr "steer"
+
+#: src/views/SettingsView.tsx:625
+#: src/views/SettingsView.tsx:980
+msgid "Steer"
+msgstr "Steer"
+
+#: src/components/settings/settings-search.ts:116
+#: src/views/SettingsView.tsx:1153
+msgid "Streamer mode"
+msgstr "Streamer mode"
+
+#: src/views/SettingsView.tsx:918
+msgid "Summarize shell commands"
+msgstr "Summarize shell commands"
+
+#: src/components/layout/LanguageToggleButton.tsx:15
+msgid "Switch interface to English"
+msgstr "Switch interface to English"
+
+#: src/components/layout/LanguageToggleButton.tsx:14
+msgid "Switch interface to Russian"
+msgstr "Switch interface to Russian"
+
+#: src/components/settings/VoiceInputSettingsSection.tsx:48
+#: src/components/settings/VoiceInputSettingsSection.tsx:52
+msgid "System default"
+msgstr "System default"
+
+#: src/components/settings/settings-search.ts:121
+msgid "telemetry"
+msgstr "telemetry"
+
+#: src/views/SettingsView.tsx:1117
+msgid "Terminals"
+msgstr "Terminals"
+
+#: src/components/settings/InstallCliSkillsDialog.tsx:66
+msgid "the selected machine"
+msgstr "the selected machine"
+
+#: src/components/settings/InstallCliSkillsDialog.tsx:78
+msgid "The skills go in ~/.agents/skills and ~/.claude/skills on {singleHostName}, replacing any copy already there."
+msgstr "The skills go in ~/.agents/skills and ~/.claude/skills on {singleHostName}, replacing any copy already there."
+
+#: src/components/settings/VoiceInputSettingsSection.tsx:72
+msgid "This browser does not expose microphone devices."
+msgstr "This browser does not expose microphone devices."
+
+#: src/views/SettingsView.tsx:678
+msgid "This prefix cannot start a valid git branch name."
+msgstr "This prefix cannot start a valid git branch name."
+
+#: src/components/settings/settings-search.ts:69
+#: src/views/SettingsView.tsx:916
+msgid "Thread archive confirmation"
+msgstr "Thread archive confirmation"
+
+#: src/views/SettingsView.tsx:957
+msgid "Threads"
+msgstr "Threads"
+
+#: src/components/settings/settings-search.ts:53
+msgid "translation"
+msgstr "translation"
+
+#: src/components/settings/settings-search.ts:125
+msgid "troubleshooting"
+msgstr "troubleshooting"
+
+#: src/components/settings/ApplicationLinkApprovalsSettings.tsx:29
+msgid "Try again."
+msgstr "Try again."
+
+#: src/core-contributions/thread-actions.ts:384
+msgid "Unarchive"
+msgstr "Unarchive"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:103
+msgid "unassigned"
+msgstr "unassigned"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:159
+msgid "Unassigned"
+msgstr "Unassigned"
+
+#: src/core-contributions/thread-actions.ts:277
+#: src/core-contributions/thread-actions.ts:300
+msgid "Unpin"
+msgstr "Unpin"
+
+#: src/components/settings/VoiceInputSettingsSection.tsx:45
+msgid "Unsupported"
+msgstr "Unsupported"
+
+#: src/components/settings/settings-sections.ts:25
+msgid "Updates"
+msgstr "Updates"
+
+#: src/components/settings/settings-search.ts:93
+#: src/components/settings/settings-search.ts:98
+msgid "url"
+msgstr "url"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:120
+msgid "Use Command, Control, or Alt with a key."
+msgstr "Use Command, Control, or Alt with a key."
+
+#: src/components/settings/VoiceInputSettingsSection.tsx:100
+msgid "Used for prompt voice input."
+msgstr "Used for prompt voice input."
+
+#: src/components/settings/VoiceInputSettingsSection.tsx:122
+msgid "Voice input"
+msgstr "Voice input"
+
+#: src/components/settings/settings-search.ts:93
+msgid "web"
+msgstr "web"
+
+#: src/components/settings/KeyboardSettingsSection.tsx:359
+msgid "Web"
+msgstr "Web"
+
+#: src/views/SettingsView.tsx:969
+msgid "What Enter does in the prompt box while the thread runs."
+msgstr "What Enter does in the prompt box while the thread runs."
+
+#: src/views/SettingsView.tsx:933
+msgid "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {exampleHref} → {rewrittenHref}"
+msgstr "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {exampleHref} → {rewrittenHref}"
+
+#: src/components/settings/settings-search.ts:103
+msgid "worktree"
+msgstr "worktree"

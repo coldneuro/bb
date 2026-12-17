@@ -1,3 +1,4 @@
+import { useTranslate } from "./language.js";
 import { forwardRef, type ComponentProps, type ReactNode } from "react";
 import {
   experimental_SidebarNavigationIcon as SidebarNavigationIcon,
@@ -113,6 +114,7 @@ function RailItem({ item }: { item: ExperimentalSidebarNavigationItem }) {
 }
 
 export function Rail() {
+  const t = useTranslate();
   const { items, isHomeActive, actions } = experimental_useSidebarNavigation();
 
   const destinations = items.filter(
@@ -133,7 +135,7 @@ export function Rail() {
       >
         <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-1.5 overflow-y-auto py-0.5 [scrollbar-width:none]">
           <RailButton
-            label="Home"
+            label={t("Home")}
             active={isHomeActive}
             onClick={(event) =>
               actions.goHome({
@@ -151,8 +153,8 @@ export function Rail() {
               <RailButton
                 label={
                   hiddenBadgeLabels.length > 0
-                    ? `More, ${hiddenBadgeLabels.join(", ")}`
-                    : "More"
+                    ? `${t("More")}, ${hiddenBadgeLabels.join(", ")}`
+                    : t("More")
                 }
               >
                 <Icon name="MoreHorizontal" aria-hidden="true" />

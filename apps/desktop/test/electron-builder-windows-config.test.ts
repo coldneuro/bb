@@ -19,7 +19,7 @@ const printedConfigSchema = z
   })
   .passthrough();
 
-async function printConfig(args: string[], channel: string) {
+async function printConfig(args: string[], channel: string, russian = false) {
   const { stdout } = await execFileAsync(
     process.execPath,
     ["scripts/run-electron-builder.mjs", ...args, "--print-config"],
@@ -27,6 +27,7 @@ async function printConfig(args: string[], channel: string) {
       cwd: desktopPackageRoot,
       env: {
         BB_DESKTOP_RELEASE_CHANNEL: channel,
+        BB_DESKTOP_RUSSIAN_BUILD: russian ? "1" : "0",
         PATH: process.env.PATH,
       },
     },
@@ -42,6 +43,18 @@ describe("electron-builder Windows config", () => {
     expect(config.win.icon).toBe("assets/icon.png");
     expect(config.nsis).toEqual({ oneClick: true, perMachine: false });
     expect(config.extraMetadata).toEqual({ name: "bb" });
+  });
+
+  it("gives the localized build its own installer and disables the upstream feed", async () => {
+    const config = await printConfig(["--win", "--x64"], "latest", true);
+
+    expect(config).toMatchObject({
+      appId: "dev.bb.desktop.ru",
+      productName: "bb RU",
+      artifactName: "bb-ru-${version}-${arch}.${ext}",
+      extraMetadata: { name: "bb-ru" },
+      publish: null,
+    });
   });
 
   it("keeps the nightly install apart from the stable one", async () => {

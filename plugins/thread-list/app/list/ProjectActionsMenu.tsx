@@ -1,3 +1,4 @@
+import { useLanguage, useTranslate } from "../language.js";
 import type { MouseEvent, ReactNode } from "react";
 import {
   ContextMenu,
@@ -5,7 +6,10 @@ import {
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
 import { useIsCompactViewport } from "@/components/ui/hooks/use-compact-viewport";
-import { ActionMenuItem, ActionMenuSeparator } from "@/components/ui/action-menu-items";
+import {
+  ActionMenuItem,
+  ActionMenuSeparator,
+} from "@/components/ui/action-menu-items";
 import { CompactLongPressMenu } from "@/components/ui/compact-long-press-menu";
 import type { SidebarProject } from "../model/use-sidebar-data.js";
 
@@ -40,13 +44,18 @@ export function ProjectActionsMenuItems({
   onRemove,
   extraActions,
 }: ProjectActionsMenuItemsProps) {
+  const t = useTranslate();
   return (
     <>
-      <ActionMenuItem surface={surface} icon="Settings" href={project.settingsHref}>
-        Project settings
+      <ActionMenuItem
+        surface={surface}
+        icon="Settings"
+        href={project.settingsHref}
+      >
+        {t("Project settings")}
       </ActionMenuItem>
       <ActionMenuItem surface={surface} icon="Edit" onSelect={onRename}>
-        Rename
+        {t("Rename")}
       </ActionMenuItem>
       {extraActions?.(surface)}
       <ActionMenuSeparator surface={surface} />
@@ -56,7 +65,7 @@ export function ProjectActionsMenuItems({
         variant="destructive"
         onSelect={onRemove}
       >
-        Remove
+        {t("Remove")}
       </ActionMenuItem>
     </>
   );
@@ -81,9 +90,14 @@ function ProjectActionsCompactLongPressMenu({
   onRemove,
   extraActions,
 }: ProjectActionsContextMenuProps) {
+  const language = useLanguage();
   return (
     <CompactLongPressMenu
-      label={`${project.name} actions`}
+      label={
+        language === "ru"
+          ? `Действия: ${project.name}`
+          : `${project.name} actions`
+      }
       onOpenChange={onOpenChange}
       disabled={disabled}
       items={
@@ -111,13 +125,18 @@ function ProjectActionsDesktopContextMenu({
   onCloseAutoFocus,
   extraActions,
 }: ProjectActionsContextMenuProps) {
+  const language = useLanguage();
   return (
     <ContextMenu onOpenChange={onOpenChange}>
       <ContextMenuTrigger asChild disabled={disabled}>
         {children}
       </ContextMenuTrigger>
       <ContextMenuContent
-        aria-label={`${project.name} actions`}
+        aria-label={
+          language === "ru"
+            ? `Действия: ${project.name}`
+            : `${project.name} actions`
+        }
         onCloseAutoFocus={onCloseAutoFocus}
         onClick={stopProjectActionsMenuClickPropagation}
       >
