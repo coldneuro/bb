@@ -5,6 +5,10 @@ import { DevicesSettingsSection } from "@/components/settings/DevicesSettingsSec
 import { MachineEnvironmentSettings } from "@/components/settings/MachineEnvironmentSettings";
 import { MachineAccessSettings } from "@/components/settings/MachineAccessSettings";
 import { useLingui } from "@lingui/react/macro";
+import {
+  EARLY_ADOPTER_LABEL,
+  EXPERIMENT_DEFINITIONS,
+} from "@/components/settings/experiment-settings-copy";
 import { msg } from "@lingui/core/macro";
 import type { MessageDescriptor } from "@lingui/core";
 import { useMemo, useRef, useState, type ReactNode } from "react";
@@ -122,12 +126,12 @@ const LOCAL_EDITOR_INTEGRATION_DOCS_URL =
   "https://github.com/get-bb/bb/blob/main/docs/multiple-devices.md#open-bb-from-another-browser";
 
 interface ThemePreferenceOption {
-  label: string;
+  label: MessageDescriptor;
   value: ThemePreference;
 }
 
 interface FaviconColorOption {
-  label: string;
+  label: MessageDescriptor;
   value: FaviconColorPreference;
 }
 
@@ -238,40 +242,41 @@ interface ExperimentsSettingsSectionProps {
 }
 
 const THEME_PREFERENCE_OPTIONS: ReadonlyArray<ThemePreferenceOption> = [
-  { label: "System", value: "system" },
-  { label: "Light", value: "light" },
-  { label: "Dark", value: "dark" },
+  { label: msg`System`, value: "system" },
+  { label: msg`Light`, value: "light" },
+  { label: msg`Dark`, value: "dark" },
 ];
 
-const THEME_PREFERENCE_LABELS: Record<ThemePreference, string> = {
-  dark: "Dark",
-  light: "Light",
-  system: "System",
+const THEME_PREFERENCE_LABELS: Record<ThemePreference, MessageDescriptor> = {
+  dark: msg`Dark`,
+  light: msg`Light`,
+  system: msg`System`,
 };
 
 const FAVICON_COLOR_OPTIONS: ReadonlyArray<FaviconColorOption> = [
-  { label: "Default", value: "default" },
-  { label: "Red", value: "red" },
-  { label: "Orange", value: "orange" },
-  { label: "Yellow", value: "yellow" },
-  { label: "Green", value: "green" },
-  { label: "Teal", value: "teal" },
-  { label: "Blue", value: "blue" },
-  { label: "Purple", value: "purple" },
-  { label: "Pink", value: "pink" },
+  { label: msg`Default`, value: "default" },
+  { label: msg`Red`, value: "red" },
+  { label: msg`Orange`, value: "orange" },
+  { label: msg`Yellow`, value: "yellow" },
+  { label: msg`Green`, value: "green" },
+  { label: msg`Teal`, value: "teal" },
+  { label: msg`Blue`, value: "blue" },
+  { label: msg`Purple`, value: "purple" },
+  { label: msg`Pink`, value: "pink" },
 ];
 
-const FAVICON_COLOR_LABELS: Record<FaviconColorPreference, string> = {
-  blue: "Blue",
-  default: "Default",
-  green: "Green",
-  orange: "Orange",
-  pink: "Pink",
-  purple: "Purple",
-  red: "Red",
-  teal: "Teal",
-  yellow: "Yellow",
-};
+const FAVICON_COLOR_LABELS: Record<FaviconColorPreference, MessageDescriptor> =
+  {
+    blue: msg`Blue`,
+    default: msg`Default`,
+    green: msg`Green`,
+    orange: msg`Orange`,
+    pink: msg`Pink`,
+    purple: msg`Purple`,
+    red: msg`Red`,
+    teal: msg`Teal`,
+    yellow: msg`Yellow`,
+  };
 
 const SETTINGS_DROPDOWN_TRIGGER_CLASS =
   "h-7 w-full justify-between border-border/60 bg-card px-2 text-xs @min-[36rem]/settings:w-36";
@@ -280,8 +285,7 @@ const SETTINGS_DROPDOWN_CONTENT_CLASS =
 
 const CREATE_CUSTOM_PALETTE_PROMPT =
   "Create a custom bb palette. First run `bb theme dir` to find the custom theme directory. Ask me for the palette name and visual direction, then create `<theme-dir>/<name>/theme.css` with light and dark theme variables compatible with bb's theme tokens.";
-const PALETTE_SETTING_DESCRIPTION =
-  "Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt.";
+const PALETTE_SETTING_DESCRIPTION = msg`Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt.`;
 
 interface PaletteMenuItemProps {
   active: boolean;
@@ -337,10 +341,11 @@ function FaviconColorSettingsControl({
   faviconColor,
   onFaviconColorChange,
 }: FaviconColorSettingsControlProps) {
+  const { t } = useLingui();
   return (
     <SettingsWithControl
-      label="Favicon color"
-      description="Tint browser tabs to tell instances apart."
+      label={t`Favicon color`}
+      description={t`Tint browser tabs to tell instances apart.`}
     >
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -348,13 +353,13 @@ function FaviconColorSettingsControl({
             variant="outline"
             size="sm"
             className={SETTINGS_DROPDOWN_TRIGGER_CLASS}
-            aria-label="Favicon color"
+            aria-label={t`Favicon color`}
             disabled={disabled}
           >
             <span className="flex min-w-0 items-center gap-2">
               <FaviconColorPreview value={faviconColor} />
               <span className="min-w-0 truncate">
-                {FAVICON_COLOR_LABELS[faviconColor]}
+                {t(FAVICON_COLOR_LABELS[faviconColor])}
               </span>
             </span>
             <Icon
@@ -373,7 +378,7 @@ function FaviconColorSettingsControl({
               onSelect={() => onFaviconColorChange(option.value)}
             >
               <FaviconColorPreview value={option.value} />
-              {option.label}
+              {t(option.label)}
               <Icon
                 name="Check"
                 className={cn(
@@ -722,6 +727,7 @@ export function AppearanceSettingsSection({
   onThemePreferenceChange,
   themePreference,
 }: AppearanceSettingsSectionProps) {
+  const { t } = useLingui();
   const paletteSelectedRef = useRef(false);
   const previewPalette = (themeId: string | null) => {
     if (themeId === null && paletteSelectedRef.current) return;
@@ -733,18 +739,18 @@ export function AppearanceSettingsSection({
   };
   return (
     <>
-      <SettingsSection title="Theme">
+      <SettingsSection title={t`Theme`}>
         <div className="space-y-5">
-          <SettingsWithControl label="Theme">
+          <SettingsWithControl label={t`Theme`}>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="outline"
                   size="sm"
                   className={SETTINGS_DROPDOWN_TRIGGER_CLASS}
-                  aria-label="Theme"
+                  aria-label={t`Theme`}
                 >
-                  {THEME_PREFERENCE_LABELS[themePreference]}
+                  {t(THEME_PREFERENCE_LABELS[themePreference])}
                   <Icon
                     name="ChevronDown"
                     className="size-3.5 text-muted-foreground"
@@ -760,7 +766,7 @@ export function AppearanceSettingsSection({
                     key={option.value}
                     onSelect={() => onThemePreferenceChange(option.value)}
                   >
-                    {option.label}
+                    {t(option.label)}
                     <Icon
                       name="Check"
                       className={cn(
@@ -776,8 +782,8 @@ export function AppearanceSettingsSection({
           </SettingsWithControl>
 
           <SettingsWithControl
-            label="Palette"
-            description={PALETTE_SETTING_DESCRIPTION}
+            label={t`Palette`}
+            description={t(PALETTE_SETTING_DESCRIPTION)}
           >
             <DropdownMenu
               onOpenChange={(open) => {
@@ -798,7 +804,7 @@ export function AppearanceSettingsSection({
                   variant="outline"
                   size="sm"
                   className={SETTINGS_DROPDOWN_TRIGGER_CLASS}
-                  aria-label="Palette"
+                  aria-label={t`Palette`}
                   disabled={appearanceDisabled}
                 >
                   <span className="min-w-0 truncate">
@@ -856,7 +862,7 @@ export function AppearanceSettingsSection({
                     name="Plus"
                     className={COARSE_POINTER_ICON_SIZE_CLASS}
                   />
-                  Create
+                  {t`Create`}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -869,7 +875,7 @@ export function AppearanceSettingsSection({
           />
         </div>
       </SettingsSection>
-      <SettingsSection title="Interface">
+      <SettingsSection title={t`Interface`}>
         <div className="space-y-5">
           <SplitDimmingSetting />
           <PluginSlotChoiceRows />
@@ -1196,61 +1202,6 @@ export function PrivacySettingsSection({
   );
 }
 
-const EXPERIMENT_DEFINITIONS: Record<
-  ExperimentKey,
-  { label: string; description: string }
-> = {
-  compactExpiredCache: {
-    label: "Compact before resuming expired sessions",
-    description:
-      "When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi).",
-  },
-  performanceDiagnostics: {
-    label: "Server performance diagnostics",
-    description:
-      "Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain.",
-  },
-  pluginUpdates: {
-    label: "Plugin updates",
-    description:
-      "List plugins with updates on the Updates page, update them one by one or all at once, and count them in the sidebar updates badge.",
-  },
-  serverRoutes: {
-    label: "Multiple server routes and device sign-in",
-    description:
-      "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in.",
-  },
-  inlineVisEmbedAssets: {
-    label: "Show images in remote inline visualizations",
-    description:
-      "Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear.",
-  },
-  replyToThreads: {
-    label: "Reply to several threads",
-    description:
-      "Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting.",
-  },
-  bbHarness: {
-    label: "bb harness",
-    description:
-      "An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued.",
-  },
-  mcpGateway: {
-    label: "MCP connections",
-    description:
-      "Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again.",
-  },
-  sidebarPagination: {
-    label: "Sidebar pagination",
-    description:
-      "Load the Custom thread list in pages on desktop and mobile when using default sorting and grouping. Pinned threads are always shown.",
-  },
-  serverMove: {
-    label: "Server move",
-    description:
-      "Move the bb server to another machine from Settings → Machines, and export or import server data with bb server.",
-  },
-};
 export function visibleExperimentKeys(
   performanceDiagnosticsAvailable: boolean,
 ): ExperimentKey[] {
@@ -1261,8 +1212,6 @@ export function visibleExperimentKeys(
   );
 }
 
-const EARLY_ADOPTER_LABEL = "Early adopter";
-
 export function ExperimentsSettingsSection({
   performanceDiagnosticsAvailable,
   disabled,
@@ -1271,13 +1220,15 @@ export function ExperimentsSettingsSection({
   experiments,
   onExperimentChange,
 }: ExperimentsSettingsSectionProps) {
+  const { t } = useLingui();
+  const earlyAdopterLabel = t(EARLY_ADOPTER_LABEL);
   return (
     <>
       <SettingsSection
         banner={
           <section
-            data-settings-anchor={EARLY_ADOPTER_LABEL}
-            aria-label={EARLY_ADOPTER_LABEL}
+            data-settings-anchor={earlyAdopterLabel}
+            aria-label={earlyAdopterLabel}
             className="flex scroll-mt-4 items-start gap-3 rounded-lg border border-border bg-accent px-4 py-3.5"
           >
             <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-background">
@@ -1289,19 +1240,17 @@ export function ExperimentsSettingsSection({
             </div>
             <div className="min-w-0 flex-1">
               <h3 className="text-sm font-semibold text-foreground">
-                Become an early adopter
+                {t`Become an early adopter`}
               </h3>
               <p className="mt-0.5 text-xs leading-snug text-subtle-foreground">
-                Get new experiments turned on by default sooner and help us try
-                out features before they reach everyone. Turn this off anytime;
-                experiments you switch yourself keep your choice.
+                {t`Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice.`}
               </p>
             </div>
             <Switch
               checked={earlyAdopter}
               disabled={disabled}
               onCheckedChange={onEarlyAdopterChange}
-              aria-label={EARLY_ADOPTER_LABEL}
+              aria-label={earlyAdopterLabel}
             />
           </section>
         }
@@ -1310,16 +1259,17 @@ export function ExperimentsSettingsSection({
           {visibleExperimentKeys(performanceDiagnosticsAvailable).map(
             (experimentKey) => {
               const definition = EXPERIMENT_DEFINITIONS[experimentKey];
+              const label = t(definition.label);
               return (
                 <SettingsWithControl
                   key={experimentKey}
-                  label={definition.label}
+                  label={label}
                   labelBadge={
                     earlyAdopterExperiments[experimentKey]
-                      ? EARLY_ADOPTER_LABEL
+                      ? earlyAdopterLabel
                       : undefined
                   }
-                  description={definition.description}
+                  description={t(definition.description)}
                 >
                   <Switch
                     checked={experiments[experimentKey]}
@@ -1327,7 +1277,7 @@ export function ExperimentsSettingsSection({
                     onCheckedChange={(enabled) =>
                       onExperimentChange(experimentKey, enabled)
                     }
-                    aria-label={definition.label}
+                    aria-label={label}
                   />
                 </SettingsWithControl>
               );

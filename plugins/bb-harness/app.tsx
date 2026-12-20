@@ -12,6 +12,13 @@ export default definePluginApp((app) => {
     title: "Model sign-ins",
     description:
       "The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it.",
+    experimental_localizedText: {
+      ru: {
+        title: "Вход в аккаунты провайдеров",
+        description:
+          "Доступные агенту модели. Набор моделей общий для всех тредов bb harness на этом сервере, независимо от того, кто их запустил.",
+      },
+    },
     component: ModelSignIns,
   });
 });

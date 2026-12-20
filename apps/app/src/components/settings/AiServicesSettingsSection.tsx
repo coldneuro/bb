@@ -1,4 +1,7 @@
 import { useState } from "react";
+import type { MessageDescriptor } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { AiServiceSelection, AiTask, AiTextTask } from "@bb/domain";
 import type {
@@ -25,7 +28,7 @@ const OFF_KEY = "off";
 
 interface AiTaskRow {
   task: AiTask;
-  label: string;
+  label: MessageDescriptor;
   hint: string;
   offDescription: string;
   testTask: AiTextTask | null;
@@ -34,21 +37,21 @@ interface AiTaskRow {
 const AI_TASK_ROWS: readonly AiTaskRow[] = [
   {
     task: "thread-title",
-    label: "Thread titles",
+    label: msg`Thread titles`,
     hint: "Branch names follow the title.",
     offDescription: "Titles use the start of the prompt.",
     testTask: "thread-title",
   },
   {
     task: "commit-message",
-    label: "Commit messages",
+    label: msg`Commit messages`,
     hint: "Written when you use the Commit action.",
     offDescription: "Commits say “bb: automated commit”.",
     testTask: "commit-message",
   },
   {
     task: "voice",
-    label: "Voice input",
+    label: msg`Voice input`,
     hint: "Transcribes the microphone in the composer.",
     offDescription: "Hides the microphone.",
     testTask: null,
@@ -163,6 +166,7 @@ function rowDescription(
 }
 
 export function AiServicesSettingsSection() {
+  const { t } = useLingui();
   const queryClient = useQueryClient();
   const aiServicesQuery = useSystemAiServices();
   const [testResults, setTestResults] = useState<
@@ -204,13 +208,14 @@ export function AiServicesSettingsSection() {
     <SettingsSection>
       <div className="space-y-5">
         {AI_TASK_ROWS.map((row) => {
+          const label = t(row.label);
           if (view === undefined) {
             return (
               <ChoiceDropdownSetting
                 key={row.task}
-                label={row.label}
+                label={label}
                 description={row.hint}
-                triggerAriaLabel={row.label}
+                triggerAriaLabel={label}
                 options={[]}
                 selected={{ key: AUTOMATIC_KEY, title: "Loading" }}
                 onSelect={() => undefined}
@@ -228,13 +233,13 @@ export function AiServicesSettingsSection() {
           return (
             <ChoiceDropdownSetting
               key={row.task}
-              label={row.label}
+              label={label}
               description={rowDescription(
                 view,
                 row,
                 testTask === null ? undefined : testResults[testTask],
               )}
-              triggerAriaLabel={row.label}
+              triggerAriaLabel={label}
               options={options}
               selected={selected}
               disabled={select.isPending}
@@ -254,7 +259,7 @@ export function AiServicesSettingsSection() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  aria-label={`Test ${row.label.toLowerCase()}`}
+                  aria-label={t`Test ${label.toLowerCase()}`}
                   disabled={test.isPending}
                   onClick={() => test.mutate(testTask)}
                 >

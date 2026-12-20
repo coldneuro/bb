@@ -4,6 +4,7 @@ import {
   experimental_useExperiment as useExperiment,
   experimental_useRpcQuery as useRpcQuery,
   useRpc,
+  type PluginSettingsSectionProps,
 } from "@get-bb/plugin-sdk/app";
 import { Button } from "@bb/shared-ui/button";
 import { ActivityMotion } from "@bb/shared-ui/activity-motion";
@@ -975,19 +976,23 @@ function ProviderRows({
   );
 }
 
-export function ModelSignIns() {
+export function ModelSignIns({
+  experimental_language,
+}: PluginSettingsSectionProps) {
+  const russian = experimental_language === "ru";
   if (!useExperiment(EXPERIMENT_KEY)) {
     return (
       <SettingsListMessage>
-        bb harness is an early adopter feature and is turned off. Turn on bb
-        harness under Settings, Experiments to sign in and use it.
+        {russian
+          ? "bb harness пока доступен как эксперимент и сейчас выключен. Чтобы войти в аккаунт и начать работу, включите bb harness в разделе «Настройки → Эксперименты»."
+          : "bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it."}
       </SettingsListMessage>
     );
   }
-  return <SignIns />;
+  return <SignIns russian={russian} />;
 }
 
-function SignIns() {
+function SignIns({ russian }: { russian: boolean }) {
   const rpc = useRpc<typeof signInsRpcContract>();
   const list = useRpcQuery({
     contract: signInsRpcContract,
@@ -1005,8 +1010,12 @@ function SignIns() {
     return (
       <SettingsListMessage tone={list.error === null ? "muted" : "error"}>
         {list.error === null
-          ? "Loading…"
-          : `The sign-ins could not be read: ${list.error.message}`}
+          ? russian
+            ? "Загрузка…"
+            : "Loading…"
+          : russian
+            ? `Не удалось получить данные об аккаунтах: ${list.error.message}`
+            : `The sign-ins could not be read: ${list.error.message}`}
       </SettingsListMessage>
     );
   }
@@ -1032,11 +1041,12 @@ function SignIns() {
     <div className="space-y-6">
       {signedIn.length === 0 ? (
         <SettingsListMessage>
-          Not signed in to any model provider yet, so bb harness has no model to
-          use. Sign in to one below.
+          {russian
+            ? "Чтобы использовать модели в bb harness, войдите в аккаунт одного из провайдеров ниже."
+            : "Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below."}
         </SettingsListMessage>
       ) : (
-        <SettingsList title="Signed in">
+        <SettingsList title={russian ? "Подключённые аккаунты" : "Signed in"}>
           {signedIn.map(row)}
           {addable.length === 0 || open?.adding === true ? null : (
             <AddAccount providers={addable} setOpen={setOpen} />
@@ -1044,7 +1054,11 @@ function SignIns() {
         </SettingsList>
       )}
       <div className="space-y-2">
-        <SettingsList title="Model providers">{shown.map(row)}</SettingsList>
+        <SettingsList
+          title={russian ? "Провайдеры моделей" : "Model providers"}
+        >
+          {shown.map(row)}
+        </SettingsList>
         {hidden > 0 || all ? (
           <Button
             type="button"
@@ -1053,7 +1067,13 @@ function SignIns() {
             className="text-muted-foreground"
             onClick={() => setAll((value) => !value)}
           >
-            {all ? "Show fewer" : `Show ${hidden} more`}
+            {all
+              ? russian
+                ? "Свернуть список"
+                : "Show fewer"
+              : russian
+                ? `Показать ещё ${hidden}`
+                : `Show ${hidden} more`}
           </Button>
         ) : null}
       </div>

@@ -150,6 +150,7 @@ export function PluginSidebarFooterDisclosure({
   item: PluginSidebarFooterItemSlot | null;
   onDismiss: () => void;
 }) {
+  const { i18n } = useLingui();
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [contentHeight, setContentHeight] = useState<number | null>(null);
 
@@ -184,7 +185,7 @@ export function PluginSidebarFooterDisclosure({
           slotKind="experimental_sidebarFooter"
           slotId={item.id}
         >
-          <Component dismiss={onDismiss} />
+          <Component dismiss={onDismiss} experimental_language={i18n.locale} />
         </PluginSlotMount>
       </div>
     </section>

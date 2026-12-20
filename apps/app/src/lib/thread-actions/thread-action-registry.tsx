@@ -448,6 +448,7 @@ function evaluateRecord(
   target: ThreadActionEvaluationTarget,
   registry: ThreadActionRegistrySnapshot,
   requestRename: (threadId: string) => void,
+  language: string,
 ): PluginThreadActionEntry | null {
   const input = registry.collected.get(record.key);
   if (input === undefined) return null;
@@ -459,11 +460,13 @@ function evaluateRecord(
             ...input.context,
             thread: target.thread,
             data: input.data,
+            experimental_language: language,
           })
         : (registration.experimental_bulkItem?.({
             ...input.context,
             threads: target.threads,
             data: input.data,
+            experimental_language: language,
           }) ?? null);
     if (action === null) return null;
     return {
@@ -498,6 +501,7 @@ function evaluateThreadActions(
   target: ThreadActionEvaluationTarget,
   options: PluginThreadActionsOptions | undefined,
   placement: PluginThreadActionPlacement,
+  language: string,
 ): PluginThreadActionEntry[] {
   const requestRename = options?.requestRename ?? registry.requestRename;
   const placed = registry.records.filter((record) =>
@@ -511,7 +515,13 @@ function evaluateThreadActions(
           return record === undefined ? [] : [record];
         });
   return records.flatMap((record) => {
-    const entry = evaluateRecord(record, target, registry, requestRename);
+    const entry = evaluateRecord(
+      record,
+      target,
+      registry,
+      requestRename,
+      language,
+    );
     return entry === null ? [] : [entry];
   });
 }
@@ -559,7 +569,7 @@ function useThreadEntries(
   options: PluginThreadActionsOptions | undefined,
   placement: PluginThreadActionPlacement,
 ): readonly PluginThreadActionEntry[] {
-  useLingui();
+  const { i18n } = useLingui();
   const [owner] = useState(() => ({}));
   const thread = useThreadActionTarget(threadId);
   const entries = useSyncExternalStore(subscribe, () =>
@@ -572,6 +582,7 @@ function useThreadEntries(
             { kind: "thread", thread },
             options,
             placement,
+            i18n.locale,
           ).filter(
             (entry) =>
               placement === "menu" || entry.action.choices === undefined,
@@ -602,7 +613,7 @@ export function useThreadHeaderActionEntries(thread: {
 export function useThreadBulkActionEntries(
   selection: readonly { id: string }[],
 ): readonly PluginThreadActionEntry[] {
-  useLingui();
+  const { i18n } = useLingui();
   const registry = useSyncExternalStore(subscribe, getSnapshot);
   const surfaceVisible = useContext(ThreadActionSurfaceVisibleContext);
   const threadIds = useStableThreadIds(selection);
@@ -621,6 +632,7 @@ export function useThreadBulkActionEntries(
     { kind: "bulk", threads },
     undefined,
     "menu",
+    i18n.locale,
   );
 }
 
@@ -628,14 +640,30 @@ export function useDefaultRequestRename(): (threadId: string) => void {
   return useSyncExternalStore(subscribe, getSnapshot).requestRename;
 }
 
+function getThreadActionTitle(
+  { key, registration }: ThreadActionRegistrationRecord,
+  language: string,
+): string {
+  try {
+    return (
+      registration.experimental_localizedTitle?.(language) ?? registration.title
+    );
+  } catch (error) {
+    reportFailure(key, "experimental_localizedTitle", error);
+    return registration.title;
+  }
+}
+
 export function useThreadActionRegistrationInfos(): readonly PluginThreadActionRegistrationInfo[] {
+  const { i18n } = useLingui();
+  const language = i18n.locale;
   const { records } = useSyncExternalStore(subscribe, getSnapshot);
   return records
     .filter((record) => hasPlacement(record, "menu"))
     .map((record) => ({
       key: record.key,
       pluginId: record.pluginId,
-      title: record.registration.title,
+      title: getThreadActionTitle(record, language),
       icon: record.registration.icon,
     }));
 }

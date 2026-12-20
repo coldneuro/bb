@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { DndContext } from "@dnd-kit/core";
 import {
   SortableContext,
@@ -16,6 +17,7 @@ import {
 import { FooterItemIcon } from "@/components/plugin/PluginSidebarFooterItems";
 
 export function SidebarFooterSettings() {
+  const { t } = useLingui();
   const preferences = useSidebarFooterPreferences();
   const { dndContextProps, onClickCapture } = useReorderDnd({
     onDragEnd(event) {
@@ -28,8 +30,8 @@ export function SidebarFooterSettings() {
   });
   return (
     <SettingsWithControl
-      label="Sidebar footer"
-      description="Drag to reorder."
+      label={t`Sidebar footer`}
+      description={t`Drag to reorder.`}
       controlPlacement="below"
     >
       <div

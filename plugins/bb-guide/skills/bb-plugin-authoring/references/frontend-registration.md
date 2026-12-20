@@ -319,7 +319,10 @@ one batch (for example
 `useSdk().threads.experimental_listPluginMetadata({ threadIds })`).
 `item` is pure: it gets `{ thread, data }` plus the [callback context](frontend-hooks-and-ui.md#callback-context)
 `{ sdk, navigate, panel }`, and returns the action for that thread, or
-null to hide it. Menus and the quick-action picker sort registrations by
+null to hide it. Both `item` and `experimental_bulkItem` may receive
+`experimental_language` to translate their labels and choices. A registration
+can provide `experimental_localizedTitle(language)` for the quick-action picker;
+the picker falls back to `title` when no formatter is provided. Menus and the quick-action picker sort registrations by
 their static `group`, a separator between groups, then by `order`. Join one
 of bb's groups through `experimental_THREAD_ACTION_GROUPS` (`open`, `state`,
 `organize`, `settings`, `lifecycle`) or name your own. Within a group, give an

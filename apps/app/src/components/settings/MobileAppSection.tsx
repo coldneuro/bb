@@ -1,4 +1,5 @@
 import { PluginMobileSettingsSections } from "@/components/plugin/PluginSettingsSections";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { MobilePlatformIcon } from "@bb/shared-ui/mobile-platform-icon";
 import { MobileServerAccess } from "./MachineAccessSettings";
 import { mobileAppDownloads } from "@bb/domain";
@@ -8,12 +9,17 @@ import { useMobileAppReleases } from "@/hooks/queries/system-settings-queries";
 import { getNativeShell } from "@/lib/native-shell";
 
 export function MobileAppSection() {
+  const { i18n, t } = useLingui();
   const releases = useMobileAppReleases();
   const android = releases.data?.android;
   const handshake = getNativeShell()?.handshake;
   return (
     <>
-      <div className="space-y-8" aria-label="Mobile app downloads" role="group">
+      <div
+        className="space-y-8"
+        aria-label={t`Mobile app downloads`}
+        role="group"
+      >
         <SettingsSection
           title={
             <span className="flex items-center gap-2">
@@ -21,20 +27,22 @@ export function MobileAppSection() {
               iOS
             </span>
           }
-          description="Available through TestFlight."
+          description={t`Available through TestFlight.`}
           bodyClassName="space-y-4"
         >
           <p className="text-sm text-subtle-foreground">
-            Install{" "}
-            <a
-              href="https://apps.apple.com/app/testflight/id899247664"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2"
-            >
-              TestFlight
-            </a>
-            , then join the bb beta to install the app on your iPhone.
+            <Trans>
+              Install{" "}
+              <a
+                href="https://apps.apple.com/app/testflight/id899247664"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                TestFlight
+              </a>
+              , then join the bb beta to install the app on your iPhone.
+            </Trans>
           </p>
           <a
             href={mobileAppDownloads.ios}
@@ -42,7 +50,7 @@ export function MobileAppSection() {
             rel="noopener noreferrer"
             className={buttonVariants({ variant: "outline", size: "sm" })}
           >
-            Join iOS TestFlight
+            {t`Join iOS TestFlight`}
           </a>
         </SettingsSection>
         <SettingsSection
@@ -52,41 +60,40 @@ export function MobileAppSection() {
               Android
             </span>
           }
-          description="Direct download for Android phones."
+          description={t`Direct download for Android phones.`}
           bodyClassName="space-y-4"
         >
           <p className="text-sm text-subtle-foreground">
-            Download the APK and open it on your phone to install. Allow
-            installation from your browser if prompted.
+            {t`Download the APK and open it on your phone to install. Allow installation from your browser if prompted.`}
           </p>
           <p className="text-sm text-subtle-foreground">
-            Google Play access is under review. For now, return here for
-            updates.
+            {t`Google Play access is under review. For now, return here for updates.`}
           </p>
           {android ? (
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-              <dt className="text-subtle-foreground">Version</dt>
-              <dd>
-                {android.version} (build {android.versionCode})
-              </dd>
-              <dt className="text-subtle-foreground">Updated</dt>
+              <dt className="text-subtle-foreground">{t`Version`}</dt>
+              <dd>{t`${android.version} (build ${android.versionCode})`}</dd>
+              <dt className="text-subtle-foreground">{t`Updated`}</dt>
               <dd>
                 <time dateTime={android.updatedAt}>
-                  {new Date(android.updatedAt).toLocaleDateString(undefined, {
-                    year: "numeric",
-                    month: "short",
-                    day: "numeric",
-                  })}
+                  {new Date(android.updatedAt).toLocaleDateString(
+                    i18n.locale === "ru" ? "ru" : undefined,
+                    {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    },
+                  )}
                 </time>
               </dd>
-              <dt className="text-subtle-foreground">Download size</dt>
-              <dd>{Math.ceil(android.size / 1024 / 1024)} MB</dd>
+              <dt className="text-subtle-foreground">{t`Download size`}</dt>
+              <dd>{t`${Math.ceil(android.size / 1024 / 1024)} MB`}</dd>
             </dl>
           ) : (
             <p className="text-sm text-subtle-foreground" role="status">
               {releases.isPending
-                ? "Checking the latest release…"
-                : "Release details are unavailable. You can still download the APK."}
+                ? t`Checking the latest release…`
+                : t`Release details are unavailable. You can still download the APK.`}
             </p>
           )}
           <a
@@ -95,7 +102,7 @@ export function MobileAppSection() {
             rel="noopener noreferrer"
             className={buttonVariants({ variant: "outline", size: "sm" })}
           >
-            Download Android APK
+            {t`Download Android APK`}
           </a>
         </SettingsSection>
       </div>

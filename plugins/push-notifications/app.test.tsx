@@ -169,9 +169,11 @@ type BulkItemFor = (
 function Probe({
   threadIds,
   onItem,
+  language = "en",
 }: {
   threadIds: readonly string[];
   onItem(item: ItemFor, bulkItem: BulkItemFor): void;
+  language?: string;
 }) {
   const data = notificationsThreadAction.useData!({
     threadIds,
@@ -186,12 +188,14 @@ function Probe({
         notificationsThreadAction.item({
           thread,
           data,
+          experimental_language: language,
           ...experimental_makeActionContext({ sdk, navigate, panel }),
         }),
       (threads) =>
         notificationsThreadAction.experimental_bulkItem?.({
           threads,
           data,
+          experimental_language: language,
           ...experimental_makeActionContext({ sdk, navigate, panel }),
         }) ?? null,
     );
@@ -202,6 +206,7 @@ function Probe({
 function renderNotifications(
   stored: Record<string, ThreadNotificationInputs>,
   threadIds: readonly string[],
+  language = "en",
 ) {
   let itemFor: ItemFor | null = null;
   let bulkItemFor: BulkItemFor | null = null;
@@ -214,7 +219,7 @@ function renderNotifications(
     pushNotificationsRpcContract["threadNotifications.keyed"].input;
   const view = renderSlot(
     { component: Probe },
-    { threadIds, onItem },
+    { threadIds, onItem, language },
     {
       experimental_rpcContract: {
         "threadNotifications.keyed":
@@ -270,7 +275,9 @@ function renderNotifications(
     summary,
     stored: () => current,
     show(ids: readonly string[]) {
-      view.rerender(<Probe threadIds={ids} onItem={onItem} />);
+      view.rerender(
+        <Probe threadIds={ids} onItem={onItem} language={language} />,
+      );
     },
     restore(next: Record<string, ThreadNotificationInputs>) {
       current = next;
@@ -373,6 +380,20 @@ describe("thread notifications action", () => {
       selected: "inherit",
     });
     expect(summary({ archivedAt: 1 })).toBeNull();
+  });
+
+  it("shows translated choices while saving the same notification level", async () => {
+    const { item, stored } = renderNotifications({}, ["thr_top"], "ru");
+    await waitFor(() => expect(item()?.detail).toBe("Вся активность"));
+    const action = item()!;
+    expect(action.label).toBe("Уведомления");
+    const choice = action.choices?.items.find(
+      ({ label }) => label === "Только когда нужен ответ",
+    );
+    expect(choice?.id).toBe("input-only");
+    if (choice === undefined) throw new Error("Missing notification choice");
+    await act(() => action.run({ value: choice.id, requestRename: () => {} }));
+    expect(stored().thr_top?.own).toBe("input-only");
   });
 
   it("shows an unarchived thread's stored level without a reload", async () => {

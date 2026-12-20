@@ -102,6 +102,77 @@ it("identifies visible percentages as quota used across provider tabs and window
   }
 });
 
+it.each(["en", "ru"])(
+  "renders provider status hints in %s",
+  async (language) => {
+    const { ProviderUsageStatusContent } = await import("./app.js");
+    const account = {
+      accountLabel: null,
+      logoUrl: null,
+      icon: null,
+      strings: { iconTint: null },
+      signInHint: "Run `opencode auth login` on the machine to sign in.",
+      expiredHint: "Sign in again.",
+    };
+    const updateHint =
+      "Update the Antigravity CLI to 1.5.22 or later to see its quota.";
+    const slot = renderSlot(
+      { component: ProviderUsageStatusContent },
+      {
+        pluginId: "bb--provider-usage",
+        dismiss: () => {},
+        experimental_language: language,
+        threadMachineId: null,
+        refreshEnabled: false,
+        snapshot: {
+          data: {
+            machines: [
+              {
+                id: "status-hint-machine",
+                displayName: "Test machine",
+                status: "connected",
+                error: null,
+                providers: [
+                  {
+                    ...account,
+                    id: "acp-opencode",
+                    providerId: "acp-opencode",
+                    displayName: "opencode",
+                    usage: { status: "unauthenticated" },
+                  },
+                  {
+                    ...account,
+                    id: "acp-antigravity",
+                    providerId: "acp-antigravity",
+                    displayName: "Antigravity",
+                    usage: { status: "error", message: updateHint },
+                  },
+                ],
+              },
+            ],
+          },
+          error: null,
+          isRefreshing: false,
+        },
+      },
+    );
+    expect(
+      slot.getByText(
+        language === "ru"
+          ? "Чтобы войти, выполните на этом компьютере команду opencode auth login."
+          : account.signInHint,
+      ),
+    ).toBeTruthy();
+    expect(
+      slot.getByText(
+        language === "ru"
+          ? "Чтобы увидеть лимиты, обновите Antigravity CLI до версии 1.5.22 или новее."
+          : updateHint,
+      ),
+    ).toBeTruthy();
+  },
+);
+
 function threadOnMachine(
   hostId: string,
   hostName: string,

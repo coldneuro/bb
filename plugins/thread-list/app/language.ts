@@ -36,6 +36,12 @@ const russian: Readonly<Record<string, string>> = {
   "Threads unavailable": "Треды недоступны",
   "Hide from list": "Скрыть из списка",
   "Customize list": "Настроить список",
+  "Customize actions": "Настроить действия",
+  "Row actions": "Действия в строке",
+  "Row action": "Действие в строке",
+  Done: "Готово",
+  Empty: "Пусто",
+  Hide: "Скрыть",
 };
 
 export const LanguageContext = createContext("en");

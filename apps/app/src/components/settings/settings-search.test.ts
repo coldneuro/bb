@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { setupI18n } from "@lingui/core";
+import { messages as ruMessages } from "../../../locales/ru/messages.po";
 import {
   buildSettingsSearchItems,
   readSettingsSearchAnchor,
@@ -40,6 +42,39 @@ function searchTitles(query: string, items = allItems): string[] {
 }
 
 describe("searchSettings", () => {
+  it("opens a provider setting at its Russian label from either search language", () => {
+    const lingui = setupI18n({ locale: "ru", messages: { ru: ruMessages } });
+    const pluginId = "provider-claude-code";
+    const items = buildSettingsSearchItems({
+      conditions: new Set(),
+      pluginEntries: [
+        {
+          hasSettingsForm: true,
+          icon: null,
+          id: pluginId,
+          label: "Claude Code provider",
+        },
+      ],
+      pluginSettings: [
+        {
+          key: "memoryEnabled",
+          pluginId,
+          label: "Claude Code memory",
+          description: null,
+        },
+      ],
+      sections: [],
+      translate: (message) => lingui._(message),
+    });
+    for (const query of ["память claude", "claude code memory"]) {
+      expect(searchSettings(query, items)[0]).toMatchObject({
+        title: "Память Claude Code",
+        anchor: "Память Claude Code",
+        to: "/settings/plugins/provider-claude-code",
+      });
+    }
+  });
+
   it("ranks a title match above settings that only mention the word", () => {
     expect(searchTitles("theme")).toEqual([
       "Appearance › Theme",

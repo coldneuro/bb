@@ -49,6 +49,7 @@ import {
   type PluginThreadStatus,
 } from "@get-bb/plugin-sdk/app";
 import type { SidebarThread } from "../model/sidebar-thread.js";
+import { useTranslate } from "../language.js";
 import { useThreadsHaveDraft } from "../list/sidebarDraftPresence.js";
 import { NO_HIDDEN_THREADS } from "../list/groupRollups.js";
 import { useSidebarProjectName } from "../model/use-sidebar-data.js";
@@ -388,6 +389,7 @@ function ThreadRowComponent({
     },
   });
   const customizeRowActions = useCustomizeThreadRowActions();
+  const t = useTranslate();
   const isCompactViewport = useIsCompactViewport();
   const pendingMenuCustomize = useRef<(() => void) | null>(null);
   const inlineMenuActions: PluginThreadActionsInlineItem[] =
@@ -398,7 +400,7 @@ function ThreadRowComponent({
             key: CUSTOMIZE_ROW_ACTIONS_KEY,
             group: experimental_THREAD_ACTION_GROUPS.settings,
             action: {
-              label: "Customize actions",
+              label: t("Customize actions"),
               icon: "FilterHorizontal",
               run: () => {
                 const begin = () => customizeRowActions(thread.id);

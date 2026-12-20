@@ -4,6 +4,7 @@ import {
 } from "@/lib/plugin-slots";
 import { useOrderedReveal } from "@/lib/lazy-parts";
 import { PluginSlotMount } from "./PluginSlotMount";
+import { useLingui } from "@lingui/react";
 
 const ORDERED_SETTINGS_SECTIONS = {
   key: (section: PluginSettingsSectionSlot) =>
@@ -40,21 +41,24 @@ function PluginSettingsSectionList({
 }: {
   sections: readonly PluginSettingsSectionSlot[];
 }) {
+  const { i18n } = useLingui();
+  const language = i18n.locale;
   const revealed = useOrderedReveal(sections, ORDERED_SETTINGS_SECTIONS);
   return (
     <div className="space-y-6" data-testid="plugin-settings-sections">
       {revealed.map((section) => {
         const key = `${section.pluginId}/${section.id}/${section.generation}`;
+        const localized = section.experimental_localizedText?.[language];
+        const title = localized?.title ?? section.title;
+        const description = localized?.description ?? section.description;
         return (
           <div key={key} className="space-y-3">
-            {section.title === undefined ? null : (
-              <h3 className="text-xs font-medium text-foreground">
-                {section.title}
-              </h3>
+            {title === undefined ? null : (
+              <h3 className="text-xs font-medium text-foreground">{title}</h3>
             )}
-            {section.description === undefined ? null : (
+            {description === undefined ? null : (
               <p className="text-xs leading-snug text-subtle-foreground/75">
-                {section.description}
+                {description}
               </p>
             )}
             <PluginSlotMount
@@ -62,7 +66,7 @@ function PluginSettingsSectionList({
               slotKind="settingsSection"
               slotId={section.id}
             >
-              <section.component />
+              <section.component experimental_language={language} />
             </PluginSlotMount>
           </div>
         );

@@ -1,4 +1,10 @@
 import { ExpandableText } from "@bb/shared-ui/expandable-text";
+import { useLingui } from "@lingui/react/macro";
+import {
+  localizePluginSetting,
+  localizePluginSettingsDescription,
+  usePluginSettingsName,
+} from "@/components/settings/plugin-settings-copy";
 import { usePluginEnabledMutation } from "@/components/plugin/usePluginEnabledMutation";
 import { useId, useState, type FocusEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -456,6 +462,7 @@ function AutosavingPluginSetting({
 }
 
 export function PluginSettingsForm({ pluginId }: { pluginId: string }) {
+  const { t } = useLingui();
   const viewQuery = usePluginSettingsView(pluginId, { enabled: true });
   const view = viewQuery.data ?? null;
   if (viewQuery.isPending) return <PluginSettingsFieldsSkeleton />;
@@ -466,7 +473,7 @@ export function PluginSettingsForm({ pluginId }: { pluginId: string }) {
       {Object.entries(view.schema).map(([key, descriptor]) => (
         <AutosavingPluginSetting
           key={key}
-          descriptor={descriptor}
+          descriptor={localizePluginSetting(pluginId, key, descriptor, t)}
           pluginId={pluginId}
           settingKey={key}
           storedValue={view.values[key]}
@@ -550,6 +557,7 @@ export function PluginSettingsPage({
   pluginId: string;
   onBackToDetails?: () => void;
 }) {
+  const { t } = useLingui();
   const listQuery = usePluginList({ enabled: true });
   const plugin =
     listQuery.data?.plugins.find(
@@ -561,14 +569,14 @@ export function PluginSettingsPage({
   if (listQuery.data === undefined && listQuery.isError) {
     return (
       <p className="text-sm text-muted-foreground" role="status">
-        Could not load plugin settings.
+        {t`Could not load plugin settings.`}
       </p>
     );
   }
   if (plugin === null) {
     return (
       <p className="text-sm text-muted-foreground" role="status">
-        This plugin is not installed.
+        {t`This plugin is not installed.`}
       </p>
     );
   }
@@ -588,10 +596,11 @@ function PluginSettingsDetailsLink({
   pluginId: string;
   onBackToDetails?: () => void;
 }) {
+  const { t } = useLingui();
   const content = (
     <>
       <Icon name="ChevronLeft" className="size-3.5" aria-hidden />
-      Plugin details
+      {t`Plugin details`}
     </>
   );
   const className =
@@ -621,6 +630,8 @@ function PluginSettingsContent({
   plugin: PluginListItem;
   onBackToDetails?: () => void;
 }) {
+  const { t } = useLingui();
+  const pluginName = usePluginSettingsName();
   const queryClient = useQueryClient();
   const settingsSections = usePluginSlotKind("settingsSections");
   const { toggle, enabled } = usePluginEnabledMutation(plugin, () =>
@@ -630,6 +641,12 @@ function PluginSettingsContent({
     plugin.hasSettings ||
     settingsSections.some((section) => section.pluginId === plugin.id);
   const title = splitPluginDisplayName(plugin.name ?? plugin.id);
+  const name = pluginName(plugin.id, title.name);
+  const description = localizePluginSettingsDescription(
+    plugin.id,
+    plugin.description,
+    t,
+  );
   return (
     <div className="mx-auto w-full max-w-3xl">
       <PluginSettingsDetailsLink
@@ -647,12 +664,12 @@ function PluginSettingsContent({
           </div>
           <div className="min-w-0">
             <h1 className="flex min-w-0 items-center gap-2 text-lg font-semibold text-foreground">
-              <span className="min-w-0 truncate">{title.name}</span>
+              <span className="min-w-0 truncate">{name}</span>
               {title.tag ? <PluginNameTagSlot tag={title.tag} /> : null}
             </h1>
-            {plugin.description ? (
+            {description ? (
               <ExpandableText className="text-xs text-subtle-foreground">
-                {plugin.description}
+                {description}
               </ExpandableText>
             ) : null}
           </div>
@@ -662,7 +679,9 @@ function PluginSettingsContent({
           checked={enabled}
           disabled={toggle.isPending}
           onCheckedChange={(next) => toggle.mutate(next)}
-          aria-label={`${enabled ? "Disable" : "Enable"} ${plugin.id}`}
+          aria-label={
+            enabled ? t`Disable ${plugin.id}` : t`Enable ${plugin.id}`
+          }
         />
       </header>
       <ResourceDetailStack className="mt-6">
@@ -670,7 +689,7 @@ function PluginSettingsContent({
           <PluginMachineServerAccessNotice pluginId={plugin.id} />
         ) : null}
         {enabled && plugin.enabled && hasAvailableSettings ? (
-          <ResourceDetailConfigurationSection label="Configuration">
+          <ResourceDetailConfigurationSection label={t`Configuration`}>
             <PluginSettingsDetail plugin={plugin} />
           </ResourceDetailConfigurationSection>
         ) : null}

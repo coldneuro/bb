@@ -8,6 +8,8 @@ import {
   screen,
 } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
+import { I18nProvider } from "@lingui/react";
+import { setupI18n, type I18n } from "@lingui/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   applyAppKeybindingOverrides,
@@ -17,6 +19,8 @@ import {
 } from "@bb/domain";
 import { AppCommandProvider } from "@/components/commands/AppCommandProvider";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import { messages as enMessages } from "../../../locales/en/messages.po";
+import { messages as ruMessages } from "../../../locales/ru/messages.po";
 import { readSettingsSearchAnchor } from "./settings-search";
 import { SETTINGS_NAV_SECTIONS } from "./settings-sections";
 import {
@@ -82,6 +86,7 @@ const linearApiKeySetting = {
 
 interface RenderSidebarOptions {
   activePluginId?: string | null;
+  lingui?: I18n;
   pluginSettingSearch?: Partial<SettingsSidebarPluginSettingSearch>;
 }
 
@@ -99,6 +104,7 @@ function LocationProbe() {
 
 function renderSidebar({
   activePluginId = null,
+  lingui,
   pluginSettingSearch,
 }: RenderSidebarOptions = {}) {
   return render(
@@ -127,10 +133,37 @@ function renderSidebar({
         </SidebarProvider>
       </AppCommandProvider>
     </MemoryRouter>,
+    lingui === undefined
+      ? undefined
+      : {
+          wrapper: ({ children }) => (
+            <I18nProvider i18n={lingui}>{children}</I18nProvider>
+          ),
+        },
   );
 }
 
 afterEach(cleanup);
+
+it("updates the settings sidebar and search result labels when Russian is selected", () => {
+  const lingui = setupI18n({
+    locale: "en",
+    messages: { en: enMessages, ru: ruMessages },
+  });
+  renderSidebar({ lingui });
+  expect(
+    screen.getByRole("combobox", { name: "Search settings" }),
+  ).toBeTruthy();
+  act(() => lingui.activate("ru"));
+  const input = screen.getByRole("combobox", { name: "Поиск по настройкам" });
+  expect(screen.getByText("Архив")).toBeTruthy();
+  fireEvent.change(input, { target: { value: "микрофон" } });
+  const result = screen.getByRole("option", { name: /^Микрофон/u });
+  fireEvent.click(result);
+  expect(screen.getByTestId("location").getAttribute("data-anchor")).toBe(
+    "Микрофон",
+  );
+});
 
 function searchInput(): HTMLElement {
   return screen.getByRole("combobox", { name: "Search settings" });

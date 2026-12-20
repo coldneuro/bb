@@ -13,15 +13,45 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#. placeholder {0}: active.length
+#: src/core-contributions/thread-actions.ts:417
+msgid "{0, plural, one {Archive # thread} other {Archive # threads}}"
+msgstr "{0, plural, one {Archive # thread} other {Archive # threads}}"
+
+#. placeholder {0}: threads.length
+#: src/core-contributions/thread-actions.ts:466
+msgid "{0, plural, one {Delete # thread} other {Delete # threads}}"
+msgstr "{0, plural, one {Delete # thread} other {Delete # threads}}"
+
 #. placeholder {0}: known.length
 #: src/components/settings/CliSkillsSettingsSection.tsx:43
 msgid "{0, plural, one {Installed on # machine} other {Installed on # machines}}"
 msgstr "{0, plural, one {Installed on # machine} other {Installed on # machines}}"
 
+#. placeholder {0}: threads.length
+#: src/core-contributions/thread-actions.ts:432
+msgid "{0, plural, one {Unarchive # thread} other {Unarchive # threads}}"
+msgstr "{0, plural, one {Unarchive # thread} other {Unarchive # threads}}"
+
+#. placeholder {0}: android.version
+#. placeholder {1}: android.versionCode
+#: src/components/settings/MobileAppSection.tsx:75
+msgid "{0} (build {1})"
+msgstr "{0} (build {1})"
+
 #. placeholder {0}: project.name
 #: src/components/project/ProjectActionsMenu.tsx:128
 msgid "{0} actions"
 msgstr "{0} actions"
+
+#. placeholder {0}: Math.ceil(android.size / 1024 / 1024)
+#: src/components/settings/MobileAppSection.tsx:90
+msgid "{0} MB"
+msgstr "{0} MB"
+
+#: src/core-contributions/thread-actions.ts:117
+msgid "{childCount, plural, one {Applies to # thread with a parent} other {Applies to # threads with a parent}}"
+msgstr "{childCount, plural, one {Applies to # thread with a parent} other {Applies to # threads with a parent}}"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:392
 msgid "{defaultsCount, plural, one {Default shortcut} other {Default shortcuts}} for {commandLabel}"
@@ -40,13 +70,39 @@ msgstr "{label} settings"
 msgid "<0>Check microphone access</0> to see available devices."
 msgstr "<0>Check microphone access</0> to see available devices."
 
+#: src/components/settings/plugin-settings-copy.ts:26
+msgid "A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own."
+msgstr "A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own."
+
+#: src/components/settings/plugin-settings-copy.ts:7
+msgid "ACP providers"
+msgstr "ACP providers"
+
 #: src/components/project/ProjectActionsMenu.tsx:89
 msgid "Add local path"
 msgstr "Add local path"
 
+#: src/components/settings/settings-search.ts:130
+msgid "agents"
+msgstr "agents"
+
 #: src/components/settings/settings-sections.ts:11
 msgid "AI services"
 msgstr "AI services"
+
+#: src/components/settings/plugin-settings-copy.ts:37
+msgid "Allow Claude Code to read and write its native auto-memory for bb threads."
+msgstr "Allow Claude Code to read and write its native auto-memory for bb threads."
+
+#: src/components/settings/plugin-settings-copy.ts:100
+msgid "Allow Codex to recall existing memories and generate new memories from bb threads."
+msgstr "Allow Codex to recall existing memories and generate new memories from bb threads."
+
+#: src/components/settings/ProvidersSettingsSection.tsx:376
+#: src/components/settings/ProvidersSettingsSection.tsx:387
+#: src/components/settings/settings-search.ts:153
+msgid "Allow faster service tiers"
+msgstr "Allow faster service tiers"
 
 #. placeholder {0}: status.shadowedBy.path
 #: src/components/settings/CliCommandSettingsSection.tsx:32
@@ -61,7 +117,11 @@ msgstr "Also used by {conflictNames}. Context determines which command runs."
 msgid "Always allowed"
 msgstr "Always allowed"
 
-#: src/components/settings/settings-search.ts:121
+#: src/components/settings/experiment-settings-copy.ts:34
+msgid "An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued."
+msgstr "An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued."
+
+#: src/components/settings/settings-search.ts:141
 msgid "analytics"
 msgstr "analytics"
 
@@ -71,6 +131,7 @@ msgid "Another bb at {0} comes first on your PATH. Remove it to install this one
 msgstr "Another bb at {0} comes first on your PATH. Remove it to install this one."
 
 #: src/components/settings/ApplicationLinkApprovalsSettings.tsx:36
+#: src/components/settings/settings-search.ts:97
 msgid "App links"
 msgstr "App links"
 
@@ -78,28 +139,45 @@ msgstr "App links"
 msgid "Appearance"
 msgstr "Appearance"
 
-#: src/core-contributions/thread-actions.ts:384
+#: src/components/settings/plugin-settings-copy.ts:85
+msgid "Approvals in Full Access"
+msgstr "Approvals in Full Access"
+
+#: src/core-contributions/thread-actions.ts:388
+#: src/core-contributions/thread-actions.ts:393
 msgid "Archive"
 msgstr "Archive"
+
+#: src/components/settings/SettingsSidebar.tsx:477
+msgid "Archived"
+msgstr "Archived"
 
 #: src/components/settings/settings-sections.ts:30
 msgid "Archived threads"
 msgstr "Archived threads"
 
-#: src/views/SettingsView.tsx:1036
+#: src/views/SettingsView.tsx:1042
 msgid "Ask before archiving a thread with unarchived child threads."
 msgstr "Ask before archiving a thread with unarchived child threads."
 
-#: src/components/settings/settings-search.ts:60
-#: src/views/SettingsView.tsx:922
+#: src/components/settings/settings-search.ts:80
+#: src/views/SettingsView.tsx:928
 msgid "Ask before quitting"
 msgstr "Ask before quitting"
 
-#: src/views/SettingsView.tsx:1023
+#: src/views/SettingsView.tsx:1029
 msgid "Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server."
 msgstr "Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server."
 
-#: src/views/SettingsView.tsx:1120
+#: src/components/settings/settings-search.ts:133
+msgid "audio"
+msgstr "audio"
+
+#: src/core-contributions/thread-actions.ts:80
+msgid "Auto"
+msgstr "Auto"
+
+#: src/views/SettingsView.tsx:1126
 msgid "Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently."
 msgstr "Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently."
 
@@ -107,27 +185,57 @@ msgstr "Automatically copy selected terminal text and show a notification. Does 
 msgid "Automations"
 msgstr "Automations"
 
+#: src/components/settings/MobileAppSection.tsx:30
+msgid "Available through TestFlight."
+msgstr "Available through TestFlight."
+
 #: src/components/thread/ThreadActionMenuItems.tsx:259
 msgid "Back"
 msgstr "Back"
 
-#: src/components/settings/settings-search.ts:57
+#: src/components/settings/settings-search.ts:77
 msgid "background"
 msgstr "background"
+
+#: src/components/settings/settings-search.ts:251
+msgid "badges"
+msgstr "badges"
+
+#: src/components/settings/plugin-settings-copy.ts:8
+msgid "bb account"
+msgstr "bb account"
 
 #: src/components/settings/ApplicationLinkApprovalsSettings.tsx:37
 msgid "BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced."
 msgstr "BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced."
 
 #: src/components/settings/CliSkillsSettingsSection.tsx:64
+#: src/components/settings/settings-search.ts:130
 msgid "bb CLI skills"
 msgstr "bb CLI skills"
 
-#: src/views/SettingsView.tsx:675
+#: src/components/settings/plugin-settings-copy.ts:9
+msgid "BB guide"
+msgstr "BB guide"
+
+#: src/components/settings/experiment-settings-copy.ts:33
+msgid "bb harness"
+msgstr "bb harness"
+
+#: src/views/SettingsView.tsx:680
 msgid "bb puts this in front of every branch it creates for a worktree, such as {draft}{MANAGED_BRANCH_PREFIX_EXAMPLE_SLUG}. Leave it empty for no prefix."
 msgstr "bb puts this in front of every branch it creates for a worktree, such as {draft}{MANAGED_BRANCH_PREFIX_EXAMPLE_SLUG}. Leave it empty for no prefix."
 
-#: src/components/settings/settings-search.ts:103
+#: src/views/SettingsView.tsx:1243
+msgid "Become an early adopter"
+msgstr "Become an early adopter"
+
+#: src/views/SettingsView.tsx:263
+#: src/views/SettingsView.tsx:270
+msgid "Blue"
+msgstr "Blue"
+
+#: src/components/settings/settings-search.ts:123
 msgid "branch name"
 msgstr "branch name"
 
@@ -140,7 +248,11 @@ msgstr "Browser"
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/components/settings/settings-search.ts:70
+#: src/components/settings/MobileAppSection.tsx:95
+msgid "Checking the latest release…"
+msgstr "Checking the latest release…"
+
+#: src/components/settings/settings-search.ts:90
 msgid "child threads"
 msgstr "child threads"
 
@@ -148,19 +260,81 @@ msgstr "child threads"
 msgid "Choose the machines to install them onto. Each one gets the skills in ~/.agents/skills and ~/.claude/skills, replacing any copy already there."
 msgstr "Choose the machines to install them onto. Each one gets the skills in ~/.agents/skills and ~/.claude/skills, replacing any copy already there."
 
-#: src/components/settings/settings-search.ts:74
+#: src/components/settings/plugin-settings-copy.ts:71
+msgid "Claude Artifacts"
+msgstr "Claude Artifacts"
+
+#: src/components/settings/plugin-settings-copy.ts:36
+msgid "Claude Code memory"
+msgstr "Claude Code memory"
+
+#: src/components/settings/plugin-settings-copy.ts:10
+msgid "Claude Code provider"
+msgstr "Claude Code provider"
+
+#: src/components/settings/plugin-settings-copy.ts:78
+msgid "Claude Code sandbox"
+msgstr "Claude Code sandbox"
+
+#: src/components/settings/plugin-settings-copy.ts:64
+msgid "Claude in Chrome"
+msgstr "Claude in Chrome"
+
+#: src/components/settings/settings-search.ts:94
 msgid "clear context"
 msgstr "clear context"
+
+#: src/components/settings/SettingsSidebar.tsx:174
+msgid "Clear settings search"
+msgstr "Clear settings search"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:452
 msgid "Clear shortcut for {commandLabel}"
 msgstr "Clear shortcut for {commandLabel}"
 
+#: src/components/settings/plugin-settings-copy.ts:99
+msgid "Codex memory"
+msgstr "Codex memory"
+
+#: src/components/settings/plugin-settings-copy.ts:11
+msgid "Codex provider"
+msgstr "Codex provider"
+
+#: src/components/settings/experiment-settings-copy.ts:14
+msgid "Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain."
+msgstr "Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain."
+
+#: src/components/settings/plugin-settings-copy.ts:92
+msgid "Command descriptions"
+msgstr "Command descriptions"
+
 #: src/components/settings/CliCommandSettingsSection.tsx:48
 msgid "Command line"
 msgstr "Command line"
 
-#: src/components/settings/settings-search.ts:70
+#: src/components/settings/AiServicesSettingsSection.tsx:47
+#: src/components/settings/settings-search.ts:169
+msgid "Commit messages"
+msgstr "Commit messages"
+
+#: src/components/settings/CommunitySettingsSection.tsx:92
+msgid "Community"
+msgstr "Community"
+
+#: src/components/settings/experiment-settings-copy.ts:9
+msgid "Compact before resuming expired sessions"
+msgstr "Compact before resuming expired sessions"
+
+#: src/components/settings/plugin-settings-copy.ts:12
+msgid "Concurrency limit"
+msgstr "Concurrency limit"
+
+#: src/components/plugin/PluginSettings.tsx:692
+#: src/components/settings/ProvidersSettingsSection.tsx:373
+msgid "Configuration"
+msgstr "Configuration"
+
+#: src/components/settings/settings-search.ts:90
 msgid "confirm"
 msgstr "confirm"
 
@@ -168,24 +342,41 @@ msgstr "confirm"
 msgid "Connect a machine to install them into ~/.agents/skills and ~/.claude/skills."
 msgstr "Connect a machine to install them into ~/.agents/skills and ~/.claude/skills."
 
+#: src/components/settings/experiment-settings-copy.ts:38
+msgid "Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again."
+msgstr "Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again."
+
 #: src/core-contributions/thread-actions.ts:207
+#: src/core-contributions/thread-actions.ts:210
 msgid "Copy link"
 msgstr "Copy link"
 
-#: src/views/SettingsView.tsx:921
+#: src/views/SettingsView.tsx:927
 msgid "Copy on select"
 msgstr "Copy on select"
+
+#: src/components/plugin/PluginSettings.tsx:572
+msgid "Could not load plugin settings."
+msgstr "Could not load plugin settings."
 
 #: src/components/settings/ApplicationLinkApprovalsSettings.tsx:28
 msgid "Couldn't remove app link approval"
 msgstr "Couldn't remove app link approval"
 
+#: src/views/SettingsView.tsx:865
+msgid "Create"
+msgstr "Create"
+
 #: src/components/settings/KeyboardSettingsSection.tsx:385
 msgid "Custom"
 msgstr "Custom"
 
-#: src/components/plugin/PluginSidebarFooterItems.tsx:384
-#: src/components/plugin/PluginSidebarFooterItems.tsx:424
+#: src/components/settings/plugin-settings-copy.ts:13
+msgid "Custom instructions"
+msgstr "Custom instructions"
+
+#: src/components/plugin/PluginSidebarFooterItems.tsx:385
+#: src/components/plugin/PluginSidebarFooterItems.tsx:425
 #: src/components/sidebar/SidebarFooterCustomizeHeader.tsx:19
 msgid "Customize footer"
 msgstr "Customize footer"
@@ -194,20 +385,31 @@ msgstr "Customize footer"
 msgid "Customize navigation"
 msgstr "Customize navigation"
 
-#: src/components/settings/settings-search.ts:125
+#: src/views/SettingsView.tsx:247
+#: src/views/SettingsView.tsx:251
+msgid "Dark"
+msgstr "Dark"
+
+#: src/components/settings/settings-search.ts:145
 msgid "debug"
 msgstr "debug"
+
+#: src/views/SettingsView.tsx:257
+#: src/views/SettingsView.tsx:271
+msgid "Default"
+msgstr "Default"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:431
 msgid "Default shortcut left unbound: also used by {defaultConflictNames}."
 msgstr "Default shortcut left unbound: also used by {defaultConflictNames}."
 
-#: src/components/settings/settings-search.ts:65
-#: src/views/SettingsView.tsx:915
+#: src/components/settings/settings-search.ts:85
+#: src/views/SettingsView.tsx:921
 msgid "Default thread followup behavior"
 msgstr "Default thread followup behavior"
 
-#: src/core-contributions/thread-actions.ts:443
+#: src/core-contributions/thread-actions.ts:456
+#: src/core-contributions/thread-actions.ts:459
 msgid "Delete"
 msgstr "Delete"
 
@@ -220,6 +422,37 @@ msgstr "Desktop"
 msgid "Devices"
 msgstr "Devices"
 
+#: src/components/settings/settings-search.ts:133
+#: src/components/settings/settings-search.ts:174
+msgid "dictation"
+msgstr "dictation"
+
+#: src/components/settings/MobileAppSection.tsx:63
+msgid "Direct download for Android phones."
+msgstr "Direct download for Android phones."
+
+#. placeholder {0}: plugin.id
+#: src/components/plugin/PluginSettings.tsx:683
+msgid "Disable {0}"
+msgstr "Disable {0}"
+
+#: src/components/settings/plugin-settings-copy.ts:57
+msgid "Disable 1M context"
+msgstr "Disable 1M context"
+
+#: src/components/settings/plugin-settings-copy.ts:43
+#: src/components/settings/plugin-settings-copy.ts:106
+msgid "Disable provider subagents"
+msgstr "Disable provider subagents"
+
+#: src/components/settings/plugin-settings-copy.ts:58
+msgid "Disable the 1M-token context window for Claude Code threads. Applies on the next turn."
+msgstr "Disable the 1M-token context window for Claude Code threads. Applies on the next turn."
+
+#: src/components/settings/plugin-settings-copy.ts:50
+msgid "Disable Workflow tool"
+msgstr "Disable Workflow tool"
+
 #: src/components/settings/InstallCliSkillsDialog.tsx:47
 msgid "Disconnected"
 msgstr "Disconnected"
@@ -228,23 +461,52 @@ msgstr "Disconnected"
 msgid "Done"
 msgstr "Done"
 
-#: src/views/SettingsView.tsx:1048
+#: src/components/settings/MobileAppSection.tsx:105
+msgid "Download Android APK"
+msgstr "Download Android APK"
+
+#: src/components/settings/MobileAppSection.tsx:89
+msgid "Download size"
+msgstr "Download size"
+
+#: src/components/settings/MobileAppSection.tsx:67
+msgid "Download the APK and open it on your phone to install. Allow installation from your browser if prompted."
+msgstr "Download the APK and open it on your phone to install. Allow installation from your browser if prompted."
+
+#: src/components/settings/SidebarFooterSettings.tsx:34
+msgid "Drag to reorder."
+msgstr "Drag to reorder."
+
+#: src/views/SettingsView.tsx:1054
 msgid "Earlier messages stay in the thread for you to read. The agent doesn't see them."
 msgstr "Earlier messages stay in the thread for you to read. The agent doesn't see them."
 
-#: src/views/SettingsView.tsx:630
+#: src/components/plugin/management/PluginNameTag.tsx:23
+msgid "Early access"
+msgstr "Early access"
+
+#: src/components/settings/experiment-settings-copy.ts:5
+msgid "Early adopter"
+msgstr "Early adopter"
+
+#. placeholder {0}: plugin.id
+#: src/components/plugin/PluginSettings.tsx:683
+msgid "Enable {0}"
+msgstr "Enable {0}"
+
+#: src/views/SettingsView.tsx:635
 msgid "English"
 msgstr "English"
 
-#: src/components/settings/settings-search.ts:66
+#: src/components/settings/settings-search.ts:86
 msgid "enter"
 msgstr "enter"
 
-#: src/views/SettingsView.tsx:621
+#: src/views/SettingsView.tsx:626
 msgid "Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run."
 msgstr "Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run."
 
-#: src/views/SettingsView.tsx:626
+#: src/views/SettingsView.tsx:631
 msgid "Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later."
 msgstr "Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later."
 
@@ -252,15 +514,94 @@ msgstr "Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux
 msgid "Environment variables"
 msgstr "Environment variables"
 
+#: src/components/plugin/management/PluginNameTag.tsx:25
+msgid "Experimental"
+msgstr "Experimental"
+
 #: src/components/settings/settings-sections.ts:28
 msgid "Experiments"
 msgstr "Experiments"
+
+#: src/components/settings/settings-search.ts:193
+#: src/components/settings/SplitDimmingSetting.tsx:9
+msgid "Fade inactive splits"
+msgstr "Fade inactive splits"
+
+#: src/components/settings/SplitDimmingSetting.tsx:17
+msgid "Fade out splits that do not have focus."
+msgstr "Fade out splits that do not have focus."
+
+#: src/core-contributions/thread-actions.ts:143
+msgid "Failed to change parent notifications for some threads."
+msgstr "Failed to change parent notifications for some threads."
+
+#: src/core-contributions/thread-actions.ts:142
+msgid "Failed to change parent notifications."
+msgstr "Failed to change parent notifications."
+
+#: src/core-contributions/thread-actions.ts:220
+msgid "Failed to copy thread link"
+msgstr "Failed to copy thread link"
+
+#: src/core-contributions/thread-actions.ts:246
+msgid "Failed to mark thread read"
+msgstr "Failed to mark thread read"
+
+#: src/core-contributions/thread-actions.ts:247
+msgid "Failed to mark thread unread"
+msgstr "Failed to mark thread unread"
+
+#: src/core-contributions/thread-actions.ts:265
+msgid "Failed to mark threads read"
+msgstr "Failed to mark threads read"
+
+#: src/core-contributions/thread-actions.ts:266
+msgid "Failed to mark threads unread"
+msgstr "Failed to mark threads unread"
+
+#: src/core-contributions/thread-actions.ts:296
+msgid "Failed to pin thread."
+msgstr "Failed to pin thread."
+
+#: src/core-contributions/thread-actions.ts:325
+msgid "Failed to pin threads."
+msgstr "Failed to pin threads."
+
+#: src/core-contributions/thread-actions.ts:378
+msgid "Failed to regenerate title."
+msgstr "Failed to regenerate title."
+
+#: src/core-contributions/thread-actions.ts:407
+msgid "Failed to unarchive thread."
+msgstr "Failed to unarchive thread."
+
+#: src/core-contributions/thread-actions.ts:445
+msgid "Failed to unarchive threads."
+msgstr "Failed to unarchive threads."
+
+#: src/core-contributions/thread-actions.ts:295
+msgid "Failed to unpin thread."
+msgstr "Failed to unpin thread."
+
+#: src/core-contributions/thread-actions.ts:312
+msgid "Failed to unpin threads."
+msgstr "Failed to unpin threads."
+
+#: src/components/settings/settings-search.ts:192
+#: src/views/SettingsView.tsx:347
+#: src/views/SettingsView.tsx:356
+msgid "Favicon color"
+msgstr "Favicon color"
 
 #: src/components/settings/settings-sections.ts:15
 msgid "Files"
 msgstr "Files"
 
-#: src/components/settings/settings-search.ts:66
+#: src/core-contributions/thread-actions.ts:169
+msgid "Focus split"
+msgstr "Focus split"
+
+#: src/components/settings/settings-search.ts:86
 msgid "follow-up"
 msgstr "follow-up"
 
@@ -268,9 +609,21 @@ msgstr "follow-up"
 msgid "General"
 msgstr "General"
 
-#: src/components/settings/settings-search.ts:103
+#: src/views/SettingsView.tsx:1246
+msgid "Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice."
+msgstr "Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice."
+
+#: src/components/settings/settings-search.ts:123
 msgid "git"
 msgstr "git"
+
+#: src/components/settings/plugin-settings-copy.ts:14
+msgid "GitHub PR Status"
+msgstr "GitHub PR Status"
+
+#: src/components/settings/plugin-settings-copy.ts:72
+msgid "Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn."
+msgstr "Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn."
 
 #: src/components/sidebar/SidebarHistoryNavigationControls.tsx:109
 msgid "Go back"
@@ -280,29 +633,58 @@ msgstr "Go back"
 msgid "Go forward"
 msgstr "Go forward"
 
+#: src/components/settings/MobileAppSection.tsx:70
+msgid "Google Play access is under review. For now, return here for updates."
+msgstr "Google Play access is under review. For now, return here for updates."
+
+#: src/views/SettingsView.tsx:261
+#: src/views/SettingsView.tsx:272
+msgid "Green"
+msgstr "Green"
+
+#: src/components/settings/CommunitySettingsSection.tsx:67
+msgid "Help"
+msgstr "Help"
+
 #: src/components/settings/settings-sections.ts:29
 msgid "Help & community"
 msgstr "Help & community"
 
-#: src/components/plugin/PluginSidebarFooterItems.tsx:431
+#: src/components/settings/plugin-settings-copy.ts:44
+msgid "Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation."
+msgstr "Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation."
+
+#: src/components/settings/plugin-settings-copy.ts:51
+msgid "Hide Claude Code's native Workflow tool for bb threads."
+msgstr "Hide Claude Code's native Workflow tool for bb threads."
+
+#: src/components/plugin/PluginSidebarFooterItems.tsx:432
 msgid "Hide footer"
 msgstr "Hide footer"
 
-#: src/components/plugin/PluginSidebarFooterItems.tsx:380
+#: src/components/plugin/PluginSidebarFooterItems.tsx:381
 msgid "Hide from footer"
 msgstr "Hide from footer"
 
-#: src/components/settings/settings-search.ts:117
+#: src/components/settings/settings-search.ts:137
 msgid "hide models"
 msgstr "hide models"
 
-#: src/views/SettingsView.tsx:1161
+#: src/views/SettingsView.tsx:1167
 msgid "Hide the custom models from config.json in every model picker, so a screen share does not show them."
 msgstr "Hide the custom models from config.json in every model picker, so a screen share does not show them."
 
-#: src/components/settings/settings-search.ts:74
+#: src/components/settings/settings-search.ts:94
 msgid "history"
 msgstr "history"
+
+#: src/components/settings/experiment-settings-copy.ts:26
+msgid "Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear."
+msgstr "Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear."
+
+#: src/components/settings/settings-search.ts:130
+msgid "install"
+msgstr "install"
 
 #: src/components/settings/CliCommandSettingsSection.tsx:72
 #: src/components/settings/CliSkillsSettingsSection.tsx:81
@@ -317,6 +699,10 @@ msgstr "Install {CLI_COMMAND_SETTING_LABEL}"
 #: src/components/settings/CliSkillsSettingsSection.tsx:79
 msgid "Install {settingLabel}"
 msgstr "Install {settingLabel}"
+
+#: src/components/settings/MobileAppSection.tsx:34
+msgid "Install <0>TestFlight</0>, then join the bb beta to install the app on your iPhone."
+msgstr "Install <0>TestFlight</0>, then join the bb beta to install the app on your iPhone."
 
 #: src/components/settings/InstallCliSkillsDialog.tsx:74
 msgid "Install bb CLI skills"
@@ -365,35 +751,65 @@ msgstr "Installed the bb CLI skills on {0}"
 msgid "Installing…"
 msgstr "Installing…"
 
-#: src/components/settings/settings-search.ts:53
+#: src/components/settings/settings-search.ts:73
 msgid "interface"
 msgstr "interface"
 
-#: src/views/SettingsView.tsx:939
+#: src/views/SettingsView.tsx:878
+#: src/views/SettingsView.tsx:945
 msgid "Interface"
 msgstr "Interface"
+
+#: src/components/settings/CommunitySettingsSection.tsx:100
+msgid "Join Discord"
+msgstr "Join Discord"
+
+#: src/components/settings/MobileAppSection.tsx:53
+msgid "Join iOS TestFlight"
+msgstr "Join iOS TestFlight"
+
+#: src/components/settings/CommunitySettingsSection.tsx:96
+msgid "Join the server for support, feedback, and announcements."
+msgstr "Join the server for support, feedback, and announcements."
+
+#: src/components/settings/plugin-settings-copy.ts:15
+msgid "Keep Awake"
+msgstr "Keep Awake"
 
 #: src/components/settings/settings-sections.ts:13
 msgid "Keyboard"
 msgstr "Keyboard"
 
-#: src/components/settings/settings-search.ts:52
-#: src/views/SettingsView.tsx:924
+#: src/components/settings/settings-search.ts:72
+#: src/views/SettingsView.tsx:930
 msgid "Language"
 msgstr "Language"
 
-#: src/views/SettingsView.tsx:942
+#: src/views/SettingsView.tsx:948
 msgid "Language of the bb interface."
 msgstr "Language of the bb interface."
 
-#: src/views/SettingsView.tsx:1083
+#: src/views/SettingsView.tsx:246
+#: src/views/SettingsView.tsx:252
+msgid "Light"
+msgstr "Light"
+
+#: src/views/SettingsView.tsx:1089
 msgid "Links"
 msgstr "Links"
+
+#: src/components/settings/experiment-settings-copy.ts:18
+msgid "List plugins with updates on the Updates page, update them one by one or all at once, and count them in the sidebar updates badge."
+msgstr "List plugins with updates on the Updates page, update them one by one or all at once, and count them in the sidebar updates badge."
 
 #: src/components/settings/VoiceInputSettingsSection.tsx:134
 #: src/components/settings/VoiceInputSettingsSection.tsx:145
 msgid "Load microphones"
 msgstr "Load microphones"
+
+#: src/components/settings/experiment-settings-copy.ts:42
+msgid "Load the Custom thread list in pages on desktop and mobile when using default sorting and grouping. Pinned threads are always shown."
+msgstr "Load the Custom thread list in pages on desktop and mobile when using default sorting and grouping. Pinned threads are always shown."
 
 #: src/components/settings/VoiceInputSettingsSection.tsx:134
 msgid "Loading microphones"
@@ -411,11 +827,11 @@ msgstr "Loading settings navigation"
 msgid "Loading…"
 msgstr "Loading…"
 
-#: src/components/settings/settings-search.ts:53
+#: src/components/settings/settings-search.ts:73
 msgid "locale"
 msgstr "locale"
 
-#: src/components/settings/settings-search.ts:125
+#: src/components/settings/settings-search.ts:145
 msgid "logs"
 msgstr "logs"
 
@@ -423,47 +839,78 @@ msgstr "logs"
 msgid "Machines"
 msgstr "Machines"
 
-#: src/core-contributions/thread-actions.ts:229
-#: src/core-contributions/thread-actions.ts:251
+#: src/components/settings/experiment-settings-copy.ts:22
+msgid "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in."
+msgstr "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in."
+
+#: src/core-contributions/thread-actions.ts:233
+#: src/core-contributions/thread-actions.ts:255
 msgid "Mark read"
 msgstr "Mark read"
 
-#: src/core-contributions/thread-actions.ts:229
-#: src/core-contributions/thread-actions.ts:251
+#: src/core-contributions/thread-actions.ts:230
+msgid "Mark read / unread"
+msgstr "Mark read / unread"
+
+#: src/core-contributions/thread-actions.ts:233
+#: src/core-contributions/thread-actions.ts:255
 msgid "Mark unread"
 msgstr "Mark unread"
 
+#: src/components/settings/experiment-settings-copy.ts:37
+#: src/components/settings/plugin-settings-copy.ts:16
+msgid "MCP connections"
+msgstr "MCP connections"
+
+#: src/components/settings/settings-search.ts:132
+#: src/components/settings/settings-search.ts:175
 #: src/components/settings/VoiceInputSettingsSection.tsx:112
 msgid "Microphone"
 msgstr "Microphone"
+
+#: src/core-contributions/thread-actions.ts:112
+msgid "Mixed"
+msgstr "Mixed"
 
 #: src/components/settings/settings-sections.ts:18
 msgid "Mobile"
 msgstr "Mobile"
 
+#: src/components/settings/MobileAppSection.tsx:20
+msgid "Mobile app downloads"
+msgstr "Mobile app downloads"
+
 #: src/components/sidebar/sidebarFooterPreferences.ts:79
 msgid "Mobile apps"
 msgstr "Mobile apps"
 
-#: src/components/plugin/PluginSidebarFooterItems.tsx:401
+#: src/components/plugin/PluginSidebarFooterItems.tsx:402
 msgid "More"
 msgstr "More"
 
-#: src/components/plugin/PluginSidebarFooterItems.tsx:396
+#: src/components/plugin/PluginSidebarFooterItems.tsx:397
 msgid "More footer actions"
 msgstr "More footer actions"
 
-#: src/components/settings/settings-search.ts:56
-#: src/views/SettingsView.tsx:914
+#: src/components/settings/experiment-settings-copy.ts:46
+msgid "Move the bb server to another machine from Settings → Machines, and export or import server data with bb server."
+msgstr "Move the bb server to another machine from Settings → Machines, and export or import server data with bb server."
+
+#: src/components/settings/experiment-settings-copy.ts:21
+msgid "Multiple server routes and device sign-in"
+msgstr "Multiple server routes and device sign-in"
+
+#: src/components/settings/settings-search.ts:76
+#: src/views/SettingsView.tsx:920
 msgid "Navigate to threads on creation"
 msgstr "Navigate to threads on creation"
 
-#: src/components/settings/settings-search.ts:102
-#: src/views/SettingsView.tsx:651
+#: src/components/settings/settings-search.ts:122
+#: src/views/SettingsView.tsx:656
 msgid "New branch prefix"
 msgstr "New branch prefix"
 
-#: src/components/settings/settings-search.ts:57
+#: src/components/settings/settings-search.ts:77
 msgid "new thread"
 msgstr "new thread"
 
@@ -471,7 +918,8 @@ msgstr "new thread"
 msgid "New thread"
 msgstr "New thread"
 
-#: src/core-contributions/thread-actions.ts:185
+#: src/core-contributions/thread-actions.ts:180
+#: src/core-contributions/thread-actions.ts:187
 msgid "New thread in environment"
 msgstr "New thread in environment"
 
@@ -479,9 +927,13 @@ msgstr "New thread in environment"
 msgid "No apps are always allowed."
 msgstr "No apps are always allowed."
 
-#: src/views/SettingsView.tsx:689
+#: src/views/SettingsView.tsx:694
 msgid "No prefix"
 msgstr "No prefix"
+
+#: src/components/settings/SettingsSidebar.tsx:230
+msgid "No settings found"
+msgstr "No settings found"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:857
 msgid "No shortcuts match “{search}”."
@@ -492,54 +944,102 @@ msgstr "No shortcuts match “{search}”."
 msgid "Not installed"
 msgstr "Not installed"
 
-#: src/core-contributions/thread-actions.ts:114
+#: src/core-contributions/thread-actions.ts:111
+#: src/core-contributions/thread-actions.ts:337
 msgid "Notify parent"
 msgstr "Notify parent"
 
-#: src/components/settings/settings-search.ts:57
+#: src/core-contributions/thread-actions.ts:82
+msgid "Off"
+msgstr "Off"
+
+#: src/components/settings/settings-search.ts:77
 msgid "open"
 msgstr "open"
 
-#: src/components/settings/settings-search.ts:92
-#: src/views/SettingsView.tsx:919
+#: src/components/settings/CommunitySettingsSection.tsx:85
+msgid "Open a GitHub issue to report a bug or request a feature."
+msgstr "Open a GitHub issue to report a bug or request a feature."
+
+#: src/core-contributions/thread-actions.ts:161
+#: src/core-contributions/thread-actions.ts:170
+msgid "Open in split"
+msgstr "Open in split"
+
+#: src/components/settings/settings-search.ts:112
+#: src/views/SettingsView.tsx:925
 msgid "Open links in the in-app browser"
 msgstr "Open links in the in-app browser"
 
-#: src/views/SettingsView.tsx:1088
+#: src/views/SettingsView.tsx:1094
 msgid "Open web links inside bb."
 msgstr "Open web links inside bb."
+
+#: src/views/SettingsView.tsx:259
+#: src/views/SettingsView.tsx:273
+msgid "Orange"
+msgstr "Orange"
 
 #: src/components/settings/CliSkillsSettingsSection.tsx:53
 #: src/components/settings/InstallCliSkillsDialog.tsx:31
 msgid "Out of date"
 msgstr "Out of date"
 
-#: src/core-contributions/thread-actions.ts:277
-#: src/core-contributions/thread-actions.ts:300
+#: src/components/settings/settings-search.ts:189
+#: src/views/SettingsView.tsx:785
+#: src/views/SettingsView.tsx:807
+msgid "Palette"
+msgstr "Palette"
+
+#: src/views/SettingsView.tsx:288
+msgid "Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt."
+msgstr "Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt."
+
+#: src/core-contributions/thread-actions.ts:276
+#: src/core-contributions/thread-actions.ts:282
+#: src/core-contributions/thread-actions.ts:305
 msgid "Pin"
 msgstr "Pin"
+
+#: src/views/SettingsView.tsx:265
+#: src/views/SettingsView.tsx:274
+msgid "Pink"
+msgstr "Pink"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:511
 msgid "Plugin commands"
 msgstr "Plugin commands"
 
+#: src/components/plugin/PluginSettings.tsx:603
+msgid "Plugin details"
+msgstr "Plugin details"
+
 #: src/components/settings/settings-sections.ts:27
 msgid "Plugin marketplaces"
 msgstr "Plugin marketplaces"
+
+#: src/components/settings/settings-search.ts:462
+msgid "Plugin settings"
+msgstr "Plugin settings"
+
+#: src/components/settings/experiment-settings-copy.ts:17
+msgid "Plugin updates"
+msgstr "Plugin updates"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:517
 msgid "Plugin: {pluginId}"
 msgstr "Plugin: {pluginId}"
 
+#: src/components/settings/SettingsSidebar.tsx:432
 #: src/components/sidebar/sidebarNavigationItems.ts:89
 msgid "Plugins"
 msgstr "Plugins"
 
-#: src/components/settings/settings-search.ts:98
+#: src/components/settings/settings-search.ts:118
 msgid "port"
 msgstr "port"
 
-#: src/components/settings/settings-search.ts:49
+#: src/components/settings/settings-search.ts:69
 msgid "preferences"
 msgstr "preferences"
 
@@ -555,12 +1055,16 @@ msgstr "Press a non-modifier key."
 msgid "Press keys"
 msgstr "Press keys"
 
-#: src/components/settings/settings-search.ts:117
-#: src/components/settings/settings-search.ts:121
+#: src/components/settings/plugin-settings-copy.ts:107
+msgid "Prevent Codex from starting native subagents so agents use bb for delegation."
+msgstr "Prevent Codex from starting native subagents so agents use bb for delegation."
+
+#: src/components/settings/settings-search.ts:137
+#: src/components/settings/settings-search.ts:141
 msgid "privacy"
 msgstr "privacy"
 
-#: src/views/SettingsView.tsx:1157
+#: src/views/SettingsView.tsx:1163
 msgid "Privacy & diagnostics"
 msgstr "Privacy & diagnostics"
 
@@ -572,16 +1076,33 @@ msgstr "Project settings"
 msgid "Projects"
 msgstr "Projects"
 
+#: src/components/settings/plugin-settings-copy.ts:17
+msgid "Provider retry"
+msgstr "Provider retry"
+
+#: src/components/settings/plugin-settings-copy.ts:18
+msgid "Provider usage"
+msgstr "Provider usage"
+
 #: src/components/settings/settings-sections.ts:10
 msgid "Providers"
 msgstr "Providers"
 
-#: src/components/settings/settings-search.ts:66
+#: src/views/SettingsView.tsx:264
+#: src/views/SettingsView.tsx:275
+msgid "Purple"
+msgstr "Purple"
+
+#: src/components/settings/plugin-settings-copy.ts:19
+msgid "Push notifications"
+msgstr "Push notifications"
+
+#: src/components/settings/settings-search.ts:86
 msgid "queue"
 msgstr "queue"
 
-#: src/views/SettingsView.tsx:620
-#: src/views/SettingsView.tsx:980
+#: src/views/SettingsView.tsx:625
+#: src/views/SettingsView.tsx:986
 msgid "Queue"
 msgstr "Queue"
 
@@ -593,11 +1114,31 @@ msgstr "Record shortcut for {label}, current shortcut {formattedShortcut}"
 msgid "Recording shortcut for {label}. Press keys or Escape to cancel."
 msgstr "Recording shortcut for {label}. Press keys or Escape to cancel."
 
-#: src/core-contributions/thread-actions.ts:357
+#: src/views/SettingsView.tsx:258
+#: src/views/SettingsView.tsx:276
+msgid "Red"
+msgstr "Red"
+
+#: src/core-contributions/thread-actions.ts:362
+#: src/core-contributions/thread-actions.ts:365
 msgid "Regenerate title"
 msgstr "Regenerate title"
 
-#: src/components/settings/settings-search.ts:98
+#: src/core-contributions/thread-actions.ts:368
+msgid "Regenerating title"
+msgstr "Regenerating title"
+
+#: src/components/settings/MobileAppSection.tsx:96
+msgid "Release details are unavailable. You can still download the APK."
+msgstr "Release details are unavailable. You can still download the APK."
+
+#: src/components/settings/ProvidersSettingsSection.tsx:391
+#: src/components/settings/ProvidersSettingsSection.tsx:401
+#: src/components/settings/settings-search.ts:157
+msgid "Release idle agent sessions"
+msgstr "Release idle agent sessions"
+
+#: src/components/settings/settings-search.ts:118
 msgid "remote"
 msgstr "remote"
 
@@ -615,7 +1156,8 @@ msgid "Remove {scheme} approval"
 msgstr "Remove {scheme} approval"
 
 #: src/components/project/ProjectActionsMenu.tsx:79
-#: src/core-contributions/thread-actions.ts:345
+#: src/core-contributions/thread-actions.ts:349
+#: src/core-contributions/thread-actions.ts:352
 msgid "Rename"
 msgstr "Rename"
 
@@ -623,6 +1165,13 @@ msgstr "Rename"
 msgid "Replace binding"
 msgstr "Replace binding"
 
+#: src/components/settings/experiment-settings-copy.ts:29
+msgid "Reply to several threads"
+msgstr "Reply to several threads"
+
+#: src/components/settings/CommunitySettingsSection.tsx:84
+#: src/components/settings/CommunitySettingsSection.tsx:88
+#: src/components/settings/settings-search.ts:365
 #: src/components/sidebar/sidebarFooterPreferences.ts:93
 msgid "Report a bug"
 msgstr "Report a bug"
@@ -635,26 +1184,42 @@ msgstr "Reset all"
 msgid "Reset shortcut for {commandLabel}"
 msgstr "Reset shortcut for {commandLabel}"
 
-#: src/views/SettingsView.tsx:923
+#: src/views/SettingsView.tsx:929
 msgid "Resume interrupted threads after a restart"
 msgstr "Resume interrupted threads after a restart"
 
-#: src/views/SettingsView.tsx:1060
+#: src/views/SettingsView.tsx:1066
 msgid "Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward."
 msgstr "Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward."
 
-#: src/components/settings/settings-search.ts:97
-#: src/views/SettingsView.tsx:920
+#: src/components/settings/settings-search.ts:117
+#: src/views/SettingsView.tsx:926
 msgid "Rewrite localhost links"
 msgstr "Rewrite localhost links"
 
-#: src/views/SettingsView.tsx:631
+#: src/components/settings/plugin-settings-copy.ts:79
+msgid "Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead."
+msgstr "Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead."
+
+#: src/components/settings/plugin-settings-copy.ts:28
+msgid "Run bb threads with Claude Code."
+msgstr "Run bb threads with Claude Code."
+
+#: src/components/settings/plugin-settings-copy.ts:29
+msgid "Run bb threads with Codex."
+msgstr "Run bb threads with Codex."
+
+#: src/views/SettingsView.tsx:636
 msgid "Russian"
 msgstr "Russian"
 
-#: src/components/settings/settings-search.ts:117
+#: src/components/settings/settings-search.ts:137
 msgid "screen share"
 msgstr "screen share"
+
+#: src/components/settings/SettingsSidebar.tsx:153
+msgid "Search"
+msgstr "Search"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:785
 msgid "Search keyboard shortcuts"
@@ -664,6 +1229,10 @@ msgstr "Search keyboard shortcuts"
 msgid "Search results"
 msgstr "Search results"
 
+#: src/components/settings/SettingsSidebar.tsx:154
+msgid "Search settings"
+msgstr "Search settings"
+
 #: src/components/settings/KeyboardSettingsSection.tsx:787
 msgid "Search shortcuts"
 msgstr "Search shortcuts"
@@ -672,15 +1241,27 @@ msgstr "Search shortcuts"
 msgid "Search threads"
 msgstr "Search threads"
 
-#: src/views/SettingsView.tsx:1173
+#: src/components/settings/experiment-settings-copy.ts:30
+msgid "Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting."
+msgstr "Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting."
+
+#: src/views/SettingsView.tsx:1179
 msgid "Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server."
 msgstr "Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server."
+
+#: src/components/settings/experiment-settings-copy.ts:45
+msgid "Server move"
+msgstr "Server move"
+
+#: src/components/settings/experiment-settings-copy.ts:13
+msgid "Server performance diagnostics"
+msgstr "Server performance diagnostics"
 
 #: src/components/layout/AppLayout.tsx:684
 #: src/components/layout/AppLayout.tsx:715
 #: src/components/settings/LazySettingsSidebar.tsx:13
 #: src/components/settings/settings-page-title.ts:41
-#: src/components/settings/SettingsSidebar.tsx:366
+#: src/components/settings/SettingsSidebar.tsx:378
 #: src/components/sidebar/AppSidebar.tsx:319
 #: src/components/sidebar/NavRailSettingsButton.tsx:22
 #: src/components/sidebar/sidebarFooterPreferences.ts:74
@@ -693,8 +1274,17 @@ msgstr "Settings"
 msgid "Settings ({0})"
 msgstr "Settings ({0})"
 
-#: src/components/settings/settings-search.ts:120
-#: src/views/SettingsView.tsx:1154
+#: src/components/settings/SettingsSidebar.tsx:239
+msgid "Settings search results"
+msgstr "Settings search results"
+
+#: src/components/settings/CommunitySettingsSection.tsx:70
+#: src/components/settings/settings-search.ts:361
+msgid "Setup guide"
+msgstr "Setup guide"
+
+#: src/components/settings/settings-search.ts:140
+#: src/views/SettingsView.tsx:1160
 msgid "Share anonymous usage data"
 msgstr "Share anonymous usage data"
 
@@ -702,30 +1292,47 @@ msgstr "Share anonymous usage data"
 msgid "Shortcut already used by {pendingConflictNames}. Replace it with {pendingCommandName}?"
 msgstr "Shortcut already used by {pendingConflictNames}. Replace it with {pendingCommandName}?"
 
-#: src/components/settings/settings-search.ts:124
-#: src/views/SettingsView.tsx:1155
+#: src/components/settings/settings-search.ts:251
+msgid "shortcut hints"
+msgstr "shortcut hints"
+
+#: src/components/settings/plugin-settings-copy.ts:86
+msgid "Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn."
+msgstr "Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn."
+
+#: src/components/settings/settings-search.ts:144
+#: src/views/SettingsView.tsx:1161
 msgid "Show diagnostic events"
 msgstr "Show diagnostic events"
 
-#: src/components/plugin/PluginSidebarFooterItems.tsx:431
+#: src/components/plugin/PluginSidebarFooterItems.tsx:432
 msgid "Show footer"
 msgstr "Show footer"
 
+#: src/components/settings/experiment-settings-copy.ts:25
+msgid "Show images in remote inline visualizations"
+msgstr "Show images in remote inline visualizations"
+
 #: src/components/settings/KeyboardSettingsSection.tsx:773
 #: src/components/settings/KeyboardSettingsSection.tsx:776
+#: src/components/settings/settings-search.ts:250
 msgid "Show keyboard hints when holding CMD / Control"
 msgstr "Show keyboard hints when holding CMD / Control"
 
-#: src/components/settings/settings-search.ts:73
-#: src/views/SettingsView.tsx:917
+#: src/components/settings/settings-search.ts:93
+#: src/views/SettingsView.tsx:923
 msgid "Show messages from before a context clear"
 msgstr "Show messages from before a context clear"
 
-#: src/views/SettingsView.tsx:1185
+#: src/views/SettingsView.tsx:1191
 msgid "Show provider environment resolution and unhandled provider events for troubleshooting."
 msgstr "Show provider environment resolution and unhandled provider events for troubleshooting."
 
-#: src/views/SettingsView.tsx:1072
+#: src/components/settings/CommunitySettingsSection.tsx:80
+msgid "Show setup guide"
+msgstr "Show setup guide"
+
+#: src/views/SettingsView.tsx:1078
 msgid "Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output."
 msgstr "Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output."
 
@@ -733,31 +1340,57 @@ msgstr "Show short summaries for commands that read, list, or search files. Turn
 msgid "Show shortcut badges after holding Command or Control."
 msgstr "Show shortcut badges after holding Command or Control."
 
+#: src/components/settings/settings-search.ts:230
+#: src/components/settings/SidebarFooterSettings.tsx:33
+msgid "Sidebar footer"
+msgstr "Sidebar footer"
+
 #: src/components/sidebar/SidebarNavigationCustomize.tsx:45
 #: src/components/sidebar/SidebarNavigationHost.tsx:212
 msgid "Sidebar navigation"
 msgstr "Sidebar navigation"
+
+#: src/components/settings/experiment-settings-copy.ts:41
+msgid "Sidebar pagination"
+msgstr "Sidebar pagination"
 
 #: src/components/settings/CliSkillsSettingsSection.tsx:66
 #: src/components/sidebar/sidebarNavigationItems.ts:112
 msgid "Skills"
 msgstr "Skills"
 
-#: src/components/settings/settings-search.ts:66
+#: src/components/settings/CommunitySettingsSection.tsx:104
+msgid "Source code, issues, and releases for the bb project."
+msgstr "Source code, issues, and releases for the bb project."
+
+#: src/components/settings/settings-search.ts:133
+#: src/components/settings/settings-search.ts:176
+msgid "speech"
+msgstr "speech"
+
+#: src/components/settings/plugin-settings-copy.ts:65
+msgid "Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host."
+msgstr "Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host."
+
+#: src/components/settings/settings-search.ts:86
 msgid "steer"
 msgstr "steer"
 
-#: src/views/SettingsView.tsx:625
-#: src/views/SettingsView.tsx:980
+#: src/views/SettingsView.tsx:630
+#: src/views/SettingsView.tsx:986
 msgid "Steer"
 msgstr "Steer"
 
-#: src/components/settings/settings-search.ts:116
-#: src/views/SettingsView.tsx:1153
+#: src/components/settings/ProvidersSettingsSection.tsx:392
+msgid "Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes."
+msgstr "Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes."
+
+#: src/components/settings/settings-search.ts:136
+#: src/views/SettingsView.tsx:1159
 msgid "Streamer mode"
 msgstr "Streamer mode"
 
-#: src/views/SettingsView.tsx:918
+#: src/views/SettingsView.tsx:924
 msgid "Summarize shell commands"
 msgstr "Summarize shell commands"
 
@@ -769,18 +1402,33 @@ msgstr "Switch interface to English"
 msgid "Switch interface to Russian"
 msgstr "Switch interface to Russian"
 
+#: src/views/SettingsView.tsx:245
+#: src/views/SettingsView.tsx:253
+msgid "System"
+msgstr "System"
+
 #: src/components/settings/VoiceInputSettingsSection.tsx:48
 #: src/components/settings/VoiceInputSettingsSection.tsx:52
 msgid "System default"
 msgstr "System default"
 
-#: src/components/settings/settings-search.ts:121
+#: src/views/SettingsView.tsx:262
+#: src/views/SettingsView.tsx:277
+msgid "Teal"
+msgstr "Teal"
+
+#: src/components/settings/settings-search.ts:141
 msgid "telemetry"
 msgstr "telemetry"
 
-#: src/views/SettingsView.tsx:1117
+#: src/views/SettingsView.tsx:1123
 msgid "Terminals"
 msgstr "Terminals"
+
+#. placeholder {0}: label.toLowerCase()
+#: src/components/settings/AiServicesSettingsSection.tsx:262
+msgid "Test {0}"
+msgstr "Test {0}"
 
 #: src/components/settings/InstallCliSkillsDialog.tsx:66
 msgid "the selected machine"
@@ -790,28 +1438,68 @@ msgstr "the selected machine"
 msgid "The skills go in ~/.agents/skills and ~/.claude/skills on {singleHostName}, replacing any copy already there."
 msgstr "The skills go in ~/.agents/skills and ~/.claude/skills on {singleHostName}, replacing any copy already there."
 
+#: src/components/settings/settings-search.ts:185
+#: src/views/SettingsView.tsx:742
+#: src/views/SettingsView.tsx:744
+#: src/views/SettingsView.tsx:751
+msgid "Theme"
+msgstr "Theme"
+
 #: src/components/settings/VoiceInputSettingsSection.tsx:72
 msgid "This browser does not expose microphone devices."
 msgstr "This browser does not expose microphone devices."
 
-#: src/views/SettingsView.tsx:678
+#: src/components/settings/SettingsSidebar.tsx:465
+msgid "This device"
+msgstr "This device"
+
+#: src/components/settings/SettingsSidebar.tsx:461
+msgid "This phone"
+msgstr "This phone"
+
+#: src/components/plugin/PluginSettings.tsx:579
+msgid "This plugin is not installed."
+msgstr "This plugin is not installed."
+
+#: src/views/SettingsView.tsx:683
 msgid "This prefix cannot start a valid git branch name."
 msgstr "This prefix cannot start a valid git branch name."
 
-#: src/components/settings/settings-search.ts:69
-#: src/views/SettingsView.tsx:916
+#: src/components/settings/settings-search.ts:89
+#: src/views/SettingsView.tsx:922
 msgid "Thread archive confirmation"
 msgstr "Thread archive confirmation"
 
-#: src/views/SettingsView.tsx:957
+#: src/core-contributions/thread-actions.ts:218
+msgid "Thread link copied"
+msgstr "Thread link copied"
+
+#: src/components/settings/AiServicesSettingsSection.tsx:40
+#: src/components/settings/settings-search.ts:166
+msgid "Thread titles"
+msgstr "Thread titles"
+
+#: src/views/SettingsView.tsx:963
 msgid "Threads"
 msgstr "Threads"
 
-#: src/components/settings/settings-search.ts:53
+#: src/views/SettingsView.tsx:348
+msgid "Tint browser tabs to tell instances apart."
+msgstr "Tint browser tabs to tell instances apart."
+
+#: src/components/settings/plugin-settings-copy.ts:93
+msgid "Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles."
+msgstr "Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles."
+
+#: src/components/settings/settings-search.ts:173
+msgid "transcription"
+msgstr "transcription"
+
+#: src/components/settings/settings-search.ts:73
 msgid "translation"
 msgstr "translation"
 
-#: src/components/settings/settings-search.ts:125
+#: src/components/settings/settings-search.ts:145
 msgid "troubleshooting"
 msgstr "troubleshooting"
 
@@ -819,7 +1507,11 @@ msgstr "troubleshooting"
 msgid "Try again."
 msgstr "Try again."
 
-#: src/core-contributions/thread-actions.ts:384
+#: src/components/settings/ProvidersSettingsSection.tsx:377
+msgid "Turn this off to use the default service tier for all new turns, including those from queued messages and automations."
+msgstr "Turn this off to use the default service tier for all new turns, including those from queued messages and automations."
+
+#: src/core-contributions/thread-actions.ts:393
 msgid "Unarchive"
 msgstr "Unarchive"
 
@@ -831,8 +1523,8 @@ msgstr "unassigned"
 msgid "Unassigned"
 msgstr "Unassigned"
 
-#: src/core-contributions/thread-actions.ts:277
-#: src/core-contributions/thread-actions.ts:300
+#: src/core-contributions/thread-actions.ts:282
+#: src/core-contributions/thread-actions.ts:305
 msgid "Unpin"
 msgstr "Unpin"
 
@@ -840,12 +1532,16 @@ msgstr "Unpin"
 msgid "Unsupported"
 msgstr "Unsupported"
 
+#: src/components/settings/MobileAppSection.tsx:76
+msgid "Updated"
+msgstr "Updated"
+
 #: src/components/settings/settings-sections.ts:25
 msgid "Updates"
 msgstr "Updates"
 
-#: src/components/settings/settings-search.ts:93
-#: src/components/settings/settings-search.ts:98
+#: src/components/settings/settings-search.ts:113
+#: src/components/settings/settings-search.ts:118
 msgid "url"
 msgstr "url"
 
@@ -857,11 +1553,26 @@ msgstr "Use Command, Control, or Alt with a key."
 msgid "Used for prompt voice input."
 msgstr "Used for prompt voice input."
 
+#: src/components/settings/MobileAppSection.tsx:74
+msgid "Version"
+msgstr "Version"
+
+#: src/components/settings/CommunitySettingsSection.tsx:107
+msgid "View on GitHub"
+msgstr "View on GitHub"
+
+#: src/components/settings/AiServicesSettingsSection.tsx:54
+#: src/components/settings/settings-search.ts:133
+#: src/components/settings/settings-search.ts:171
 #: src/components/settings/VoiceInputSettingsSection.tsx:122
 msgid "Voice input"
 msgstr "Voice input"
 
-#: src/components/settings/settings-search.ts:93
+#: src/components/settings/CommunitySettingsSection.tsx:71
+msgid "Walk through connecting an agent, adding projects, plugins, and devices again."
+msgstr "Walk through connecting an agent, adding projects, plugins, and devices again."
+
+#: src/components/settings/settings-search.ts:113
 msgid "web"
 msgstr "web"
 
@@ -869,14 +1580,31 @@ msgstr "web"
 msgid "Web"
 msgstr "Web"
 
-#: src/views/SettingsView.tsx:969
+#: src/views/SettingsView.tsx:975
 msgid "What Enter does in the prompt box while the thread runs."
 msgstr "What Enter does in the prompt box while the thread runs."
 
-#: src/views/SettingsView.tsx:933
+#: src/components/settings/experiment-settings-copy.ts:10
+msgid "When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi)."
+msgstr "When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi)."
+
+#: src/views/SettingsView.tsx:939
 msgid "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {exampleHref} → {rewrittenHref}"
 msgstr "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {exampleHref} → {rewrittenHref}"
 
-#: src/components/settings/settings-search.ts:103
+#: src/core-contributions/thread-actions.ts:81
+msgid "When stuck"
+msgstr "When stuck"
+
+#: src/components/settings/settings-search.ts:123
 msgid "worktree"
 msgstr "worktree"
+
+#: src/components/settings/plugin-settings-copy.ts:20
+msgid "Worktree"
+msgstr "Worktree"
+
+#: src/views/SettingsView.tsx:260
+#: src/views/SettingsView.tsx:278
+msgid "Yellow"
+msgstr "Yellow"

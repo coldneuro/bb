@@ -1,7 +1,13 @@
 import { msg } from "@lingui/core/macro";
 import type { MessageDescriptor } from "@lingui/core";
+import { experimentKeys, type ExperimentKey } from "@bb/domain";
 import type { IconName } from "@bb/shared-ui/icon";
 import type { PluginSettingsEntry } from "./plugin-settings-entries";
+import { localizePluginSetting } from "./plugin-settings-copy";
+import {
+  EARLY_ADOPTER_LABEL,
+  EXPERIMENT_DEFINITIONS,
+} from "./experiment-settings-copy";
 import {
   type SettingsNavSection,
   type SettingsSectionId,
@@ -41,6 +47,20 @@ interface SettingsSearchSection {
   settings: readonly SettingsSearchSetting[];
 }
 
+const experimentSearchKeywords: Partial<
+  Record<ExperimentKey, readonly string[]>
+> = {
+  sidebarPagination: [
+    "custom",
+    "thread list",
+    "desktop",
+    "mobile",
+    "load more",
+  ],
+  performanceDiagnostics: ["cpu profile", "logs"],
+  serverMove: ["migrate", "export", "import", "machine"],
+};
+
 export const SETTINGS_SEARCH_INDEX: Record<
   SettingsSectionId,
   SettingsSearchSection
@@ -74,7 +94,7 @@ export const SETTINGS_SEARCH_INDEX: Record<
         keywords: [msg`history`, msg`clear context`],
       },
       {
-        title: "App links",
+        title: msg`App links`,
         keywords: [
           "always allow",
           "native apps",
@@ -107,10 +127,10 @@ export const SETTINGS_SEARCH_INDEX: Record<
         keywords: ["command line", "terminal", "path", "install"],
         when: "cliCommand",
       },
-      { title: "bb CLI skills", keywords: ["agents", "install"] },
+      { title: msg`bb CLI skills`, keywords: [msg`agents`, msg`install`] },
       {
-        title: "Microphone",
-        keywords: ["voice input", "audio", "dictation", "speech"],
+        title: msg`Microphone`,
+        keywords: [msg`Voice input`, msg`audio`, msg`dictation`, msg`speech`],
       },
       {
         title: msg`Streamer mode`,
@@ -130,11 +150,11 @@ export const SETTINGS_SEARCH_INDEX: Record<
     keywords: ["agents", "models"],
     settings: [
       {
-        title: "Allow faster service tiers",
+        title: msg`Allow faster service tiers`,
         keywords: ["fast mode", "priority", "speed"],
       },
       {
-        title: "Release idle agent sessions",
+        title: msg`Release idle agent sessions`,
         keywords: ["memory", "RAM", "timeout", "retention", "cleanup"],
       },
     ],
@@ -143,13 +163,18 @@ export const SETTINGS_SEARCH_INDEX: Record<
     keywords: ["bb cloud", "llm"],
     settings: [
       {
-        title: "Thread titles",
+        title: msg`Thread titles`,
         keywords: ["naming", "branch names", "generate"],
       },
-      { title: "Commit messages", keywords: ["git", "generate"] },
+      { title: msg`Commit messages`, keywords: ["git", "generate"] },
       {
-        title: "Voice input",
-        keywords: ["transcription", "dictation", "microphone", "speech"],
+        title: msg`Voice input`,
+        keywords: [
+          msg`transcription`,
+          msg`dictation`,
+          msg`Microphone`,
+          msg`speech`,
+        ],
       },
     ],
   },
@@ -157,15 +182,15 @@ export const SETTINGS_SEARCH_INDEX: Record<
     keywords: ["look", "interface"],
     settings: [
       {
-        title: "Theme",
+        title: msg`Theme`,
         keywords: ["dark mode", "light mode", "system", "color scheme"],
       },
       {
-        title: "Palette",
+        title: msg`Palette`,
         keywords: ["colors", "theme", "syntax highlighting", "custom"],
       },
-      { title: "Favicon color", keywords: ["icon", "tab"] },
-      { title: "Fade inactive splits", keywords: ["dim", "panes", "focus"] },
+      { title: msg`Favicon color`, keywords: ["icon", "tab"] },
+      { title: msg`Fade inactive splits`, keywords: ["dim", "panes", "focus"] },
       {
         title: "Navigation",
         keywords: ["sidebar", "rail", "top list", "layout", "labels", "plugin"],
@@ -202,7 +227,7 @@ export const SETTINGS_SEARCH_INDEX: Record<
         when: "threadRailOutlines",
       },
       {
-        title: "Sidebar footer",
+        title: msg`Sidebar footer`,
         keywords: ["reorder", "buttons", "navigation"],
       },
       {
@@ -222,8 +247,8 @@ export const SETTINGS_SEARCH_INDEX: Record<
     keywords: ["shortcuts", "keybindings", "hotkeys", "keys"],
     settings: [
       {
-        title: "Show keyboard hints when holding CMD / Control",
-        keywords: ["badges", "shortcut hints"],
+        title: msg`Show keyboard hints when holding CMD / Control`,
+        keywords: [msg`badges`, msg`shortcut hints`],
       },
     ],
   },
@@ -315,31 +340,29 @@ export const SETTINGS_SEARCH_INDEX: Record<
   experiments: {
     keywords: ["beta", "preview", "labs", "feature flags"],
     settings: [
-      { title: "Early adopter", keywords: ["beta", "opt in", "preview"] },
-      {
-        title: "Sidebar pagination",
-        keywords: ["custom", "thread list", "desktop", "mobile", "load more"],
-      },
-      {
-        title: "Server performance diagnostics",
-        keywords: ["cpu profile", "logs"],
-        when: "performanceDiagnostics",
-      },
-      {
-        title: "Server move",
-        keywords: ["migrate", "export", "import", "machine"],
-      },
+      { title: EARLY_ADOPTER_LABEL, keywords: ["beta", "opt in", "preview"] },
+      ...experimentKeys.map((key): SettingsSearchSetting => {
+        const title = EXPERIMENT_DEFINITIONS[key].label;
+        return {
+          title,
+          keywords: [
+            title.message ?? "",
+            ...(experimentSearchKeywords[key] ?? []),
+          ],
+          ...(key === "performanceDiagnostics" ? { when: key } : {}),
+        };
+      }),
     ],
   },
   community: {
     keywords: ["help", "support", "feedback"],
     settings: [
       {
-        title: "Setup guide",
+        title: msg`Setup guide`,
         keywords: ["onboarding", "getting started", "welcome"],
       },
       {
-        title: "Report a bug",
+        title: msg`Report a bug`,
         keywords: ["issue", "feedback", "github", "problem"],
       },
       { title: "Discord", keywords: ["chat", "support"] },
@@ -382,6 +405,7 @@ interface BuildSettingsSearchItemsArgs {
   pluginSettings: readonly PluginSettingSearchEntry[];
   sections: readonly SettingsNavSection[];
   translate: SettingsSearchTranslate;
+  pluginName?: (pluginId: string, name: string) => string;
 }
 
 export function buildSettingsSearchItems(
@@ -425,6 +449,7 @@ export function buildSettingsSearchItems(
       ];
     }),
     ...args.pluginEntries.flatMap((plugin) => {
+      const title = args.pluginName?.(plugin.id, plugin.label) ?? plugin.label;
       const icon = {
         kind: "plugin" as const,
         icon: plugin.icon,
@@ -434,27 +459,37 @@ export function buildSettingsSearchItems(
       return [
         {
           anchor: null,
-          context: "Plugin settings",
+          context: args.translate(msg`Plugin settings`),
           icon,
           id: `plugin:${plugin.id}`,
-          keywords: [plugin.id],
-          title: plugin.label,
+          keywords: [plugin.id, plugin.label],
+          title,
           to,
         },
         ...args.pluginSettings
           .filter((setting) => setting.pluginId === plugin.id)
-          .map((setting) => ({
-            anchor: setting.label,
-            context: plugin.label,
-            icon,
-            id: `plugin-setting:${plugin.id}:${setting.key}`,
-            keywords:
-              setting.description === null
-                ? [setting.key]
-                : [setting.key, setting.description],
-            title: setting.label,
-            to,
-          })),
+          .map((setting) => {
+            const localized = localizePluginSetting(
+              plugin.id,
+              setting.key,
+              setting,
+              args.translate,
+            );
+            return {
+              anchor: localized.label,
+              context: title,
+              icon,
+              id: `plugin-setting:${plugin.id}:${setting.key}`,
+              keywords: [
+                setting.key,
+                setting.label,
+                setting.description ?? "",
+                localized.description ?? "",
+              ],
+              title: localized.label,
+              to,
+            };
+          }),
       ];
     }),
   ];

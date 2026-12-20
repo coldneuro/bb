@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { Button } from "@bb/shared-ui/button";
 import { Icon, type IconName } from "@bb/shared-ui/icon";
 import { cn } from "@bb/shared-ui/lib/utils";
@@ -60,13 +61,14 @@ export function CommunitySettingsSection({
   onReplaySetupGuide,
   setupGuideDisabled,
 }: CommunitySettingsSectionProps) {
+  const { t } = useLingui();
   return (
     <>
-      <SettingsSection title="Help">
+      <SettingsSection title={t`Help`}>
         <div className="space-y-5">
           <SettingsWithControl
-            label="Setup guide"
-            description="Walk through connecting an agent, adding projects, plugins, and devices again."
+            label={t`Setup guide`}
+            description={t`Walk through connecting an agent, adding projects, plugins, and devices again.`}
           >
             <Button
               type="button"
@@ -75,34 +77,34 @@ export function CommunitySettingsSection({
               disabled={setupGuideDisabled}
               onClick={onReplaySetupGuide}
             >
-              Show setup guide
+              {t`Show setup guide`}
             </Button>
           </SettingsWithControl>
           <CommunityLinkRow
-            label="Report a bug"
-            description="Open a GitHub issue to report a bug or request a feature."
+            label={t`Report a bug`}
+            description={t`Open a GitHub issue to report a bug or request a feature.`}
             href={BUG_REPORT_NEW_ISSUE_URL}
             icon="Bug"
-            openLabel="Report a bug"
+            openLabel={t`Report a bug`}
           />
         </div>
       </SettingsSection>
-      <SettingsSection title="Community">
+      <SettingsSection title={t`Community`}>
         <div className="space-y-5">
           <CommunityLinkRow
             label="Discord"
-            description="Join the server for support, feedback, and announcements."
+            description={t`Join the server for support, feedback, and announcements.`}
             href={DISCORD_INVITE_URL}
             icon="DiscordLogo"
             iconClassName="text-brand-discord"
-            openLabel="Join Discord"
+            openLabel={t`Join Discord`}
           />
           <CommunityLinkRow
             label="GitHub"
-            description="Source code, issues, and releases for the bb project."
+            description={t`Source code, issues, and releases for the bb project.`}
             href={GITHUB_REPO_URL}
             icon="GithubLogo"
-            openLabel="View on GitHub"
+            openLabel={t`View on GitHub`}
           />
         </div>
       </SettingsSection>

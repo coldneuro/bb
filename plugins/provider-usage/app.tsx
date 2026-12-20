@@ -356,13 +356,33 @@ function accountStatusMessage(
   }
 }
 
+function localizeUsageMessage(message: string, language: string): string {
+  if (language !== "ru") return message;
+  const signInCommand = /^Run `([^`]+)` on the machine to sign in\.$/.exec(
+    message,
+  )?.[1];
+  if (signInCommand !== undefined) {
+    return `Чтобы войти, выполните на этом компьютере команду ${signInCommand}.`;
+  }
+  const version =
+    /^Update the Antigravity CLI to (\d+\.\d+\.\d+) or later to see its quota\.$/.exec(
+      message,
+    )?.[1];
+  if (version !== undefined) {
+    return `Чтобы увидеть лимиты, обновите Antigravity CLI до версии ${version} или новее.`;
+  }
+  return message;
+}
+
 function AccountUsage({
   account,
   loading,
   unavailable,
   showProvider,
+  language,
 }: {
   account: UsageProvider;
+  language: string;
   loading: boolean;
   unavailable: boolean;
   showProvider: boolean;
@@ -420,7 +440,7 @@ function AccountUsage({
       ) : null}
       {message !== null ? (
         <p className="col-span-full text-2xs text-subtle-foreground">
-          {message}
+          {localizeUsageMessage(message, language)}
         </p>
       ) : (
         windows.map((window) => (
@@ -436,8 +456,10 @@ function ProviderAccounts({
   loading,
   unavailable,
   showProvider,
+  language,
 }: {
   accounts: UsageProvider[];
+  language: string;
   loading: boolean;
   unavailable: boolean;
   showProvider: boolean;
@@ -449,6 +471,7 @@ function ProviderAccounts({
       loading={loading}
       unavailable={unavailable}
       showProvider={showProvider}
+      language={language}
     />
   ));
 }
@@ -529,6 +552,7 @@ function MachineSelector({
 export function ProviderUsageStatusContent({
   pluginId,
   dismiss,
+  experimental_language = "en",
   snapshot,
   threadMachineId,
   refreshEnabled = true,
@@ -921,6 +945,7 @@ export function ProviderUsageStatusContent({
                   loading={snapshot.isRefreshing}
                   unavailable={unavailable}
                   showProvider
+                  language={experimental_language}
                 />
               </div>
             ))}
@@ -932,6 +957,7 @@ export function ProviderUsageStatusContent({
               loading={snapshot.isRefreshing}
               unavailable={unavailable}
               showProvider={false}
+              language={experimental_language}
             />
           </div>
         )}
