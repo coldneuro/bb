@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { Button } from "@bb/shared-ui/button";
 import { ActivityMotion } from "@bb/shared-ui/activity-motion";
 import { Icon, type IconName } from "@bb/shared-ui/icon";
@@ -42,6 +43,7 @@ export function VoiceRecordingBar({
   onSend,
   onCancel,
 }: VoiceRecordingBarProps) {
+  const { t } = useLingui();
   const streamLevels = useStreamVoiceLevels(
     levels === undefined ? (stream ?? null) : null,
   );
@@ -61,7 +63,7 @@ export function VoiceRecordingBar({
         size="icon"
         variant="ghost"
         aria-label={
-          isTranscribing ? "Cancel transcription" : "Cancel recording"
+          isTranscribing ? t`Cancel transcription` : t`Cancel recording`
         }
         onClick={onCancel}
         className={CONTROL_BUTTON_CLASS}
@@ -81,7 +83,7 @@ export function VoiceRecordingBar({
           />
         </ActivityMotion>
         <span className="sr-only" aria-live="polite">
-          {isTranscribing ? "Transcribing" : "Recording"}
+          {isTranscribing ? t`Transcribing` : t`Recording`}
         </span>
       </div>
       {state === "recording" && microphoneWarning ? (
@@ -98,8 +100,8 @@ export function VoiceRecordingBar({
               variant="secondary"
               aria-label={
                 isConfirming
-                  ? "Transcribing voice input"
-                  : "Stop and add to draft"
+                  ? t`Transcribing voice input`
+                  : t`Stop and add to draft`
               }
               disabled={isTranscribing}
               onClick={onConfirm}
@@ -122,7 +124,7 @@ export function VoiceRecordingBar({
               )}
             </Button>
           </TooltipTrigger>
-          <TooltipContent side="top">Add to draft</TooltipContent>
+          <TooltipContent side="top">{t`Add to draft`}</TooltipContent>
         </Tooltip>
         <Tooltip>
           <TooltipTrigger asChild>
@@ -131,7 +133,7 @@ export function VoiceRecordingBar({
               size="icon"
               variant="default"
               aria-label={
-                isSending ? "Transcribing and sending" : "Send voice input"
+                isSending ? t`Transcribing and sending` : t`Send voice input`
               }
               disabled={isTranscribing}
               onClick={onSend}
@@ -151,7 +153,7 @@ export function VoiceRecordingBar({
               )}
             </Button>
           </TooltipTrigger>
-          <TooltipContent side="top">Send</TooltipContent>
+          <TooltipContent side="top">{t`Send`}</TooltipContent>
         </Tooltip>
       </TooltipProvider>
     </div>

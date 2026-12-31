@@ -3,6 +3,7 @@ import {
   type PluginNameTag as PluginNameTagValue,
 } from "@bb/domain/plugin-display-name";
 import { cn } from "@bb/shared-ui/lib/utils";
+import { useLingui } from "@lingui/react/macro";
 
 const TONE_CLASS: Record<PluginNameTagValue["tone"], string> = {
   attention: "border-attention/50 bg-surface-attention text-foreground",
@@ -16,6 +17,13 @@ export function PluginNameTag({
   tag: PluginNameTagValue;
   className?: string;
 }) {
+  const { t } = useLingui();
+  const label =
+    tag.label === "Early access"
+      ? t`Early access`
+      : tag.label === "Experimental"
+        ? t`Experimental`
+        : tag.label;
   return (
     <span
       className={cn(
@@ -24,7 +32,7 @@ export function PluginNameTag({
         className,
       )}
     >
-      <span className="truncate">{tag.label}</span>
+      <span className="truncate">{label}</span>
     </span>
   );
 }

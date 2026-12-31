@@ -1,0 +1,1487 @@
+{
+  "src/components/AppErrorBoundary.tsx": [
+    "A reload is safe. Your threads live on the server and an unsent draft is kept locally. If this repeats, open the browser console and send us the message below.",
+    "Error details",
+    "Reload bb",
+    "bb hit an error and stopped"
+  ],
+  "src/components/ApplicationUrlDialogView.tsx": [
+    "Always allow",
+    "Cancel",
+    "Open",
+    "Open this",
+    "This will open an application on this device.",
+    "links for this BB site on this device"
+  ],
+  "src/components/access/PairingScreen.tsx": [
+    ", or open Settings → Devices on a device that is already signed in, then enter the code.",
+    "Get the latest app",
+    "On the server machine run",
+    "Pairing code",
+    "Reconnecting to bb…",
+    "Sign in",
+    "Sign in again from the app",
+    "Sign in to this bb",
+    "Signing in…",
+    "This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here.",
+    "This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again.",
+    "XXXXX-XXXXX",
+    "and it signs in for you, or enter a code below.",
+    "bb access pair"
+  ],
+  "src/components/app-update/AppUpdateHost.tsx": [
+    "Couldn't dismiss the update result"
+  ],
+  "src/components/app-update/AppUpdateHostViews.tsx": [
+    "Close",
+    "Copy update log",
+    "Dismiss",
+    "Dismiss",
+    "Updating bb to",
+    "bb hasn't come back yet. A source rebuild can take a few minutes; if it doesn't return, check the terminal running bb.",
+    "bb is restarting into the new version. This page reconnects on its own when it is back.",
+    "bb kept running the version it had before."
+  ],
+  "src/components/app-update/useStartAppUpdate.tsx": [
+    "Update and restart",
+    "Update bb now?"
+  ],
+  "src/components/code/BbSourceCode.tsx": [
+    "Load full file",
+    "Showing the first"
+  ],
+  "src/components/commands/CommandPaletteBody.tsx": [
+    "No matching commands",
+    "Opens a search view"
+  ],
+  "src/components/commands/CommandPaletteDialog.tsx": ["Quick palette"],
+  "src/components/commands/LazyCommandPaletteBody.tsx": ["Loading commands"],
+  "src/components/commands/PaletteThreadViewMenu.tsx": [
+    "Filter",
+    "Filter",
+    "Filter and sort",
+    "Filter and sort: {}, {}{}",
+    "Sort by",
+    "Sort by",
+    "{}, {}. Sort {}"
+  ],
+  "src/components/commands/ThreadSearchPaletteMode.tsx": [
+    "Open in split",
+    "Open in split",
+    "Show more",
+    "Show more archived threads",
+    "Show more threads"
+  ],
+  "src/components/commands/ThreadSearchPalettePlaceholder.tsx": [
+    "Loading threads",
+    "Threads"
+  ],
+  "src/components/dialogs/ProjectMachineSetupDialog.tsx": ["/path/to/checkout"],
+  "src/components/dialogs/RemotePathBrowser.tsx": ["/path/to/project"],
+  "src/components/layout/AppBreadcrumbs.tsx": ["Breadcrumb"],
+  "src/components/layout/AppLayout.tsx": ["Plugins", "Project settings"],
+  "src/components/layout/AppPageHeader.tsx": ["Scroll to top"],
+  "src/components/layout/DesktopZoomToolbar.tsx": [
+    "Reset",
+    "Reset zoom",
+    "Zoom",
+    "Zoom in",
+    "Zoom out"
+  ],
+  "src/components/layout/LanguageToggleButton.tsx": ["EN", "RU"],
+  "src/components/machines/MachineAccessSettings.tsx": [
+    "Add",
+    "Add a route",
+    "Add address",
+    "Add {}",
+    "Cancel",
+    "Change routes",
+    "Copy {}",
+    "Devices try these from the top. Drag to reorder.",
+    "Edit address",
+    "Edit address",
+    "Fix",
+    "How devices reach this server",
+    "Loading connection settings…",
+    "Manual",
+    "New manual address",
+    "No route is ready yet. Set one up in",
+    "Only this computer can reach bb right now. Add a route so other machines and your phone can connect.",
+    "Other machines and your phone connect to bb over these routes.",
+    "Ready routes",
+    "Remove {}",
+    "Remove {}",
+    "Routes",
+    "Routes to add",
+    "Save",
+    "Saving…",
+    "Server address",
+    "Set up",
+    "Settings → Machines",
+    "This server already listens on every network, so devices here can reach it now.",
+    "Your devices must be able to reach this address; localhost won’t work.",
+    "Your phone reaches bb over the same routes as your machines.",
+    "{} settings",
+    "{} settings"
+  ],
+  "src/components/machines/MachineLifecycleNotice.tsx": ["Machine maintenance"],
+  "src/components/machines/MachineReconnectDialog.tsx": [
+    "Done",
+    "Preparing a reconnect command…",
+    "Reconnect machine",
+    "Run this command on {} to bring it back online. It keeps the machine's projects, environments and history.",
+    "Try again",
+    "Waiting for the machine to reconnect…"
+  ],
+  "src/components/machines/MachineRemoveDialog.tsx": [
+    "'s access to this server.",
+    "Cleanup failed and",
+    "Remove",
+    "Remove anyway",
+    "Remove machine",
+    "This revokes",
+    "is not connected. Removing it now skips environment cleanup on the machine: files and worktrees left on its disk are not deleted, and its environments become read-only history. The machine provider's removal still runs. Use this only if the machine is gone or will not come back."
+  ],
+  "src/components/machines/MachineServerAccessNotice.tsx": [
+    "Set up machine access"
+  ],
+  "src/components/machines/MoveServerDialog.tsx": [
+    ". Every machine and app switches over when it's done, and the current server machine keeps running as a regular machine.",
+    ". bb renames it to a backup folder next to it and never merges it.",
+    "Archive the existing bb data at",
+    "Cancel",
+    "Check address",
+    "Check again",
+    "Checking",
+    "Checking…",
+    "Machines and apps use this address to reach the server on",
+    "Move the server to",
+    "Moving stops every running turn and pauses scheduled automations.",
+    "New server address",
+    "Nothing needs attention before the move.",
+    "Starting…",
+    "Stop all and move",
+    "Your threads, settings and plugin data move to",
+    "after the move."
+  ],
+  "src/components/machines/OldServerCopySection.tsx": [
+    ". The server on",
+    "Delete old copy",
+    "Delete old copy",
+    "Delete the old server copy?",
+    "Deleted the old server copy on {}",
+    "Deleting…",
+    "No old server copy was left on {}",
+    "Old server copy",
+    "This permanently deletes the database, settings and plugin data",
+    "is not affected.",
+    "kept when the server moved to"
+  ],
+  "src/components/machines/ServerMoveOverlayController.tsx": [
+    "Server moved to {}"
+  ],
+  "src/components/machines/ServerMoveOverlayView.tsx": [
+    "Abandon move",
+    "Abandon move…",
+    "Abandon only if {} isn't running the server. If it already took over, two servers will run with the same data.",
+    "Abandoning…",
+    "Cancel move",
+    "Cancelling…",
+    "Close",
+    "Keep waiting",
+    "Move steps",
+    "Open the new address",
+    "Skipped"
+  ],
+  "src/components/notifications/NotificationCenterPanel.tsx": [
+    "Clear all",
+    "Copy notification",
+    "Dismiss notification",
+    "Hide notifications",
+    "No notifications yet.",
+    "Notifications",
+    "Notifications",
+    "Notifications"
+  ],
+  "src/components/onboarding/OnboardingFlow.tsx": [
+    "Couldn't send the code. Try again.",
+    "Failed to update {}."
+  ],
+  "src/components/onboarding/OnboardingViews.tsx": [
+    ", then paste the code it shows you.",
+    "Add a folder that isn't listed",
+    "Add a machine",
+    "Add another machine",
+    "Already added",
+    "BB Official",
+    "Back",
+    "Cancel",
+    "Cancel signing in to {}",
+    "Choose a folder",
+    "Clear project selection",
+    "Close",
+    "Close adding a machine",
+    "Don't see your agent? bb picks up other ACP agents once you have them installed.",
+    "Enable {}",
+    "Enter this code",
+    "Hide details",
+    "Last active",
+    "Looking for git repos you've touched recently…",
+    "On {}",
+    "Ready",
+    "Retry",
+    "Scan again",
+    "Select all",
+    "Select all projects",
+    "Setup steps",
+    "Show details",
+    "Sign in",
+    "Sign in",
+    "Sign in",
+    "Sign in to",
+    "Sign in to",
+    "The scan ran out of time, so some repos may be missing.",
+    "Try again",
+    "Waiting for this computer to connect…",
+    "Where agents run",
+    "Where you use bb",
+    "bb didn't find a git repo you've worked in over the last 30 days.",
+    "in the terminal below.",
+    "in the terminal.",
+    "your browser",
+    "{} (skipped)",
+    "{} is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings > Machines."
+  ],
+  "src/components/pickers/ModelReasoningMenu.tsx": [
+    "Choose",
+    "Hand off to new thread",
+    "Loading reasoning levels",
+    "Reasoning",
+    "Speed",
+    "Speed",
+    "from the next turn"
+  ],
+  "src/components/pickers/ModelReasoningPicker.tsx": [
+    "Handoff to new thread",
+    "Model",
+    "Reasoning"
+  ],
+  "src/components/pickers/ReasoningSelector.tsx": [
+    "Back to models",
+    "Reasoning",
+    "Reasoning",
+    "Reasoning",
+    "Reasoning {}"
+  ],
+  "src/components/pickers/ReasoningSlider.tsx": ["Reasoning effort"],
+  "src/components/plugin/AppFileExternalNavigationDispatcher.tsx": [
+    "Failed to open file externally"
+  ],
+  "src/components/plugin/ExperimentalFileLink.tsx": ["Loading…"],
+  "src/components/plugin/ExperimentalFileLinkMenu.tsx": [
+    "BB preview",
+    "Copy file name",
+    "Copy file path",
+    "Open externally",
+    "Open in",
+    "Open preview",
+    "Open with"
+  ],
+  "src/components/plugin/PluginComposerActions.tsx": [
+    "More plugin actions",
+    "More plugin actions",
+    "More plugin actions",
+    "Plugin action failed"
+  ],
+  "src/components/plugin/PluginComposerPopup.tsx": ["Close popup"],
+  "src/components/plugin/PluginCreateButton.tsx": ["New plugin"],
+  "src/components/plugin/PluginDetailLoading.tsx": ["Loading plugin"],
+  "src/components/plugin/PluginEnabledSwitch.tsx": ["{} is always on"],
+  "src/components/plugin/PluginInstallJobsHost.tsx": [
+    "Plugin install cancelled",
+    "Plugin installation failed",
+    "Plugin installed",
+    "{} installed"
+  ],
+  "src/components/plugin/PluginPanelActions.tsx": [
+    "This file opener is not available. The plugin may still be loading, or it has been disabled or removed — reopen the file to use the built-in preview.",
+    "This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed."
+  ],
+  "src/components/plugin/PluginPendingInteractionComposer.tsx": [
+    "Asked by the agent through {}",
+    "Loading the {} form",
+    "Requested by {}",
+    "The plugin form crashed.",
+    "The plugin form is unavailable.",
+    "to continue.",
+    "to continue."
+  ],
+  "src/components/plugin/PluginSettings.tsx": [
+    "Enable this plugin to edit its settings.",
+    "Loading plugin settings…",
+    "Loading plugin settings…",
+    "Settings are unavailable while the plugin is {}.",
+    "[not set]",
+    "[set]"
+  ],
+  "src/components/plugin/PluginSidebarFooterItems.tsx": ["More footer actions"],
+  "src/components/plugin/PluginThreadChat.tsx": [
+    "This thread is no longer available."
+  ],
+  "src/components/plugin/PluginThreadContextCard.tsx": [
+    "Changes, pull requests, and related threads show up here.",
+    "Nothing to show yet",
+    "Thread context",
+    "Thread context",
+    "Thread context",
+    "Thread context",
+    "Thread context"
+  ],
+  "src/components/plugin/PluginUpdateJobsHost.tsx": [
+    "Plugin is up to date",
+    "Plugin update failed",
+    "Plugin update failed",
+    "Plugin update queued",
+    "Plugin updated",
+    "Updating plugin…"
+  ],
+  "src/components/plugin/PluginsOverview.tsx": [
+    "Couldn't load plugins.",
+    "Loading plugins",
+    "No plugins match \"{}\"",
+    "No plugins match \"{}\" with these filters.",
+    "No plugins match these filters."
+  ],
+  "src/components/plugin/RequiredPluginNotice.tsx": [
+    "Restart",
+    "The {} is not installed.",
+    "The {} is turned off.",
+    "The {} isn't running.",
+    "Turn on"
+  ],
+  "src/components/plugin/browse-hero/BrowseArchetypeCards.tsx": [
+    "Explore plugin capabilities",
+    "Start from an example"
+  ],
+  "src/components/plugin/browse-hero/MiniAppScenes.tsx": [
+    "12 running",
+    "2 prototypes ready",
+    "3 prototypes",
+    "9 open",
+    "Checkout flow",
+    "Inbox",
+    "Launch video",
+    "Throughput",
+    "Working for you",
+    "captions and music added",
+    "first cut · 00:42",
+    "needs you",
+    "reply drafted",
+    "→ compare side by side",
+    "→ fix thread opened",
+    "→ rendering first cut"
+  ],
+  "src/components/plugin/management/AddPluginDialog.tsx": [
+    ", a third-party marketplace that BB does not review.",
+    ". BB does not review its plugins.",
+    "Add plugin",
+    "Cancel",
+    "GitHub repository URL · npm:package[@version] · ./local/path",
+    "Install from npm, a Git repository, or a local path.",
+    "Install {}",
+    "Install {}?",
+    "Listed by",
+    "Plugin source",
+    "Resolving the listed source…",
+    "Retry"
+  ],
+  "src/components/plugin/management/BrowsePluginsTab.tsx": [
+    "Browse plugins",
+    "Couldn’t refresh plugins.",
+    "Loading plugins",
+    "No plugins match these category filters.",
+    "No plugins match this search.",
+    "Shelf not found.",
+    "The plugin catalog is not available.",
+    "The plugin search is not available.",
+    "View all",
+    "View all {}"
+  ],
+  "src/components/plugin/management/InstalledPluginsTab.tsx": [
+    "BB Official",
+    "No plugins installed. Browse the catalog, create a plugin, or run bb plugin install <source>.",
+    "not running"
+  ],
+  "src/components/plugin/management/OpenPluginGuideButton.tsx": [
+    "Could not open Plugin Guide",
+    "Plugin Guide"
+  ],
+  "src/components/plugin/management/PluginAttentionBanner.tsx": [
+    "1 plugin isn’t running",
+    "View details",
+    "View details for {}",
+    "{} plugins aren’t running"
+  ],
+  "src/components/plugin/management/PluginAuthorAvatar.tsx": [
+    "{}'s GitHub avatar",
+    "{}'s avatar"
+  ],
+  "src/components/plugin/management/PluginAuthorPage.tsx": [
+    "Author not found.",
+    "Browse plugins",
+    "Loading author",
+    "Loading plugins",
+    "No plugins match these filters.",
+    "Opens in a new tab",
+    "The author catalog is not available.",
+    "The latest search failed. The page shows saved catalog results."
+  ],
+  "src/components/plugin/management/PluginCatalogInstallControl.tsx": [
+    "Cancel installing {}",
+    "Cancelling {} install",
+    "Install",
+    "Installed"
+  ],
+  "src/components/plugin/management/PluginMarketplaceListing.tsx": [
+    "Browse {} plugins",
+    "Details",
+    "Listed",
+    "Marketplace",
+    "More from this author",
+    "Open {}",
+    "Opens in a new tab",
+    "Overview",
+    "Screenshot {} of {}",
+    "Source",
+    "{} screenshots",
+    "{} screenshots"
+  ],
+  "src/components/plugin/management/PluginUpdatesCard.tsx": [
+    ". It restored",
+    "Available",
+    "Plugin update failed",
+    "Retry",
+    "Retry update to {}",
+    "Review",
+    "Review the update of {} to {}",
+    "Update",
+    "Update blocked",
+    "Update failed",
+    "Update needs attention",
+    "Update outside the version range",
+    "Update {} to {}",
+    "and its data.",
+    "bb couldn&rsquo;t activate",
+    "remains installed. Keep using it and check again when a compatible plugin version is available.",
+    "{} isn’t compatible with this bb.",
+    "{} {} remains installed."
+  ],
+  "src/components/plugin/management/UpdatePluginDialog.tsx": [
+    ". It restored",
+    "A compatible update to {} is still available. Retry when you’re ready.",
+    "Close",
+    "Close",
+    "Close",
+    "Compatible with your bb and plugin SDK",
+    "Compatible with your bb and plugin SDK",
+    "Failed on {}.",
+    "Keep using",
+    "Not now",
+    "Not now",
+    "Plugin update failed",
+    "Retry update",
+    "Retry update to {}",
+    "The restored version can keep running. Try again when a compatible update becomes available.",
+    "The update couldn’t be completed.",
+    "Update",
+    "Update",
+    "Update",
+    "Update",
+    "Update",
+    "Update failed",
+    "Update to",
+    "and check again when a compatible plugin version is available.",
+    "and its data.",
+    "bb couldn&rsquo;t activate",
+    "follows, so updating changes it to",
+    "is outside the version range",
+    "is up to date",
+    "isn&rsquo;t compatible with this bb",
+    "may include breaking changes. Check its release notes before updating."
+  ],
+  "src/components/plugin/management/plugin-ui.tsx": [
+    "Plugins run as full-trust code with access to your computer. Only install from sources you trust.",
+    "Your plugin data is snapshotted first — if",
+    "and its data automatically.",
+    "fails to start, bb restores"
+  ],
+  "src/components/plugin/management/usePluginRemoval.tsx": [
+    "Remove plugin from bb?",
+    "Uninstall plugin?"
+  ],
+  "src/components/promptbox/FailedVoiceRecordings.tsx": ["&nbsp;·"],
+  "src/components/promptbox/NewThreadComposer.tsx": [
+    "No checkout · Set up",
+    "No checkout · Set up on {}"
+  ],
+  "src/components/secondary-panel/BrowserAddressInput.tsx": ["Enter a URL"],
+  "src/components/secondary-panel/BrowserFindBar.tsx": [
+    "Close find bar",
+    "Find in page",
+    "Find in page",
+    "Find in page",
+    "Find in page ({})",
+    "Next match",
+    "Previous match"
+  ],
+  "src/components/secondary-panel/BrowserNewTabScreen.tsx": [
+    "Clear",
+    "Clear recently visited",
+    "Recently visited",
+    "Recently visited"
+  ],
+  "src/components/secondary-panel/BrowserTabContent.tsx": [
+    "Address and search bar",
+    "Address and search bar ({})",
+    "Browser navigation",
+    "Browser tabs need the desktop app",
+    "Connection not secure",
+    "Go back",
+    "Go forward",
+    "Open externally",
+    "Open in external browser",
+    "Reload",
+    "Reload",
+    "Secure connection",
+    "Stop",
+    "Stop loading",
+    "Take over",
+    "The in-app web browser runs in the bb desktop app. Open this thread there to browse the web.",
+    "is controlling this tab"
+  ],
+  "src/components/secondary-panel/BrowserTabDeck.tsx": [
+    "Copy link",
+    "Open in browser",
+    "Try again"
+  ],
+  "src/components/secondary-panel/FilePreview.tsx": [
+    "Column {}",
+    "Copy file path",
+    "Download",
+    "Download",
+    "Download",
+    "Download",
+    "Empty file.",
+    "Failed to load HTML preview.",
+    "Failed to load file",
+    "File actions",
+    "File actions",
+    "Loading preview…",
+    "Open in editor",
+    "Open in editor",
+    "Open in editor",
+    "Open in editor ({})",
+    "Open in editor ({})",
+    "Open in external browser",
+    "Open in external browser",
+    "Open {} in full screen preview",
+    "Preview",
+    "Raw",
+    "Refresh file",
+    "Refresh file",
+    "Refresh file",
+    "Refreshing file",
+    "Refreshing file",
+    "Refreshing file",
+    "This file is too large to preview.",
+    "This file type can't be previewed.",
+    "{} CSV preview"
+  ],
+  "src/components/secondary-panel/FilePreviewChrome.tsx": [
+    "Loading file preview"
+  ],
+  "src/components/secondary-panel/ImageTabLightboxContext.tsx": [
+    "Image preview"
+  ],
+  "src/components/secondary-panel/MobilePanelTabPager.tsx": [
+    "Next tab",
+    "Previous tab"
+  ],
+  "src/components/secondary-panel/NewTabActions.tsx": ["Reorder {}"],
+  "src/components/secondary-panel/NewTabFileSearch.tsx": [
+    "No files match your search.",
+    "No results match your search.",
+    "No searchable source",
+    "No searchable source is available.",
+    "Plans, mockups, and files you open will show up here.",
+    "Search failed.",
+    "Search results",
+    "Searching files...",
+    "Show less",
+    "Show {} more",
+    "Type to search files."
+  ],
+  "src/components/secondary-panel/SecondaryPanelTabStrip.tsx": [
+    "Close other tabs",
+    "Close tab",
+    "Close tabs to the right",
+    "{} tab actions"
+  ],
+  "src/components/secondary-panel/SidebarSplitContainer.tsx": [
+    "Resize right panel panes",
+    "Resize stacked right panel panes"
+  ],
+  "src/components/secondary-panel/TerminalHostSelector.tsx": [
+    "Machine",
+    "Machine",
+    "Machine",
+    "Machine"
+  ],
+  "src/components/secondary-panel/ThreadSecondaryPanel.tsx": [
+    "No file preview content provided.",
+    "Remove split",
+    "Resize thread and right panel",
+    "Right panel views",
+    "This panel view is unavailable."
+  ],
+  "src/components/secondary-panel/WorktreePicker.tsx": [
+    "Files and terminals in",
+    "Worktree"
+  ],
+  "src/components/secondary-panel/info/ThreadInfo.tsx": ["Loading thread info"],
+  "src/components/secondary-panel/lazySecondaryPanelComponents.tsx": [
+    "Loading new tab",
+    "Loading terminal"
+  ],
+  "src/components/settings/AiServicesSettingsSection.tsx": [
+    "Changing the AI service failed",
+    "Test",
+    "Testing…"
+  ],
+  "src/components/settings/ArchivedThreadsSettingsSection.tsx": [
+    "Archived",
+    "Load more",
+    "Loading archived threads…",
+    "Loading…",
+    "No archived threads match these filters.",
+    "No archived threads match your search.",
+    "Search archived threads",
+    "Search archived threads…",
+    "Unknown project"
+  ],
+  "src/components/settings/BrowserImportDialog.tsx": [
+    "Cancel",
+    "Cancel",
+    "Close",
+    "Full Disk Access is still off. macOS may require quitting and reopening BB before the grant applies.",
+    "I've quit it",
+    "I've turned it on",
+    "Import",
+    "Import {}",
+    "Open System Settings",
+    "Reading and decrypting cookies. macOS may ask for Keychain access.",
+    "Source profile",
+    "This only takes a moment.",
+    "Try again",
+    "Which profile's cookies should be copied into the BB browser?",
+    "keeps its cookies in a protected folder. Turn on Full Disk Access for BB in System Settings → Privacy &amp; Security, then come back. You can turn it off again after the import.",
+    "must stay closed during the import. macOS may ask for Keychain access to its encryption key; choose Allow."
+  ],
+  "src/components/settings/BrowserSettingsSection.tsx": [
+    "Also from the CLI:",
+    "Bring their signed-in sessions into the bb browser so previews and agent tabs open logged in.",
+    "Browsers on this machine",
+    "Could not read {}'s cookies.",
+    "Imported {} from {}",
+    "Loading…",
+    "No cookies were imported from {}",
+    "No supported browsers were found on this machine.",
+    "Only available in the bb desktop app.",
+    "Refresh",
+    "bb browser import-cookies",
+    "bb browser import-sources"
+  ],
+  "src/components/settings/CommunitySettingsSection.tsx": ["Discord", "GitHub"],
+  "src/components/settings/DevicesSettingsSection.tsx": [
+    "A one-time code, valid for 10 minutes.",
+    "Code expired",
+    "Code expires in",
+    "Copy pairing code",
+    "Done",
+    "Enter this code on the other device's sign-in screen.",
+    "Get a code",
+    "Get a new code",
+    "Get a new code, then scan it or enter it on the other device.",
+    "Loading…",
+    "Making a code…",
+    "Making a code…",
+    "No other devices are signed in.",
+    "Off: anyone who can reach bb gets full access.",
+    "Other devices sign in once with a pairing code.",
+    "Pairing code",
+    "QR code to sign another device in",
+    "Require sign-in",
+    "Require sign-in",
+    "Revoke",
+    "Revoking takes effect once sign-in is required.",
+    "Scan this on the other device, or enter the code on its sign-in screen.",
+    "Sign in another device",
+    "Sign out",
+    "Sign-in",
+    "Signed-in devices",
+    "This code works once. Revoke a device below to sign it out.",
+    "This device",
+    "Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in.",
+    "While it&apos;s on, older mobile apps connect only through bb connect, and plugins that call bb&apos;s API directly are refused until they&apos;re updated.",
+    "· used"
+  ],
+  "src/components/settings/MachineEnvironmentImportDialog.tsx": [
+    "Cancel",
+    "Comments and blank lines are ignored.",
+    "DATABASE_URL=postgres://… SENTRY_DSN=https://…",
+    "Environment file contents",
+    "Import",
+    "Import from .env",
+    "Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section.",
+    "{} variable{} found."
+  ],
+  "src/components/settings/MachineEnvironmentSettings.tsx": [
+    ". The primary machine uses its local Git authentication.",
+    "Add variable",
+    "Automatic",
+    "Automatic GH_TOKEN",
+    "Automatic GH_TOKEN value",
+    "Automatic variable name",
+    "Checking the server’s GitHub login…",
+    "Checking…",
+    "Could not load machine variables. Try refreshing this page.",
+    "Disabled",
+    "Disabled — no automatic GitHub credentials are sent to other machines.",
+    "Discard changes",
+    "Forwarded to other machines using",
+    "GitHub is not logged in. Run gh auth login on the server, or add your own GH_TOKEN.",
+    "Global",
+    "Global value for {}",
+    "Global variable {}",
+    "How variables apply",
+    "Import from .env",
+    "Inherited from",
+    "KEY",
+    "Loading…",
+    "Managed in",
+    "Not available",
+    "Overridden by the GH_TOKEN variable below.",
+    "Override",
+    "Override GH_TOKEN",
+    "Override {}",
+    "Remove {}",
+    "Replaces the global value; remove it to inherit again.",
+    "Save variables",
+    "Saved secret · enter to replace",
+    "Saving…",
+    "Scope",
+    "Showing variables for",
+    "The server’s GitHub login will be used after saving.",
+    "VALUE",
+    "Value for {}",
+    "Variable name {}",
+    "gh auth token --hostname github.com",
+    "global settings"
+  ],
+  "src/components/settings/MachineTypeSettings.tsx": [
+    "Machine type",
+    "Sets the machine's icon and whether it warns when offline. bb detects it from the hardware.",
+    "Show a warning in the sidebar while this machine is offline. {}",
+    "Type",
+    "Type",
+    "Warn when offline",
+    "Warn when offline"
+  ],
+  "src/components/settings/MachinesSettingsSection.tsx": [
+    "Add a machine",
+    "All your machines connect to one central bb server, where your threads and settings are stored. Choose a machine that can stay awake and online to run the server.",
+    "Cleanup failed",
+    "Cleanup failed: {}",
+    "Cleanup retried for {}",
+    "How machines connect",
+    "Loading…",
+    "Move server here",
+    "No machines yet.",
+    "Offline",
+    "Open {}",
+    "Show all machines",
+    "Show fewer machines",
+    "To change which machine runs the server, open the ⋯ menu on another machine below and choose",
+    "Update retry requested for {}",
+    "this machine",
+    "{} actions",
+    "{} machines are offline",
+    "{} machines need attention",
+    "{} resumed",
+    "{} suspended"
+  ],
+  "src/components/settings/MarketplacesSettingsSection.tsx": [
+    ", or",
+    "Add",
+    "Added {}",
+    "Adding the marketplace failed",
+    "Adding…",
+    "An https manifest URL,",
+    "Disabling the marketplace failed",
+    "Enable {}",
+    "Enabling the marketplace failed",
+    "How marketplaces work",
+    "Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source.",
+    "Marketplace refreshed",
+    "Marketplace removed",
+    "Marketplace source",
+    "Marketplace subdirectory",
+    "Official",
+    "Refresh",
+    "Refresh {}",
+    "Refreshing the marketplace failed",
+    "Refreshing the marketplace failed",
+    "Remove",
+    "Remove",
+    "Remove {}",
+    "Remove {}?",
+    "Removing the marketplace failed",
+    "Removing…",
+    "Set a subdirectory when the repository keeps marketplace.json outside its root.",
+    "bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code.",
+    "on the bb server&rsquo;s machine.",
+    "plugins ·",
+    "· subdirectory {}"
+  ],
+  "src/components/settings/MobileAppSection.tsx": [
+    ", then join the bb beta to install the app on your iPhone.",
+    "Android",
+    "Install",
+    "TestFlight"
+  ],
+  "src/components/settings/PluginChoiceSettings.tsx": [
+    "Automatically use matching plugins, or choose a viewer for each file type. Right-click a file link for a one-off choice.",
+    "Choose how code blocks and directives are rendered in Markdown."
+  ],
+  "src/components/settings/ProjectsSettingsSection.tsx": [
+    "Add a project",
+    "Couldn't load projects.",
+    "Loading…",
+    "No git remote",
+    "No projects yet. Add a project to start running threads in a repository.",
+    "Open {} settings",
+    "needs setup",
+    "{} actions"
+  ],
+  "src/components/settings/ProvidersSettingsSection.tsx": [
+    "(default)",
+    "Actions for {}",
+    "Collapse finished turns",
+    "Collapse finished {} turns",
+    "Default",
+    "Default",
+    "Disable",
+    "Disabled",
+    "Enable",
+    "Loading providers…",
+    "No providers available. Install a provider plugin in Settings → Plugins.",
+    "Unavailable",
+    "When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible."
+  ],
+  "src/components/settings/ReleaseNotesPanel.tsx": [
+    "Compare on GitHub",
+    "Couldn't load the changelog.",
+    "Full changelog",
+    "Loading the changelog…",
+    "This build includes changes since",
+    "What&apos;s new in bb",
+    "bb {} changelog",
+    "bb {} has no changelog in the app."
+  ],
+  "src/components/settings/SettingsSidebar.tsx": ["Settings"],
+  "src/components/settings/SidebarFooterSettings.tsx": [
+    "Reorder {}",
+    "Show {} in footer"
+  ],
+  "src/components/settings/UpdatesSettingsSection.tsx": [
+    "1 other machine has nothing to update",
+    "Blocked",
+    "Bulk plugin update actions",
+    "Bulk update actions",
+    "Changelog",
+    "Changelog for bb {}",
+    "Checking for updates…",
+    "Checks every hour and restarts bb into a new version once no thread has run for 15 minutes.",
+    "Couldn't check for updates",
+    "Hide",
+    "Hide machines",
+    "No installed plugins track updates.",
+    "No machines available.",
+    "Nothing to update across {} plugins.",
+    "Nothing to update for 1 plugin.",
+    "Offline",
+    "Open the bb app in TestFlight",
+    "Plugins",
+    "Provider CLIs",
+    "Relaunch failed",
+    "Restarting",
+    "Retrying the update on {}",
+    "Retrying the update on {} machines",
+    "Show all",
+    "Show machines",
+    "Source checkout",
+    "Source checkout",
+    "Turn this off if your agent CLIs are updated outside bb. This page still lists their updates.",
+    "Update",
+    "Update all {} CLI tool{}",
+    "Update all {} machines now",
+    "Update all {} plugin{}",
+    "Update bb",
+    "Update didn't finish",
+    "Update preferences",
+    "Update retry failed",
+    "Update this app to reconnect",
+    "Updating",
+    "Updating bb",
+    "Updating {} of {}",
+    "{} failed",
+    "{} failed",
+    "{} other machines have nothing to update"
+  ],
+  "src/components/settings/VoiceInputSettingsSection.tsx": [
+    "Check microphone access",
+    "to see available devices."
+  ],
+  "src/components/settings/sections/appearance.tsx": [
+    "Create",
+    "Favicon color",
+    "Favicon color",
+    "Interface",
+    "Palette",
+    "Palette",
+    "Theme",
+    "Theme",
+    "Theme",
+    "Tint browser tabs to tell instances apart."
+  ],
+  "src/components/settings/sections/files.tsx": [
+    "Default apps",
+    "Default apps",
+    "Local editor integration",
+    "Setup guide"
+  ],
+  "src/components/settings/sections/general.tsx": [
+    "English",
+    "English",
+    "No prefix",
+    "Queue",
+    "Steer",
+    "This prefix cannot start a valid git branch name.",
+    "bb puts this in front of every branch it creates for a worktree, such as {}{}. Leave it empty for no prefix."
+  ],
+  "src/components/sidebar/LazySidebarFooterCustomize.tsx": [
+    "Loading footer customization"
+  ],
+  "src/components/sidebar/PluginThreadList.tsx": ["{} crashed"],
+  "src/components/sidebar/SectionSidebar.tsx": ["Back to app"],
+  "src/components/sidebar/SidebarFooterCustomize.tsx": [
+    "Add {} to footer",
+    "Footer icons",
+    "More menu",
+    "More menu items",
+    "Remove {} from footer",
+    "Reorder {}",
+    "Reorder {}"
+  ],
+  "src/components/sidebar/SidebarNavigationHeader.tsx": [
+    "Sidebar header plugin crashed"
+  ],
+  "src/components/sidebar/SidebarNavigationHost.tsx": [
+    "Navigation couldn't load.",
+    "Retry",
+    "Sidebar navigation plugin crashed"
+  ],
+  "src/components/sidebar/SidebarNavigationModel.tsx": [
+    "Failed to disable {}",
+    "{} disabled"
+  ],
+  "src/components/sidebar/SidebarUpdatesBadge.tsx": [
+    "Details",
+    "Failed · try again",
+    "Get the latest app",
+    "Installs itself when you're idle",
+    "Installs when bb restarts",
+    "Restart bb now",
+    "Restarting into the update…",
+    "Skip",
+    "Update the bb app",
+    "Updates",
+    "Updates",
+    "Updating",
+    "bb app update",
+    "bb update",
+    "bb update",
+    "bb {}"
+  ],
+  "src/components/sidebar/SidebarVisibilityControls.tsx": [
+    "Loading sidebar customization"
+  ],
+  "src/components/sidebar/ThreadListPlaceholder.tsx": [
+    "Loading sidebar navigation"
+  ],
+  "src/components/thread/ThreadActionsMenu.tsx": ["Actions for {}"],
+  "src/components/thread/ThreadActionsProvider.tsx": [
+    "Thread archived",
+    "Threads archived"
+  ],
+  "src/components/thread/ThreadLifecycleFilter.tsx": [
+    "Keep at least one filter selected"
+  ],
+  "src/components/thread/ThreadStatusGlyph.tsx": ["Archived thread"],
+  "src/components/thread/ThreadWorkspaceOpenButton.tsx": ["Open Folder"],
+  "src/components/thread/pending-interactions/PendingInteractionShell.tsx": [
+    "Hide details",
+    "Show details"
+  ],
+  "src/components/thread/pending-interactions/ThreadPendingInteractionBanner.tsx": [
+    "Approval needed",
+    "Plan review",
+    "Question",
+    "Ready to code?",
+    "Show 1 more line",
+    "Show less",
+    "Show {} more lines",
+    "Tool:",
+    "{} questions"
+  ],
+  "src/components/thread/terminal/TerminalFindBar.tsx": [
+    "Aa",
+    "Close terminal find",
+    "Find in terminal",
+    "Find in terminal",
+    "Match case",
+    "Next match",
+    "Previous match"
+  ],
+  "src/components/thread/terminal/TerminalLinkOpenDialog.tsx": [
+    "Cancel",
+    "Link target",
+    "Open",
+    "Open terminal link?",
+    "Terminal output can disguise a link destination. Check the address before opening it."
+  ],
+  "src/components/thread/terminal/TerminalMobileControls.tsx": [
+    "Arrow down",
+    "Arrow left",
+    "Arrow right",
+    "Arrow up",
+    "Control for next key",
+    "Ctrl",
+    "End",
+    "End",
+    "End of input (Control D)",
+    "Enter",
+    "Esc",
+    "Escape",
+    "Home",
+    "Home",
+    "Interrupt (Control C)",
+    "More terminal keys",
+    "Paste",
+    "Paste",
+    "Show or hide keyboard",
+    "Tab",
+    "Tab",
+    "Terminal keyboard controls"
+  ],
+  "src/components/thread/terminal/ThreadTerminalContent.tsx": [
+    "Close",
+    "Couldn't start terminal",
+    "Failed to load terminals.",
+    "Retry",
+    "Starting terminal",
+    "Starting terminal…",
+    "Terminal exited"
+  ],
+  "src/components/thread/terminal/ThreadTerminalPanel.tsx": ["Terminal"],
+  "src/components/thread/terminal/ThreadTerminalView.tsx": [
+    "Copy",
+    "Copy Link",
+    "Open Link",
+    "Paste",
+    "Unable to read clipboard. Use your keyboard’s Paste action."
+  ],
+  "src/components/thread/timeline/ConversationAttachments.tsx": [
+    "Attached media preview"
+  ],
+  "src/components/thread/timeline/ConversationMessageContent.tsx": [
+    "Sent attachments"
+  ],
+  "src/components/thread/timeline/ConversationMessageMentions.tsx": [
+    "· message"
+  ],
+  "src/components/thread/timeline/GeneratedConversationMessage.tsx": [
+    "Automation",
+    "Automation"
+  ],
+  "src/components/thread/timeline/MessageActionBar.tsx": [
+    "Message actions",
+    "Message actions"
+  ],
+  "src/components/thread/timeline/MessageMetadata.tsx": ["Message metadata"],
+  "src/components/thread/timeline/QuestionWorkRowBody.tsx": ["No answer"],
+  "src/components/thread/timeline/StoryDraftPromptBox.tsx": [
+    "Add to chat inserts a quote here"
+  ],
+  "src/components/thread/timeline/TerminalOutputBlock.tsx": ["exit code"],
+  "src/components/thread/timeline/ThreadChatLoading.tsx": [
+    "Loading conversation"
+  ],
+  "src/components/thread/timeline/ThreadContextWindowDetails.tsx": [
+    "Available on demand",
+    "In context",
+    "Loaded when needed. Excluded from current usage."
+  ],
+  "src/components/thread/timeline/ThreadContextWindowIndicator.tsx": [
+    "% left",
+    "% used",
+    "Context window {}% used",
+    "Hide details",
+    "Next-turn model",
+    "Session cost",
+    "Show details"
+  ],
+  "src/components/thread/timeline/ThreadTimelineLoadingSkeleton.tsx": [
+    "Loading thread"
+  ],
+  "src/components/thread/timeline/ThreadTimelineRows.tsx": [
+    "Failed to load details.",
+    "Failed to load subagent activity.",
+    "Failed to load turn details.",
+    "Load earlier activity",
+    "Loading earlier activity...",
+    "Loading subagent activity...",
+    "Loading turn details...",
+    "New",
+    "New messages",
+    "Retry"
+  ],
+  "src/components/thread/timeline/ThreadTimelineSurface.tsx": [
+    "Failed to load timeline",
+    "Load older messages",
+    "Loading older messages...",
+    "Loading older messages…"
+  ],
+  "src/components/thread/timeline/TimelineFileDiffBlock.tsx": [
+    "No diff available."
+  ],
+  "src/components/thread/timeline/TimelineImageGallery.tsx": [
+    "Timeline image preview"
+  ],
+  "src/components/thread/timeline/TimelineRowBodyPlaceholder.tsx": ["Loading"],
+  "src/components/thread/timeline/TimelineRowDetails.tsx": [
+    "Image preview unavailable.",
+    "Open image preview: {}",
+    "Retry"
+  ],
+  "src/components/thread/timeline/TimelineSelectionMenu.tsx": [
+    "Selection actions"
+  ],
+  "src/components/thread/timeline/ToolCallDetailBlock.tsx": [
+    "Show less",
+    "Show more"
+  ],
+  "src/components/thread/timeline/conversation-message-overflow.tsx": [
+    "Show less",
+    "Show more"
+  ],
+  "src/components/tools/PluginCapabilities.tsx": [
+    "Background services",
+    "Capabilities",
+    "Failed to reload plugin",
+    "Open settings",
+    "Opens files the plugin shows in a plugin-provided viewer.",
+    "Opens these files in a plugin-provided viewer:",
+    "Reload",
+    "Reloading…",
+    "Service",
+    "Status",
+    "and files named"
+  ],
+  "src/components/tools/PluginDetail.tsx": [
+    "Also listed in {}",
+    "Also published in {}",
+    "Another plugin uses this ID",
+    "Background services",
+    "Copy plugin path: {}",
+    "Delivery",
+    "Details",
+    "Install from",
+    "Installed",
+    "Installed by",
+    "Marketplace to install {} from",
+    "Open source",
+    "Plugin not found.",
+    "Scheduled jobs",
+    "Source",
+    "This plugin does not describe itself.",
+    "Update",
+    "Update bb to install this plugin",
+    "Version",
+    "View installed plugin",
+    "View listing",
+    "You, from {}",
+    "{} actions",
+    "{} actions",
+    "{} settings",
+    "{}, automatically"
+  ],
+  "src/components/tools/PluginProvidedServices.tsx": [
+    "Couldn't change the provider",
+    "In use",
+    "Needs your choice",
+    "Nobody provides this now",
+    "Not in use until you choose. Also offered by {}",
+    "Provided by this plugin",
+    "Provided by {}",
+    "Provides to other plugins",
+    "Standby",
+    "{} for {}"
+  ],
+  "src/components/tools/ResourceSidebar.tsx": ["Plugins"],
+  "src/components/tools/plugin-detail-table.tsx": [
+    "Show full description",
+    "Show less"
+  ],
+  "src/components/ui/app-toast.tsx": ["Dismiss notification", "Show more"],
+  "src/components/ui/expandable-line.tsx": ["Click to collapse"],
+  "src/components/ui/image-lightbox.tsx": [
+    "Close image preview",
+    "Close video preview",
+    "Fit image to screen",
+    "Loading image",
+    "Loading image…",
+    "Next image",
+    "Previous image"
+  ],
+  "src/components/ui/lazy-markdown-html.tsx": ["Loading embedded HTML"],
+  "src/components/ui/markdown-code-fence-renderers.tsx": [
+    "Waiting for {} to load.",
+    "{} didn't load."
+  ],
+  "src/components/ui/markdown-mermaid-diagram.tsx": [
+    "Copy Mermaid source",
+    "Copy Mermaid source",
+    "Expanded Mermaid diagram preview with zoom and pan controls.",
+    "Mermaid diagram",
+    "Mermaid diagram",
+    "Open Mermaid diagram",
+    "Rendering diagram...",
+    "Reset view",
+    "Show Mermaid source",
+    "Zoom in",
+    "Zoom out"
+  ],
+  "src/components/ui/markdown-message-directives.tsx": [
+    "Always show",
+    "Choose a plugin to show {}",
+    "Choose plugin",
+    "Settings…",
+    "Show {} with"
+  ],
+  "src/components/ui/markdown-preview.tsx": [
+    "Copy code",
+    "Expanded image preview",
+    "Image",
+    "Open in {}",
+    "Video",
+    "[Image:",
+    "[Video:"
+  ],
+  "src/components/ui/route-loading-skeleton.tsx": ["Loading"],
+  "src/components/ui/route-navigation-indicator.tsx": ["Loading page"],
+  "src/components/ui/scroll-to-bottom-button.tsx": ["Scroll to latest event"],
+  "src/components/ui/sidebar-mobile.tsx": ["Sidebar"],
+  "src/components/ui/sidebar.tsx": ["Toggle Sidebar"],
+  "src/components/ui/sortable-settings-rows.tsx": ["Reorder {}"],
+  "src/core-contributions/child-threads.tsx": ["Child threads"],
+  "src/core-contributions/components/ThreadInfoEntries.tsx": [
+    "Archived",
+    "Child threads",
+    "Environment",
+    "Forks",
+    "Not created",
+    "Notify parent",
+    "Notify parent",
+    "Project",
+    "· provisioning failed"
+  ],
+  "src/core-contributions/components/ThreadOutline.tsx": [
+    "Agent messages",
+    "Thread table of contents",
+    "Thread: {}",
+    "Your messages"
+  ],
+  "src/core-contributions/thread-info/directory-row.tsx": [
+    "Copy directory",
+    "Directory",
+    "Directory copied",
+    "Failed to copy directory"
+  ],
+  "src/core-contributions/thread-info/environment-row.tsx": [
+    "Environment",
+    "Environment",
+    "New thread in environment",
+    "New thread in environment"
+  ],
+  "src/core-contributions/thread-info/machine-row.tsx": [
+    "(offline)",
+    "Machine"
+  ],
+  "src/core-contributions/thread-info/parent-row.tsx": [
+    "Clear parent thread",
+    "Parent"
+  ],
+  "src/core-contributions/thread-info/parent-thread-picker.tsx": [
+    "Assign parent thread",
+    "Loading threads…",
+    "No matching threads.",
+    "Search parent threads",
+    "Search parent threads",
+    "Search threads…"
+  ],
+  "src/core-contributions/thread-info/thread-storage-section.tsx": [
+    "Close search",
+    "No files match search.",
+    "Open {}",
+    "Search files",
+    "Search files",
+    "Search files",
+    "Thread storage",
+    "{} more"
+  ],
+  "src/lib/define-split.tsx": ["Could not load.", "Try again"],
+  "src/views/MachineSettingsView.tsx": [
+    "Checking…",
+    "Danger zone",
+    "Installed",
+    "Loading…",
+    "Machine information",
+    "Machine is no longer paired.",
+    "None",
+    "None installed",
+    "Permission limit",
+    "Permission limit",
+    "Projects",
+    "Provider CLIs",
+    "Remove machine",
+    "Retry update",
+    "Retrying…",
+    "Revokes {}'s access to this server. {}",
+    "Server",
+    "Status unavailable",
+    "This machine",
+    "Unavailable while offline",
+    "Up to date",
+    "Update retry requested for {}",
+    "Updates",
+    "to fix",
+    "{} actions"
+  ],
+  "src/views/PluginPanelView.tsx": [
+    "This plugin panel is not available. The plugin may have been disabled or removed."
+  ],
+  "src/views/ProjectDetailSettingsView.tsx": [
+    "Add folder",
+    "Add folder (machine offline)",
+    "Couldn't load folders.",
+    "Couldn't load this project.",
+    "Couldn't load thread defaults.",
+    "Created",
+    "Danger zone",
+    "Delete project",
+    "Deleting {} removes the project and every thread in it, including archived ones. Checkouts stay on disk.",
+    "Folders",
+    "Git remote",
+    "Loading…",
+    "Loading…",
+    "Machines",
+    "Model",
+    "No git remote",
+    "No machines are paired yet.",
+    "No threads have run here yet. The first thread's options become the defaults.",
+    "None detected",
+    "Not set up on this machine",
+    "Permission mode",
+    "Project ID",
+    "Project information",
+    "Provider",
+    "Reasoning",
+    "Set up",
+    "Set up on {}",
+    "Show all machines",
+    "Show fewer machines",
+    "This project no longer exists.",
+    "Thread defaults",
+    "needs setup",
+    "{} actions",
+    "{} actions",
+    "{} checkout actions",
+    "{} of {}"
+  ],
+  "src/views/RootComposeMobileRecents.tsx": [
+    "Creating thread",
+    "Hide threads under {}",
+    "Load more threads",
+    "Loading…",
+    "Open {}{}",
+    "Recent",
+    "Retry loading",
+    "Show threads under {}"
+  ],
+  "src/views/RootComposeView.tsx": ["Failed to load projects."],
+  "src/views/ToolsView.tsx": [
+    "Couldn't load plugin.",
+    "Couldn't load plugin.",
+    "Couldn't load the installed plugin.",
+    "Plugin not found.",
+    "Remove plugin from bb?",
+    "Uninstall plugin?"
+  ],
+  "src/views/thread-detail/PaneMaximizeButton.tsx": [
+    "Move",
+    "Move pane",
+    "Pane arrangement"
+  ],
+  "src/views/thread-detail/SplitThreadArea.tsx": [
+    "Close pane",
+    "Close pane",
+    "Extension",
+    "New thread"
+  ],
+  "src/views/thread-detail/SplitWorkspaceSecondaryPanelHost.tsx": [
+    "Resize right panel",
+    "This pane has no right panel."
+  ],
+  "src/views/thread-detail/ThreadDetailHeader.tsx": ["Close pane"],
+  "src/views/thread-detail/ThreadDetailPromptArea.tsx": [
+    "Editing message",
+    "Your queued message edit is in the composer"
+  ],
+  "src/views/thread-detail/ThreadDetailView.tsx": [
+    "Failed to load thread.",
+    "Not found",
+    "Not found",
+    "Thread actions"
+  ],
+  "src/views/thread-detail/ThreadScreen.tsx": [
+    "Continue",
+    "Not delivered",
+    "Resend",
+    "The agent never received this message.",
+    "The agent stopped before finishing this turn.",
+    "The message being edited is no longer available.",
+    "Turn failed",
+    "Your message edit is in the composer"
+  ]
+}

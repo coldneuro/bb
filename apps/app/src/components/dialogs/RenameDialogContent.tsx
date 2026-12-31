@@ -1,4 +1,4 @@
-import { capitalize } from "@bb/thread-view";
+import { useLingui } from "@lingui/react/macro";
 import { useId, useState, type FormEvent, type RefObject } from "react";
 import { Button } from "@bb/shared-ui/button";
 import {
@@ -11,7 +11,6 @@ import { Input } from "@bb/shared-ui/input";
 import { useNameValidation } from "@bb/shared-ui/rename-dialog";
 
 interface RenameDialogContentProps {
-  entityLabel: string;
   initialName: string;
   pending: boolean;
   autoCapitalize: "words" | "sentences";
@@ -20,17 +19,17 @@ interface RenameDialogContentProps {
 }
 
 export function RenameDialogContent({
-  entityLabel,
   initialName,
   pending,
   autoCapitalize,
   onRename,
   inputRef,
 }: RenameDialogContentProps) {
+  const { t } = useLingui();
   const inputId = useId();
   const [nextName, setNextName] = useState(initialName);
   const { validationMessage, validate, clearMessage } = useNameValidation({
-    emptyMessage: `${capitalize(entityLabel)} name cannot be empty.`,
+    emptyMessage: t`Project name cannot be empty.`,
   });
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -46,20 +45,17 @@ export function RenameDialogContent({
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Rename {entityLabel}</DialogTitle>
+        <DialogTitle>{t`Rename project`}</DialogTitle>
         <DialogDescription>
-          Choose a new name for this {entityLabel}.
+          {t`Choose a new name for this project.`}
         </DialogDescription>
       </DialogHeader>
-      <form
-        className="space-y-4"
-        onSubmit={handleSubmit}
-      >
+      <form className="space-y-4" onSubmit={handleSubmit}>
         <div className="space-y-2">
           <Input
             ref={inputRef}
             id={inputId}
-            aria-label={`${capitalize(entityLabel)} name`}
+            aria-label={t`Project name`}
             value={nextName}
             autoCapitalize={autoCapitalize}
             autoCorrect="off"
@@ -76,7 +72,7 @@ export function RenameDialogContent({
         </div>
         <DialogFooter>
           <Button type="submit" disabled={pending}>
-            Rename {entityLabel}
+            {t`Rename project`}
           </Button>
         </DialogFooter>
       </form>

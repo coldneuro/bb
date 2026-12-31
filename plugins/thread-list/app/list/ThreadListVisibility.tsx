@@ -1,3 +1,4 @@
+import { useTranslate } from "../language.js";
 import { ThreadCreationPlacementScope } from "./ThreadCreationPlacement.js";
 import {
   createContext,
@@ -253,6 +254,7 @@ export function ThreadListVisibilityMenuItems({
   surface?: "dropdown" | "context";
   leadingSeparator?: boolean;
 }) {
+  const t = useTranslate();
   const state = useContext(VisibilityContext);
   const id = useContext(GroupContext);
   if (!state) return null;
@@ -262,11 +264,11 @@ export function ThreadListVisibilityMenuItems({
       {leadingSeparator && <ActionMenuSeparator surface={surface} />}
       {id !== null && (
         <Item onSelect={() => state.hide(id)}>
-          <SidebarVisibilityActionContent visible label="Hide from list" />
+          <SidebarVisibilityActionContent visible label={t("Hide from list")} />
         </Item>
       )}
       <Item onSelect={state.customize}>
-        <SidebarCustomizeActionContent label="Customize list" />
+        <SidebarCustomizeActionContent label={t("Customize list")} />
       </Item>
     </>
   );
@@ -308,6 +310,7 @@ function HiddenGroup({
 }
 
 export function ThreadListMore() {
+  const t = useTranslate();
   const state = useContext(VisibilityContext);
   if (!state || state.hiddenGroups.length === 0) return null;
   const groups = state.hiddenGroups;
@@ -326,7 +329,7 @@ export function ThreadListMore() {
       <SidebarMore
         ariaLabel={`More ${state.label.toLowerCase()}`}
         listLabel={`Hidden ${state.label.toLowerCase()}`}
-        customizeLabel="Customize list"
+        customizeLabel={t("Customize list")}
         onCustomize={state.customize}
         selected={selectedGroupId !== undefined}
         activity={<GroupActivity threads={threads} />}

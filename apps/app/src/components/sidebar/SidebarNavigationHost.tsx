@@ -1,4 +1,6 @@
 import { RequiredPluginNotice } from "@/components/plugin/RequiredPluginNotice";
+import { useLingui as useLinguiMacro } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react";
 import {
   useCallback,
   useEffect,
@@ -104,6 +106,7 @@ function NavigationProviderSlot({
   isCompactViewport: boolean;
   onCrash?: (pluginId: string) => void;
 }) {
+  const { i18n } = useLingui();
   return (
     <PluginReplacementSlot
       replacement={{ kind: "plugin", registration: slot }}
@@ -116,6 +119,7 @@ function NavigationProviderSlot({
           isCompactViewport={isCompactViewport}
           placement={registration.placement}
           experimental_Original={Original}
+          experimental_language={i18n.locale}
         />
       )}
     </PluginReplacementSlot>
@@ -197,6 +201,7 @@ export function SidebarNavigationRegion({
   className?: string;
   children: ReactNode;
 }) {
+  const { t } = useLinguiMacro();
   const isRail = placement === "rail";
   const { isCustomizing, setCustomizing, containerRef, focusReturnRef } =
     customize;
@@ -205,7 +210,7 @@ export function SidebarNavigationRegion({
       <PopoverAnchor asChild>
         <nav
           ref={containerRef}
-          aria-label="Sidebar navigation"
+          aria-label={t`Sidebar navigation`}
           data-testid={
             isRail ? "sidebar-navigation-rail" : "sidebar-navigation-region"
           }

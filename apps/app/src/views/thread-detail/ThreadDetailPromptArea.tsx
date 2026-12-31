@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { createCoreComposerActions } from "@/lib/plugin-composer-handle";
 import { visibleQueuedMessages } from "@/lib/queued-system-notice";
 import { useQueuedMessagesExpanded } from "@/components/promptbox/banner/queued-messages-expanded";
@@ -523,6 +524,7 @@ export function ThreadDetailPromptArea({
   composerFocusRequestKey,
   thread,
 }: ThreadDetailPromptAreaProps) {
+  const { t } = useLingui();
   const navigate = useImmediateRouteNavigate();
   const defaultExecutionOptionsQuery = useThreadDefaultExecutionOptions(
     thread.id,
@@ -764,8 +766,9 @@ export function ThreadDetailPromptArea({
       buildSessionOptionMenuSections(
         placedSessionOptions.picker,
         sessionOptionChoices.choices,
+        t,
       ),
-    [placedSessionOptions.picker, sessionOptionChoices.choices],
+    [placedSessionOptions.picker, sessionOptionChoices.choices, t],
   );
   const {
     executionOptionsRouting,
@@ -1180,9 +1183,11 @@ export function ThreadDetailPromptArea({
   ]);
   const promptPlaceholder = getFollowUpPromptPlaceholder(
     isStopRequested ? "stopping" : runtimeDisplayStatus,
+    t,
   );
   const compactPromptPlaceholder = getCompactFollowUpPromptPlaceholder(
     isStopRequested ? "stopping" : runtimeDisplayStatus,
+    t,
   );
   const providerIds = useMemo(
     () => providerOptions.map((option) => option.value),

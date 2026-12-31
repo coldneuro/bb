@@ -1,3 +1,4 @@
+import { useTranslate } from "../language.js";
 import type { ReactNode } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { Icon } from "@/components/ui/icon";
@@ -56,6 +57,7 @@ export function SidebarHeaderMenuContents({
   onPageChange: (page: SidebarViewPage | null) => void;
   children?: ReactNode;
 }) {
+  const t = useTranslate();
   if (compact && page) {
     return (
       <>
@@ -66,7 +68,7 @@ export function SidebarHeaderMenuContents({
           }}
         >
           <Icon name="ChevronLeft" />
-          Back
+          {t("Back")}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <SidebarViewItems page={page} />
@@ -80,7 +82,7 @@ export function SidebarHeaderMenuContents({
         onSelect={() => creation.onNewSection?.(anchorSectionId)}
       >
         <Icon name="SectionAdd" />
-        New section
+        {t("New section")}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       {(
@@ -100,14 +102,14 @@ export function SidebarHeaderMenuContents({
             }}
           >
             <Icon name={item.icon} />
-            {item.label}
+            {t(item.label)}
             <Icon name="ChevronRight" className="ml-auto" />
           </DropdownMenuItem>
         ) : (
           <DropdownMenuSub key={item.page}>
             <DropdownMenuSubTrigger className="[&>[data-icon-root]:last-child]:size-3 [&>[data-icon-root]:last-child]:text-subtle-foreground">
               <Icon name={item.icon} />
-              {item.label}
+              {t(item.label)}
             </DropdownMenuSubTrigger>
             <DropdownMenuPortal>
               <DropdownMenuSubContent
@@ -136,6 +138,7 @@ export function SidebarHeaderMenuContents({
 }
 
 function SidebarViewItems({ page }: { page: SidebarViewPage }) {
+  const t = useTranslate();
   const [lifecycles, setLifecycles] = useAtom(sidebarThreadLifecyclesAtom);
   const [organization, setOrganization] = useAtom(sidebarOrganizationModeAtom);
   const [sort, setSort] = useAtom(sidebarChronologicalSortAtom);
@@ -157,7 +160,7 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
   const selectedSort = sort === "none" ? "updated" : sort;
   if (page === "filter") {
     return (
-      <DropdownMenuGroup aria-label="Filter">
+      <DropdownMenuGroup aria-label={t("Filter")}>
         {(["active", "archived"] as const).map((lifecycle) => {
           const checked = lifecycles.includes(lifecycle);
           const required = checked && lifecycles.length === 1;
@@ -166,7 +169,9 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
               key={lifecycle}
               role="menuitemcheckbox"
               aria-checked={checked}
-              title={required ? "Keep at least one filter selected" : undefined}
+              title={
+                required ? t("Keep at least one filter selected") : undefined
+              }
               onSelect={(event) => {
                 event.preventDefault();
                 if (required) return;
@@ -177,7 +182,7 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
                 );
               }}
             >
-              {lifecycle === "active" ? "Active" : "Archived"}
+              {lifecycle === "active" ? t("Active") : t("Archived")}
               <span className="ml-auto inline-flex size-4 items-center justify-center">
                 {checked && <Icon name="Check" className="size-4" />}
               </span>
@@ -193,7 +198,7 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
               setShowEmptyProjects(!showEmptyProjects);
             }}
           >
-            Empty projects
+            {t("Empty projects")}
             <span className="ml-auto inline-flex size-4 items-center justify-center">
               {showEmptyProjects && <Icon name="Check" className="size-4" />}
             </span>
@@ -205,8 +210,8 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
   if (page === "organize") {
     return (
       <>
-        <DropdownMenuGroup aria-label="Sections">
-          <DropdownMenuLabel>Sections</DropdownMenuLabel>
+        <DropdownMenuGroup aria-label={t("Sections")}>
+          <DropdownMenuLabel>{t("Sections")}</DropdownMenuLabel>
           {SIDEBAR_ORGANIZE_OPTIONS.map((option) => (
             <DropdownMenuItem
               key={option.mode}
@@ -217,7 +222,7 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
                 setOrganization(option.mode);
               }}
             >
-              {option.label}
+              {t(option.label)}
               <span className="ml-auto inline-flex size-4 shrink-0 items-center justify-center">
                 {organization === option.mode && (
                   <Icon name="Check" className="size-4" />
@@ -227,8 +232,8 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
           ))}
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuGroup aria-label="Groups">
-          <DropdownMenuLabel>Groups</DropdownMenuLabel>
+        <DropdownMenuGroup aria-label={t("Groups")}>
+          <DropdownMenuLabel>{t("Groups")}</DropdownMenuLabel>
           <DropdownMenuItem
             role="menuitemcheckbox"
             aria-checked={groupByEnvironment}
@@ -238,7 +243,7 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
               if (!groupByEnvironment) setGroupByReadStatus(false);
             }}
           >
-            By environment
+            {t("By environment")}
             <span className="ml-auto inline-flex size-4 shrink-0 items-center justify-center">
               {groupByEnvironment && <Icon name="Check" className="size-4" />}
             </span>
@@ -251,15 +256,15 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
               setGroupByReadStatus(!groupByReadStatus);
             }}
           >
-            By read status
+            {t("By read status")}
             <span className="ml-auto inline-flex size-4 shrink-0 items-center justify-center">
               {groupByReadStatus && <Icon name="Check" className="size-4" />}
             </span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuGroup aria-label="Rows">
-          <DropdownMenuLabel>Rows</DropdownMenuLabel>
+        <DropdownMenuGroup aria-label={t("Rows")}>
+          <DropdownMenuLabel>{t("Rows")}</DropdownMenuLabel>
           <DropdownMenuItem
             role="menuitemcheckbox"
             aria-checked={showProviderIcons}
@@ -268,7 +273,7 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
               setShowProviderIcons(!showProviderIcons);
             }}
           >
-            Provider icons
+            {t("Provider icons")}
             <span className="ml-auto inline-flex size-4 shrink-0 items-center justify-center">
               {showProviderIcons && <Icon name="Check" className="size-4" />}
             </span>
@@ -282,7 +287,7 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
               setShowRowMetadata(!showRowMetadata);
             }}
           >
-            Metadata
+            {t("Metadata")}
             <span className="ml-auto inline-flex size-4 shrink-0 items-center justify-center">
               {showRowMetadata && <Icon name="Check" className="size-4" />}
             </span>
@@ -292,7 +297,7 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
     );
   }
   return (
-    <DropdownMenuGroup aria-label="Sort">
+    <DropdownMenuGroup aria-label={t("Sort")}>
       {SIDEBAR_SORT_OPTIONS.map((option) => {
         const selected = selectedSort === option.sort;
         const direction =
@@ -309,8 +314,8 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
             aria-checked={selected}
             aria-label={
               selected
-                ? `${option.label}, ${direction}. Sort ${nextDirection}`
-                : option.label
+                ? `${t(option.label)}, ${direction}. Sort ${nextDirection}`
+                : t(option.label)
             }
             onSelect={(event) => {
               event.preventDefault();
@@ -318,7 +323,7 @@ function SidebarViewItems({ page }: { page: SidebarViewPage }) {
               setDirection(nextDirection);
             }}
           >
-            {option.label}
+            {t(option.label)}
             {selected && (
               <span className="sr-only">
                 , {direction}. Sort {nextDirection}

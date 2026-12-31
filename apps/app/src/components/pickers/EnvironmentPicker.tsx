@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { PICKER_MOBILE_CLASS_NAME } from "@bb/shared-ui/picker-layout";
 import { EnvironmentProviderIcon } from "@/components/plugin/EnvironmentProviderIcon";
 import { useMemo, useRef, useState } from "react";
@@ -219,6 +220,7 @@ export function EnvironmentPickerUI({
   onSelectHost,
   onSelectReuse,
 }: EnvironmentPickerUIProps) {
+  const { t } = useLingui();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(
     defaultOpen ?? false,
   );
@@ -259,9 +261,9 @@ export function EnvironmentPickerUI({
   const isMachineMenu = hasMultipleMachines;
   const hostConnected = availableHost?.status === "connected";
   const hostUnavailableReason = !availableHost
-    ? "No host connected"
+    ? t`No host connected`
     : !hostConnected
-      ? "Host is offline"
+      ? t`Host is offline`
       : null;
   const parsed = useMemo(() => parseEnvironmentValue(value), [value]);
 
@@ -334,20 +336,20 @@ export function EnvironmentPickerUI({
         modeLabel: selectedMachineName
           ? `${selectedMachineName} · ${hostUnavailableReason}`
           : hostUnavailableReason,
-        compactModeLabel: availableHost ? "Offline" : "No host",
+        compactModeLabel: availableHost ? t`Offline` : t`No host`,
         icon: "AlertTriangle" as const,
       };
     }
     if (parsed?.type === "reuse") {
       return {
-        modeLabel: "Reuse",
-        compactModeLabel: "Reuse",
+        modeLabel: t`Reuse`,
+        compactModeLabel: t`Reuse`,
         icon: REUSE_ENVIRONMENT_ICON_NAME,
       };
     }
     return {
-      modeLabel: "Choose environment",
-      compactModeLabel: "Choose environment",
+      modeLabel: t`Choose environment`,
+      compactModeLabel: t`Choose environment`,
       icon: "Laptop" as const,
     };
   }, [
@@ -356,6 +358,7 @@ export function EnvironmentPickerUI({
     availableHost,
     selectedMachineName,
     selectedProvider,
+    t,
   ]);
   const pickerOpen = open ?? uncontrolledOpen;
   const availableHosts = availableMachines?.hosts ?? null;
@@ -403,7 +406,7 @@ export function EnvironmentPickerUI({
           type="button"
           variant="ghost"
           size="sm"
-          aria-label="Environment"
+          aria-label={t`Environment`}
           aria-busy={isLoading}
           disabled={disabled}
           data-promptbox-shrinkable-control=""
@@ -432,7 +435,7 @@ export function EnvironmentPickerUI({
             )}
             {isLoading ? (
               <>
-                <span className="sr-only">Loading environments</span>
+                <span className="sr-only">{t`Loading environments`}</span>
                 <Skeleton
                   aria-hidden
                   data-environment-loading-placeholder="trigger"
@@ -468,19 +471,19 @@ export function EnvironmentPickerUI({
       <PopoverContent
         mobileClassName={PICKER_MOBILE_CLASS_NAME}
         align="start"
-        aria-label="Environment"
-        mobileTitle="Environment"
+        aria-label={t`Environment`}
+        mobileTitle={t`Environment`}
         autoFocusRef={
           isLoading ? undefined : showSearch ? searchInputRef : commandRef
         }
         className="flex w-auto max-w-80 min-w-52 flex-col overflow-hidden p-0 max-md:min-h-0 max-md:w-full max-md:flex-1"
       >
         {isLoading ? (
-          <ListLoadingPlaceholder label="Loading environments" />
+          <ListLoadingPlaceholder label={t`Loading environments`} />
         ) : (
           <Command
             ref={commandRef}
-            label="Search machines"
+            label={t`Search machines`}
             shouldFilter={false}
             value={commandValueOverride ?? selectedCommandValue}
             onValueChange={setCommandValueOverride}
@@ -489,8 +492,8 @@ export function EnvironmentPickerUI({
             {showSearch ? (
               <CommandInput
                 ref={searchInputRef}
-                aria-label="Search machines"
-                placeholder="Search machines"
+                aria-label={t`Search machines`}
+                placeholder={t`Search machines`}
                 value={searchQuery}
                 onValueChange={setSearchQuery}
                 className="h-8 text-xs"
@@ -602,8 +605,6 @@ export function EnvironmentPickerUI({
   );
 }
 
-const REUSE_ENVIRONMENT_OPTION_LABEL = "Reuse existing";
-
 interface ReuseEnvironmentOptionProps {
   selected: boolean;
   onSelect: (() => void) | undefined;
@@ -613,6 +614,7 @@ function ReuseEnvironmentOption({
   selected,
   onSelect,
 }: ReuseEnvironmentOptionProps) {
+  const { t } = useLingui();
   if (onSelect === undefined) return null;
 
   return (
@@ -621,7 +623,7 @@ function ReuseEnvironmentOption({
       <CommandGroup className="shrink-0">
         <EnvironmentMenuItem
           value="reuse"
-          label={REUSE_ENVIRONMENT_OPTION_LABEL}
+          label={t`Reuse existing`}
           icon={REUSE_ENVIRONMENT_ICON_NAME}
           selected={selected}
           onSelect={onSelect}
@@ -828,6 +830,7 @@ function MachineContextualEnvironmentOptions({
   onRequestMachineSetup,
   onSelectProvider,
 }: MachineContextualEnvironmentOptionsProps) {
+  const { t } = useLingui();
   const machineListRef = useResetPickerScroll<HTMLDivElement>(searchQuery);
   const orderedHosts = useMemo(
     () =>
@@ -859,7 +862,7 @@ function MachineContextualEnvironmentOptions({
         data-machine-picker-list=""
         className="max-h-48 min-h-0 flex-1 overflow-y-auto overscroll-contain"
       >
-        <CommandGroup heading="Machines">
+        <CommandGroup heading={t`Machines`}>
           {filteredHosts.map((machineHost) => (
             <MachineChoiceItem
               key={machineHost.id}
@@ -874,7 +877,7 @@ function MachineContextualEnvironmentOptions({
           ))}
           {filteredHosts.length === 0 ? (
             <div className="px-2 py-[0.3125rem] text-xs text-muted-foreground max-md:pointer-coarse:py-2">
-              No machines found
+              {t`No machines found`}
             </div>
           ) : null}
           {onSelectProvider
@@ -951,6 +954,7 @@ function MachineChoiceItem({
   active,
   onSelect,
 }: MachineChoiceItemProps) {
+  const { t } = useLingui();
   return (
     <CommandItem
       value={`machine:${host.id}`}
@@ -980,7 +984,7 @@ function MachineChoiceItem({
         <span className="min-w-0 truncate text-xs">{host.name}</span>
       </span>
       {isThisMachine ? (
-        <span className={MACHINE_BADGE_CLASS_NAME}>this machine</span>
+        <span className={MACHINE_BADGE_CLASS_NAME}>{t`this machine`}</span>
       ) : null}
       <Icon
         name="Check"
@@ -1023,14 +1027,15 @@ function MachineSection({
   contextual = false,
   onSelectProvider,
 }: MachineSectionProps) {
+  const { t } = useLingui();
   const connected = host.status === "connected";
   const hostProviders = environmentProviders;
   const selectable = connected && host.lifecycle.phase === "active";
-  const updateStatus = formatHostUpdateStatus(host);
+  const updateStatus = formatHostUpdateStatus(host, t);
   const statusLabel =
     updateStatus ??
     (!connected && host.lastSeenAt !== null
-      ? `last seen ${formatRelativeTime({ timestamp: host.lastSeenAt, now })}`
+      ? t`last seen ${formatRelativeTime({ timestamp: host.lastSeenAt, now })}`
       : null);
   return (
     <CommandGroup
@@ -1038,10 +1043,10 @@ function MachineSection({
         <span className="flex items-center gap-1.5">
           {contextual ? null : <MachineStatusDot connected={connected} />}
           <span className="min-w-0 truncate">
-            {contextual ? `On ${host.name}` : host.name}
+            {contextual ? t`On ${host.name}` : host.name}
           </span>
           {!contextual && isThisMachine ? (
-            <span className={MACHINE_BADGE_CLASS_NAME}>this machine</span>
+            <span className={MACHINE_BADGE_CLASS_NAME}>{t`this machine`}</span>
           ) : null}
           {statusLabel ? (
             <span
@@ -1087,7 +1092,7 @@ function MachineSection({
       {source === null && onRequestMachineSetup && connected ? (
         <EnvironmentMenuItem
           value={`setup:${host.id}`}
-          label={`Set up on ${host.name}…`}
+          label={t`Set up on ${host.name}…`}
           icon="Plus"
           selected={false}
           onSelect={() => onRequestMachineSetup(host)}
@@ -1098,7 +1103,7 @@ function MachineSection({
           disabled
           className="whitespace-normal break-words text-xs text-muted-foreground"
         >
-          Not set up for this project
+          {t`Not set up for this project`}
         </CommandItem>
       ) : null}
     </CommandGroup>

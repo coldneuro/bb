@@ -1,3 +1,4 @@
+import { useLanguage } from "../language.js";
 import {
   useCallback,
   useRef,
@@ -106,6 +107,7 @@ export function TopLevelSidebarSection({
     headerRef,
     dragBindings?.setActivatorNodeRef,
   );
+  const language = useLanguage();
   const threadDropState = useSectionDropTargetState(dropParentKey);
   const isCollapsed = collapseControl?.isCollapsed === true;
   const rollupThreads = collapsedThreads ?? NO_HIDDEN_THREADS;
@@ -244,8 +246,12 @@ export function TopLevelSidebarSection({
               }
               aria-label={
                 collapseControl.isCollapsed
-                  ? `Expand ${label} section`
-                  : `Collapse ${label} section`
+                  ? language === "ru"
+                    ? `Развернуть раздел «${label}»`
+                    : `Expand ${label} section`
+                  : language === "ru"
+                    ? `Свернуть раздел «${label}»`
+                    : `Collapse ${label} section`
               }
               className={cn(
                 !collapseControl.isCollapsed && SIDEBAR_HOVER_ACTIONS_CLASS,

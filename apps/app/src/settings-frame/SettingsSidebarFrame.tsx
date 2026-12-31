@@ -51,6 +51,7 @@ export interface SettingsFrameSearchField {
 }
 
 export interface SettingsSidebarFrameProps {
+  readonly translate?: (text: string) => string;
   readonly activePluginId: string | null;
   readonly activeSection: string | null;
   readonly hiddenSettings: HiddenSettings;
@@ -75,6 +76,7 @@ const NAME_TAG_TONE_CLASS: Record<PluginNameTag["tone"], string> = {
 };
 
 interface SettingsSearchFieldProps {
+  translate: (text: string) => string;
   className: string | undefined;
   activeOptionId: string | undefined;
   inputRef: RefObject<HTMLInputElement | null>;
@@ -98,6 +100,7 @@ function SettingsSearchField({
   onQueryChange,
   query,
   shortcut,
+  translate,
 }: SettingsSearchFieldProps) {
   return (
     <label
@@ -123,8 +126,8 @@ function SettingsSearchField({
         onChange={(event) => onQueryChange(event.target.value)}
         onFocus={onFocus}
         onKeyDown={onKeyDown}
-        placeholder="Search"
-        aria-label="Search settings"
+        placeholder={translate("Search")}
+        aria-label={translate("Search settings")}
         role="combobox"
         aria-autocomplete="list"
         aria-expanded={listboxId !== undefined}
@@ -144,7 +147,7 @@ function SettingsSearchField({
             COARSE_POINTER_COMPACT_ICON_BUTTON_CLASS,
             "h-6 w-6 shrink-0 text-muted-foreground hover:text-sidebar-foreground",
           )}
-          aria-label="Clear settings search"
+          aria-label={translate("Clear settings search")}
           onClick={onClear}
         >
           <Icon name="X" aria-hidden />
@@ -172,6 +175,7 @@ function SettingsSearchResultIcon({ item }: { item: SettingsSearchItem }) {
 }
 
 interface SettingsSearchResultsProps {
+  translate: (text: string) => string;
   activeIndex: number;
   isLoading: boolean;
   listboxId: string;
@@ -191,6 +195,7 @@ function SettingsSearchResults({
   onActiveIndexChange,
   onOpen,
   results,
+  translate,
 }: SettingsSearchResultsProps) {
   if (results.length === 0) {
     if (isLoading) return null;
@@ -199,7 +204,7 @@ function SettingsSearchResults({
         role="status"
         className="px-2 py-6 text-center text-xs text-subtle-foreground"
       >
-        No settings found
+        {translate("No settings found")}
       </p>
     );
   }
@@ -208,7 +213,7 @@ function SettingsSearchResults({
     <div
       id={listboxId}
       role="listbox"
-      aria-label="Settings search results"
+      aria-label={translate("Settings search results")}
       className="mt-1 space-y-0.5"
     >
       {results.map((item, index) => (
@@ -305,6 +310,10 @@ function PluginRow({
   );
 }
 
+function originalText(text: string): string {
+  return text;
+}
+
 export function SettingsSidebarFrame({
   activePluginId,
   activeSection,
@@ -316,6 +325,7 @@ export function SettingsSidebarFrame({
   pluginSettings,
   searchField,
   sections,
+  translate = originalText,
 }: SettingsSidebarFrameProps) {
   const searchListboxId = useId();
   const [query, setQuery] = useState("");
@@ -392,6 +402,7 @@ export function SettingsSidebarFrame({
   return layout({
     header: (
       <SettingsSearchField
+        translate={translate}
         className={searchField.className}
         inputRef={searchField.inputRef}
         query={query}
@@ -415,6 +426,7 @@ export function SettingsSidebarFrame({
     ),
     children: isSearching ? (
       <SettingsSearchResults
+        translate={translate}
         activeIndex={activeIndex}
         isLoading={pluginSettings.isLoading}
         listboxId={searchListboxId}
@@ -426,7 +438,7 @@ export function SettingsSidebarFrame({
       <>
         <SettingsRowGroup>{sectionRows(listedSections)}</SettingsRowGroup>
         {plugins.length === 0 ? null : (
-          <SettingsRowGroup label="Plugins">
+          <SettingsRowGroup label={translate("Plugins")}>
             {plugins.map((plugin) => (
               <PluginRow
                 key={plugin.id}
@@ -437,17 +449,17 @@ export function SettingsSidebarFrame({
           </SettingsRowGroup>
         )}
         {onOpenDeviceSettings === null ? null : (
-          <SettingsRowGroup label="This phone">
+          <SettingsRowGroup label={translate("This phone")}>
             <SettingsActionRow
               icon={<SettingsRowIcon name="Smartphone" />}
-              label="This device"
+              label={translate("This device")}
               testId="settings-nav-native-device"
               onClick={onOpenDeviceSettings}
             />
           </SettingsRowGroup>
         )}
         {archivedSections.length === 0 ? null : (
-          <SettingsRowGroup label="Archived">
+          <SettingsRowGroup label={translate("Archived")}>
             {sectionRows(archivedSections)}
           </SettingsRowGroup>
         )}

@@ -52,7 +52,6 @@ export function ProjectRenameDialogContent({
 }: ProjectRenameDialogContentProps) {
   return (
     <RenameDialogContent
-      entityLabel="project"
       initialName={target.currentName}
       pending={pending}
       autoCapitalize="words"

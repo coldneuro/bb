@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro";
+import { i18n } from "@/i18n/i18n";
 import { machineRemovalLabels } from "./machine-removal-display";
 import type { Host } from "@bb/domain";
 import type {
@@ -103,17 +105,19 @@ function getEnvironmentWorkspaceLabel({
   providerLookup,
   locality,
 }: EnvironmentWorkspaceLabelWithLocalityArgs): string {
-  if (display.lifecycle === "provisioning") return "Provisioning";
-  if (display.lifecycle === "removed") return "Unavailable — machine removed";
+  if (display.lifecycle === "provisioning") return t(i18n)`Provisioning`;
+  if (display.lifecycle === "removed")
+    return t(i18n)`Unavailable — machine removed`;
   if (
     display.lifecycle === "removing" ||
     display.lifecycle === "cleanup-failed"
   )
-    return machineRemovalLabels[display.lifecycle];
-  if (display.lifecycle === "destroyed") return "Environment unavailable";
+    return i18n._(machineRemovalLabels[display.lifecycle]);
+  if (display.lifecycle === "destroyed")
+    return t(i18n)`Environment unavailable`;
   return (
     getEnvironmentProviderDisplayName(providerLookup) ??
-    (locality === "remote" ? "Remote" : "Local")
+    (locality === "remote" ? t(i18n)`Remote` : t(i18n)`Local`)
   );
 }
 

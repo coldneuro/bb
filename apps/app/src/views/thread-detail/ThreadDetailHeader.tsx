@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { preloadThreadSecondaryPanel } from "@/components/secondary-panel/lazySecondaryPanelComponents";
 import {
   useCallback,
@@ -142,6 +143,7 @@ export function ThreadDetailHeader({
   workspaceOpenButton,
   contextCardButton,
 }: ThreadDetailHeaderProps) {
+  const { t } = useLingui();
   const isCompactViewport = useIsCompactViewport();
   const threadId = thread.id;
   const headerActions = useThreadHeaderActionEntries(thread);
@@ -232,8 +234,8 @@ export function ThreadDetailHeader({
     mountRightPanelToggle && (!isSecondaryPanelOpen || isCompactViewport);
   const rightPanelLabel =
     isSecondaryPanelOpen && showRightPanelToggle
-      ? "Hide right panel"
-      : "Show right panel";
+      ? t`Hide right panel`
+      : t`Show right panel`;
 
   const center = (
     <>

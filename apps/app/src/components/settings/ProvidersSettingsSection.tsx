@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import { arrayMove } from "@dnd-kit/sortable";
 import {
@@ -280,6 +281,7 @@ export function ProvidersSettingsSection({
   generalSettings,
   onGeneralSettingsChange,
 }: ProvidersSettingsSectionProps) {
+  const { t } = useLingui();
   const providersQuery = useSystemProviders();
   const catalogQuery = useSystemProviderCatalog();
   const setEnabled = useSetProviderEnabled();
@@ -368,11 +370,11 @@ export function ProvidersSettingsSection({
           </SortableSettingsRowList>
         )}
       </SettingsSection>
-      <SettingsSection title="Configuration">
+      <SettingsSection title={t`Configuration`}>
         <div className="space-y-5">
           <SettingsWithControl
-            label="Allow faster service tiers"
-            description="Turn this off to use the default service tier for all new turns, including those from queued messages and automations."
+            label={t`Allow faster service tiers`}
+            description={t`Turn this off to use the default service tier for all new turns, including those from queued messages and automations.`}
           >
             <Switch
               checked={generalSettings.allowFastServiceTier}
@@ -382,12 +384,12 @@ export function ProvidersSettingsSection({
                   allowFastServiceTier: enabled,
                 })
               }
-              aria-label="Allow faster service tiers"
+              aria-label={t`Allow faster service tiers`}
             />
           </SettingsWithControl>
           <SettingsWithControl
-            label="Release idle agent sessions"
-            description="Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes."
+            label={t`Release idle agent sessions`}
+            description={t`Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes.`}
           >
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -396,7 +398,7 @@ export function ProvidersSettingsSection({
                   size="sm"
                   className={SETTINGS_DROPDOWN_TRIGGER_CLASS}
                   disabled={disabled}
-                  aria-label="Release idle agent sessions"
+                  aria-label={t`Release idle agent sessions`}
                 >
                   {idleTimeoutLabel(
                     generalSettings.idleProviderSessionTimeoutMinutes,

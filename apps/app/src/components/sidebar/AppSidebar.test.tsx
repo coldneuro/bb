@@ -26,6 +26,10 @@ const commands = vi.hoisted(() => ({
   rowIds: [] as string[],
 }));
 
+vi.mock("@/components/layout/LanguageToggleButton", () => ({
+  LanguageToggleButton: () => <button type="button">RU</button>,
+}));
+
 vi.mock("@/components/commands/AppCommandProvider", () => ({
   useAppCommandHandler: (command: string, handler: () => boolean) => {
     commands.handlers.set(command, handler);

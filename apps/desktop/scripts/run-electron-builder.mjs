@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import {
   createDesktopReleaseConfig,
   createDesktopUpdateReleaseBaseUrl,
+  isRussianDesktopBuild,
   resolveDesktopReleaseChannel,
 } from "./desktop-release-channel.mjs";
 
@@ -161,7 +162,7 @@ function createSigningPlan(env) {
 function resolveElectronBuilderConfig(baseConfig, env, electronBuilderArgs) {
   const signingPlan = createSigningPlan(env);
   const releaseChannel = resolveDesktopReleaseChannel(env);
-  const releaseConfig = createDesktopReleaseConfig(releaseChannel);
+  const releaseConfig = createDesktopReleaseConfig(releaseChannel, env);
   const config = cloneJson(baseConfig);
   const mac = {
     ...config.mac,
@@ -197,13 +198,15 @@ function resolveElectronBuilderConfig(baseConfig, env, electronBuilderArgs) {
   config.appId = releaseConfig.appId;
   config.artifactName = releaseConfig.artifactName;
   config.productName = releaseConfig.applicationName;
-  config.publish = [
-    {
-      channel: releaseChannel,
-      provider: "generic",
-      url: createDesktopUpdateReleaseBaseUrl(releaseConfig.releaseTag),
-    },
-  ];
+  config.publish = isRussianDesktopBuild(env)
+    ? null
+    : [
+        {
+          channel: releaseChannel,
+          provider: "generic",
+          url: createDesktopUpdateReleaseBaseUrl(releaseConfig.releaseTag),
+        },
+      ];
 
   return {
     config,

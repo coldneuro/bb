@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { defaultAppSettings, managedBranchPrefixSchema } from "@bb/domain";
+import {
+  defaultAppSettings,
+  managedBranchPrefixSchema,
+  type AppLanguage,
+} from "@bb/domain";
+import { useLingui } from "@lingui/react/macro";
 import { Button } from "@bb/shared-ui/button";
 import { COARSE_POINTER_ICON_SIZE_CLASS } from "@bb/shared-ui/coarse-pointer-sizing";
 import {
@@ -30,7 +35,7 @@ import { useSystemConfig } from "@/hooks/queries/system-queries";
 import { useIsDesktopLocalServerActive } from "@/hooks/useServerChoices";
 import { isDesktopBrowserAvailable } from "@/lib/bb-desktop";
 import { useOpenLinksInAppBrowserPreference } from "@/lib/in-app-browser-link-preference";
-import { localhostLinkRewriteDescription } from "@/lib/localhost-link-rewrite-description";
+import { localhostLinkRewriteExample } from "@/lib/localhost-link-rewrite-description";
 import { useRewriteLocalhostLinksPreference } from "@/lib/localhost-link-rewrite-preference";
 import { useNavigateToThreadAfterCreatePreference } from "@/lib/root-compose-create-preference";
 
@@ -48,6 +53,8 @@ interface GeneralSettingsSectionProps {
   onSummarizeShellCommandsChange: (enabled: boolean) => void;
   desktopBrowserAvailable: boolean;
   generalSettingsDisabled: boolean;
+  language: AppLanguage;
+  onLanguageChange: (language: AppLanguage) => void;
   managedBranchPrefix: string;
   navigateToThreadAfterCreate: boolean;
   onManagedBranchPrefixChange: (prefix: string) => Promise<void> | void;
@@ -188,6 +195,8 @@ export function GeneralSettingsSection({
   onResumeThreadsAfterRestartChange,
   desktopBrowserAvailable,
   generalSettingsDisabled,
+  language,
+  onLanguageChange,
   managedBranchPrefix,
   navigateToThreadAfterCreate,
   onManagedBranchPrefixChange,
@@ -201,12 +210,38 @@ export function GeneralSettingsSection({
   rewriteLocalhostLinks,
   steerActiveThreadOnEnter,
 }: GeneralSettingsSectionProps) {
-  const localhostRewriteDescription = localhostLinkRewriteDescription(
+  const { t } = useLingui();
+  const localhostRewriteExample = localhostLinkRewriteExample(
     typeof window === "undefined" ? undefined : window.location.hostname,
   );
   return (
     <>
-      <SettingsSection title="Threads">
+      <SettingsSection title={t`Language`}>
+        <SettingsWithControl label={t`Interface language`}>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={generalSettingsDisabled}
+                aria-label={t`Interface language`}
+              >
+                {language === "ru" ? "Русский" : "English"}
+                <Icon name="ChevronDown" className="size-3.5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={() => onLanguageChange("en")}>
+                English
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => onLanguageChange("ru")}>
+                Русский
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </SettingsWithControl>
+      </SettingsSection>
+      <SettingsSection title={t`Threads`}>
         <div className="space-y-5">
           <SettingsWithControl
             label={NAVIGATE_TO_THREAD_AFTER_CREATE_SETTING_LABEL}
@@ -220,7 +255,7 @@ export function GeneralSettingsSection({
 
           <SettingsWithControl
             label={FOLLOW_UP_BEHAVIOR_SETTING_LABEL}
-            description="What Enter does in the prompt box while the thread runs."
+            description={t`What Enter does in the prompt box while the thread runs.`}
           >
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -273,73 +308,73 @@ export function GeneralSettingsSection({
 
           {desktopQuitConfirmationAvailable ? (
             <SettingsWithControl
-              label="Ask before quitting"
-              description="Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server."
+              label={t`Ask before quitting`}
+              description={t`Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server.`}
             >
               <Switch
                 checked={confirmDesktopQuit}
                 disabled={generalSettingsDisabled}
                 onCheckedChange={onConfirmDesktopQuitChange}
-                aria-label="Ask before quitting"
+                aria-label={t`Ask before quitting`}
               />
             </SettingsWithControl>
           ) : null}
 
           <SettingsWithControl
-            label="Thread archive confirmation"
-            description="Ask before archiving a thread with unarchived child threads."
+            label={t`Thread archive confirmation`}
+            description={t`Ask before archiving a thread with unarchived child threads.`}
           >
             <Switch
               checked={confirmThreadArchive}
               disabled={generalSettingsDisabled}
               onCheckedChange={onConfirmThreadArchiveChange}
-              aria-label="Thread archive confirmation"
+              aria-label={t`Thread archive confirmation`}
             />
           </SettingsWithControl>
 
           <SettingsWithControl
-            label="Show messages from before a context clear"
-            description="Earlier messages stay in the thread for you to read. The agent doesn't see them."
+            label={t`Show messages from before a context clear`}
+            description={t`Earlier messages stay in the thread for you to read. The agent doesn't see them.`}
           >
             <Switch
               checked={keepHistoryAfterContextClear}
               disabled={generalSettingsDisabled}
               onCheckedChange={onKeepHistoryAfterContextClearChange}
-              aria-label="Show messages from before a context clear"
+              aria-label={t`Show messages from before a context clear`}
             />
           </SettingsWithControl>
 
           <SettingsWithControl
-            label="Resume interrupted threads after a restart"
-            description="Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward."
+            label={t`Resume interrupted threads after a restart`}
+            description={t`Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward.`}
           >
             <Switch
               checked={resumeThreadsAfterRestart}
               disabled={generalSettingsDisabled}
               onCheckedChange={onResumeThreadsAfterRestartChange}
-              aria-label="Resume interrupted threads after a restart"
+              aria-label={t`Resume interrupted threads after a restart`}
             />
           </SettingsWithControl>
 
           <SettingsWithControl
-            label="Summarize shell commands"
-            description="Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output."
+            label={t`Summarize shell commands`}
+            description={t`Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output.`}
           >
             <Switch
               checked={summarizeShellCommands}
               disabled={generalSettingsDisabled}
               onCheckedChange={onSummarizeShellCommandsChange}
-              aria-label="Summarize shell commands"
+              aria-label={t`Summarize shell commands`}
             />
           </SettingsWithControl>
         </div>
       </SettingsSection>
-      <SettingsSection title="Links">
+      <SettingsSection title={t`Links`}>
         <div className="space-y-5">
           {desktopBrowserAvailable ? (
             <SettingsWithControl
               label={IN_APP_BROWSER_LINK_SETTING_LABEL}
-              description="Open web links inside bb."
+              description={t`Open web links inside bb.`}
             >
               <Switch
                 checked={openLinksInAppBrowser}
@@ -349,12 +384,12 @@ export function GeneralSettingsSection({
             </SettingsWithControl>
           ) : null}
 
-          {localhostRewriteDescription !== null ? (
+          {localhostRewriteExample !== null ? (
             <SettingsWithControl
               label={REWRITE_LOCALHOST_LINKS_SETTING_LABEL}
               description={
                 <span className="break-words [overflow-wrap:anywhere]">
-                  {localhostRewriteDescription}
+                  {t`When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: ${localhostRewriteExample.href} → ${localhostRewriteExample.rewrittenHref}`}
                 </span>
               }
             >
@@ -368,20 +403,20 @@ export function GeneralSettingsSection({
           <ApplicationLinkApprovalsSettings />
         </div>
       </SettingsSection>
-      <SettingsSection title="Terminals">
+      <SettingsSection title={t`Terminals`}>
         <SettingsWithControl
-          label="Copy on select"
-          description="Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently."
+          label={t`Copy on select`}
+          description={t`Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently.`}
         >
           <Switch
             checked={terminalCopyOnSelect}
             disabled={generalSettingsDisabled}
             onCheckedChange={onTerminalCopyOnSelectChange}
-            aria-label="Copy on select"
+            aria-label={t`Copy on select`}
           />
         </SettingsWithControl>
       </SettingsSection>
-      <SettingsSection title="Git">
+      <SettingsSection title={t`Git`}>
         <div className="space-y-5">
           <ManagedBranchPrefixSetting
             value={managedBranchPrefix}
@@ -403,12 +438,13 @@ export function PrivacySettingsSection({
   telemetryEnabled,
   onTelemetryEnabledChange,
 }: PrivacySettingsSectionProps) {
+  const { t } = useLingui();
   return (
-    <SettingsSection title="Privacy & diagnostics">
+    <SettingsSection title={t`Privacy & diagnostics`}>
       <div className="space-y-5">
         <SettingsWithControl
           label={STREAMER_MODE_SETTING_LABEL}
-          description="Hide the custom models from config.json in every model picker, so a screen share does not show them."
+          description={t`Hide the custom models from config.json in every model picker, so a screen share does not show them.`}
         >
           <Switch
             checked={streamerMode}
@@ -419,20 +455,20 @@ export function PrivacySettingsSection({
         </SettingsWithControl>
 
         <SettingsWithControl
-          label="Share anonymous usage data"
-          description="Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server."
+          label={t`Share anonymous usage data`}
+          description={t`Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server.`}
         >
           <Switch
             checked={telemetryEnabled}
             disabled={disabled}
             onCheckedChange={onTelemetryEnabledChange}
-            aria-label="Share anonymous usage data"
+            aria-label={t`Share anonymous usage data`}
           />
         </SettingsWithControl>
 
         <SettingsWithControl
           label={DIAGNOSTIC_EVENTS_SETTING_LABEL}
-          description="Show provider environment resolution and unhandled provider events for troubleshooting."
+          description={t`Show provider environment resolution and unhandled provider events for troubleshooting.`}
         >
           <Switch
             checked={enabled}
@@ -462,6 +498,10 @@ export function GeneralSettings() {
   return (
     <>
       <GeneralSettingsSection
+        language={generalSettings.language}
+        onLanguageChange={(language) =>
+          updateGeneralSettingsMutation.mutate({ language })
+        }
         confirmDesktopQuit={generalSettings.confirmDesktopQuit}
         desktopQuitConfirmationAvailable={desktopQuitConfirmationAvailable}
         onConfirmDesktopQuitChange={(enabled) =>

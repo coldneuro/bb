@@ -12,6 +12,9 @@ import {
   sessionOptionsTriggerLabel,
 } from "./SessionOptionsMenu";
 import { expectNonmodalPicker } from "@/test/nonmodal-picker";
+import { i18n } from "@/i18n/i18n";
+
+const translate = i18n._.bind(i18n);
 
 const mode: ThreadTimelineSessionOption = {
   type: "select",
@@ -106,27 +109,31 @@ describe("session option menu sections", () => {
   it("shows the local choice first, then the server's pending value, then the agent's value", () => {
     const pendingMode = { ...mode, pendingValue: "plan" };
     expect(
-      buildSessionOptionMenuSections([mode], {}).map((section) => [
+      buildSessionOptionMenuSections([mode], {}, translate).map((section) => [
         section.selectedLabel,
         section.appliesOnNextTurn,
       ]),
     ).toEqual([["Agent", false]]);
     expect(
-      buildSessionOptionMenuSections([pendingMode], {}).map((section) => [
-        section.selectedLabel,
-        section.appliesOnNextTurn,
-      ]),
-    ).toEqual([["Plan", true]]);
-    expect(
-      buildSessionOptionMenuSections([pendingMode], { mode: "agent" }).map(
+      buildSessionOptionMenuSections([pendingMode], {}, translate).map(
         (section) => [section.selectedLabel, section.appliesOnNextTurn],
       ),
+    ).toEqual([["Plan", true]]);
+    expect(
+      buildSessionOptionMenuSections(
+        [pendingMode],
+        { mode: "agent" },
+        translate,
+      ).map((section) => [section.selectedLabel, section.appliesOnNextTurn]),
     ).toEqual([["Agent", false]]);
   });
 
   it("names the trigger after the agent's mode, a lone option, or nothing in particular", () => {
     const label = (options: ThreadTimelineSessionOption[]) =>
-      sessionOptionsTriggerLabel(buildSessionOptionMenuSections(options, {}));
+      sessionOptionsTriggerLabel(
+        buildSessionOptionMenuSections(options, {}, translate),
+        translate,
+      );
     expect(label([web, mode])).toBe("Agent");
     expect(label([web])).toBe("Web search: Off");
     expect(label([web, { ...web, id: "brave", label: "Brave" }])).toBe(

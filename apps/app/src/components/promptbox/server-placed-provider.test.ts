@@ -1,3 +1,4 @@
+import { i18n } from "@/i18n/i18n";
 import { describe, expect, it } from "vitest";
 import {
   resolveNewThreadBlocker,
@@ -5,6 +6,7 @@ import {
 } from "./NewThreadComposer";
 
 const ready = {
+  translate: i18n._.bind(i18n),
   environmentProviderInputsBlocker: null,
   environmentSetupRequiredReason: null,
   isCopyingAttachments: false,

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { AppPanelTabsPublisher } from "@/lib/app-panel-tabs";
 import {
   useCallback,
@@ -895,7 +896,8 @@ export function PluginPanelRightPanelHost({
     ],
   );
 
-  const toggleLabel = isOpen ? "Hide right panel" : "Show right panel";
+  const { t } = useLingui();
+  const toggleLabel = isOpen ? t`Hide right panel` : t`Show right panel`;
   const toggleIconName = RIGHT_PANEL_TOGGLE_ICON_NAME;
   const page = (
     <div

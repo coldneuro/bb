@@ -1,5 +1,7 @@
 import { formatClockTime, formatMonthDay } from "@bb/shared-ui/lib/date-format";
 
+import { t } from "@lingui/core/macro";
+import { i18n } from "@/i18n/i18n";
 interface FormatRelativeTimeArgs {
   timestamp: number;
   now: number;
@@ -16,23 +18,23 @@ export function formatRelativeTime({
 }: FormatRelativeTimeArgs): string {
   const diffMs = now - timestamp;
   if (diffMs < MINUTE_MS) {
-    return "just now";
+    return t(i18n)`just now`;
   }
   if (diffMs < HOUR_MS) {
-    return `${Math.floor(diffMs / MINUTE_MS)}m ago`;
+    return t(i18n)`${Math.floor(diffMs / MINUTE_MS)}m ago`;
   }
   if (diffMs < DAY_MS) {
-    return `${Math.floor(diffMs / HOUR_MS)}h ago`;
+    return t(i18n)`${Math.floor(diffMs / HOUR_MS)}h ago`;
   }
   const days = Math.floor(diffMs / DAY_MS);
   if (days === 1) {
-    return "Yesterday";
+    return t(i18n)`Yesterday`;
   }
   if (diffMs < WEEK_MS) {
-    return `${days}d ago`;
+    return t(i18n)`${days}d ago`;
   }
   if (diffMs < 5 * WEEK_MS) {
-    return `${Math.floor(diffMs / WEEK_MS)}w ago`;
+    return t(i18n)`${Math.floor(diffMs / WEEK_MS)}w ago`;
   }
   return formatMonthDay(new Date(timestamp));
 }
@@ -59,7 +61,7 @@ export function formatScheduledTime({
     return clock;
   }
   if (daysAhead === 1) {
-    return `Tomorrow ${clock}`;
+    return t(i18n)`Tomorrow ${clock}`;
   }
   const date = formatMonthDay(target);
   return `${date} ${clock}`;

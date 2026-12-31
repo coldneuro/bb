@@ -1,3 +1,4 @@
+import { useTranslate } from "../language.js";
 import {
   ThreadListVisibility,
   ThreadListMore,
@@ -533,6 +534,7 @@ function ProjectModeSections({
   threads,
   threadsSection,
 }: ProjectModeSectionsProps) {
+  const t = useTranslate();
   const groupThreadsByEnvironment = useAtomValue(
     sidebarGroupThreadsByEnvironmentAtom,
   );
@@ -765,7 +767,7 @@ function ProjectModeSections({
       groups={visibilityGroups}
       order={persistedOrder}
       onOrderChange={onOrderChange}
-      label="Projects"
+      label={t("Projects")}
       selectedThreadId={selectedThreadId}
     >
       <ReorderableSidebarSectionOrderList order={order} threadDnd={threadDnd}>
@@ -1303,6 +1305,7 @@ function ProjectListComponent({
   activeThreadId,
   onProjectSelect,
 }: ProjectListProps) {
+  const t = useTranslate();
   const threadCalls = useService(Threads);
   const threadSections = useService(ThreadSections);
   const composer = useService(Composer);
@@ -1665,14 +1668,14 @@ function ProjectListComponent({
   );
   const pinnedSection: BuiltInSidebarSectionOptions = {
     collapsedThreads: pinnedSectionThreads,
-    label: "Pinned",
+    label: t("Pinned"),
     content: pinnedSectionContent,
-    actions: renderSectionDisplayOptions("pinned", "Pinned"),
+    actions: renderSectionDisplayOptions("pinned", t("Pinned")),
     actionsOpen: isSectionDisplayOptionsOpen("pinned"),
   };
   const threadsSection = {
-    label: "Threads",
-    actions: renderSectionDisplayOptions("threads", "Threads"),
+    label: t("Threads"),
+    actions: renderSectionDisplayOptions("threads", t("Threads")),
     actionsOpen: isSectionDisplayOptionsOpen("threads"),
   } satisfies Omit<BuiltInSidebarSectionOptions, "content">;
   const sectionCreateDialog = (
@@ -1691,9 +1694,9 @@ function ProjectListComponent({
     >
       {sectionDeleteDialog.target ? (
         <ConfirmDeleteDialogContent
-          title="Remove section?"
-          description="Threads in this section will move back to Threads."
-          confirmLabel="Remove section"
+          title={t("Remove section?")}
+          description={t("Threads in this section will move back to Threads.")}
+          confirmLabel={t("Remove section")}
           pending={isDeleteThreadSectionPending}
           onConfirm={handleConfirmRemoveThreadSection}
           onCancel={sectionDeleteDialog.onClose}
@@ -1816,13 +1819,13 @@ function ProjectListComponent({
             size="sm"
             disabled={page.isFetchingNextPage}
             onClick={() => void page.fetchNextPage()}
-            aria-label="Load more threads"
+            aria-label={t("Load more threads")}
           >
             {page.isFetchingNextPage
-              ? "Loading…"
+              ? t("Loading…")
               : page.isFetchNextPageError
-                ? "Retry loading"
-                : "Load more threads"}
+                ? t("Retry loading")
+                : t("Load more threads")}
           </Button>
         )}
         {archived !== null && (
@@ -1830,8 +1833,8 @@ function ProjectListComponent({
             {status === "ready" && archived.status !== "ready" && (
               <div role="status">
                 {archived.status === "error"
-                  ? "Archived threads unavailable"
-                  : "Loading archived threads…"}
+                  ? t("Archived threads unavailable")
+                  : t("Loading archived threads…")}
               </div>
             )}
             {archived.hasNextPage && (
@@ -1840,13 +1843,13 @@ function ProjectListComponent({
                 size="sm"
                 disabled={archived.isFetchingNextPage}
                 onClick={() => void archived.fetchNextPage()}
-                aria-label="Load more archived threads"
+                aria-label={t("Load more archived threads")}
               >
                 {archived.isFetchingNextPage
-                  ? "Loading…"
+                  ? t("Loading…")
                   : archived.isFetchNextPageError
-                    ? "Retry loading"
-                    : "Show more"}
+                    ? t("Retry loading")
+                    : t("Show more")}
               </Button>
             )}
           </>

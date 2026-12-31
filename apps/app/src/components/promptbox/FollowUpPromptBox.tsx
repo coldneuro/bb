@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { flushSync } from "react-dom";
 import { Icon, type IconName } from "@bb/shared-ui/icon";
 import { Button } from "@bb/shared-ui/button";
@@ -281,6 +282,7 @@ function FollowUpPromptBoxWithComposer({
   showScrollToBottomButton = true,
   pendingInteraction = null,
 }: FollowUpPromptBoxWithComposerProps) {
+  const { t } = useLingui();
   const submitMode = composer.submitMode;
   const hasPendingInteraction =
     pendingInteraction !== null && pendingInteraction !== undefined;
@@ -659,8 +661,9 @@ function FollowUpPromptBoxWithComposer({
     steerOnPrimarySubmit &&
     (composer.threadRuntimeDisplayStatus === "provisioning" ||
       composer.threadRuntimeDisplayStatus === "starting");
-  const modifierSubmitHint = (action: "queue" | "steer"): string =>
-    onModifierSubmit ? `, ${modifierSubmitShortcutLabel()} to ${action}` : "";
+  const modifierShortcut = onModifierSubmit
+    ? modifierSubmitShortcutLabel()
+    : null;
   const executionControlsDisabled =
     (executionReadOnly ?? false) || hasPendingInteraction;
   const executionControls = useMemo(
@@ -792,35 +795,41 @@ function FollowUpPromptBoxWithComposer({
             composer.isFollowUpSubmitting ||
             (steerOnPrimarySubmit && !composer.canModifierSubmit),
           disabledReason: composer.isFollowUpSubmitting
-            ? "Submitting..."
+            ? t`Submitting...`
             : isLoadingExecutionOptions
-              ? "Loading models..."
+              ? t`Loading models...`
               : isUnavailable
-                ? "Unavailable"
+                ? t`Unavailable`
                 : undefined,
           onModifierSubmit,
           queuesDraft: submitMode.kind === "queue",
           swapSubmitActions: steerOnPrimarySubmit,
           showModifierSubmitAction: submitMode.kind === "queue",
           title: composer.isFollowUpSubmitting
-            ? "Submitting..."
+            ? t`Submitting...`
             : canSubmit && compactBeforeSend?.compactFirst
-              ? `Compact ${formatCompactTokenCount(compactBeforeSend.tokens)} tokens, then send (Enter)`
+              ? t`Compact ${formatCompactTokenCount(compactBeforeSend.tokens)} tokens, then send (Enter)`
               : canSubmit && composer.submitTitle !== undefined
                 ? composer.submitTitle
                 : isStopping
-                  ? "Queue for after the stop (Enter)"
+                  ? t`Queue for after the stop (Enter)`
                   : canQueueFollowUp
                     ? steerOnPrimarySubmit
                       ? isSteeringWhenReady
-                        ? `Steer when ready (Enter)${modifierSubmitHint("queue")}`
-                        : `Steer current run (Enter)${modifierSubmitHint("queue")}`
-                      : `Queue follow-up (Enter)${modifierSubmitHint("steer")}`
+                        ? modifierShortcut === null
+                          ? t`Steer when ready (Enter)`
+                          : t`Steer when ready (Enter), ${modifierShortcut} to queue`
+                        : modifierShortcut === null
+                          ? t`Steer current run (Enter)`
+                          : t`Steer current run (Enter), ${modifierShortcut} to queue`
+                      : modifierShortcut === null
+                        ? t`Queue follow-up (Enter)`
+                        : t`Queue follow-up (Enter), ${modifierShortcut} to steer`
                     : isLoadingExecutionOptions
-                      ? "Loading models..."
+                      ? t`Loading models...`
                       : isUnavailable
-                        ? "Unavailable"
-                        : "Submit (Enter)",
+                        ? t`Unavailable`
+                        : t`Submit (Enter)`,
           isRunning: canStopRuntime || isStopping,
         }}
         typeahead={typeahead}
@@ -845,7 +854,7 @@ function FollowUpPromptBoxWithComposer({
                 className="size-3.5 shrink-0"
                 aria-hidden
               />
-              <span>Handoff to new thread</span>
+              <span>{t`Handoff to new thread`}</span>
               <Button
                 type="button"
                 size="icon"
@@ -856,7 +865,7 @@ function FollowUpPromptBoxWithComposer({
                 )}
                 onClick={execution.handoff.onExit}
                 disabled={executionControlsDisabled}
-                aria-label="Exit handoff"
+                aria-label={t`Exit handoff`}
               >
                 <Icon name="X" className="size-3" aria-hidden />
               </Button>

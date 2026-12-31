@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import {
   ConfirmDeleteDialog,
   ConfirmDeleteDialogContent,
@@ -45,11 +46,12 @@ export function ProjectDeleteDialogContent({
   pending,
   onDelete,
 }: ProjectDeleteDialogContentProps) {
+  const { t } = useLingui();
   return (
     <ConfirmDeleteDialogContent
-      title="Remove project?"
-      description={`Remove "${target.name}" and all of its threads? This cannot be undone.`}
-      confirmLabel="Remove project"
+      title={t`Remove project?`}
+      description={t`Remove "${target.name}" and all of its threads? This cannot be undone.`}
+      confirmLabel={t`Remove project`}
       pending={pending}
       onConfirm={() => onDelete(target.id)}
     />

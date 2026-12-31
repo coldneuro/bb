@@ -1,3 +1,4 @@
+import { useTranslate } from "../language.js";
 import {
   ThreadCreationPlacementScope,
   useThreadCreationPlacement,
@@ -671,11 +672,12 @@ function EnvironmentThreadGroupHeaderActions({
   onOpenChange,
   onCloseAutoFocus,
 }: EnvironmentThreadGroupHeaderActionsProps) {
+  const t = useTranslate();
   return (
     <SidebarRowControls
       primaryAction={
         <SidebarControlButton
-          label="New thread in environment"
+          label={t("New thread in environment")}
           icon="MessageSquarePlus"
           onClick={(event) => onCreateNewThread(event.metaKey || event.ctrlKey)}
         />
@@ -687,7 +689,7 @@ function EnvironmentThreadGroupHeaderActions({
             type="button"
             variant="ghost"
             size="icon"
-            aria-label="Environment actions"
+            aria-label={t("Environment actions")}
             data-sidebar-rename-anchor=""
             className={SIDEBAR_CONTROL_BUTTON_CLASS}
           >
@@ -701,7 +703,7 @@ function EnvironmentThreadGroupHeaderActions({
           side="right"
           align="start"
           sideOffset={8}
-          mobileTitle="Environment actions"
+          mobileTitle={t("Environment actions")}
           onCloseAutoFocus={onCloseAutoFocus}
         >
           <DropdownMenuItem
@@ -710,7 +712,7 @@ function EnvironmentThreadGroupHeaderActions({
             }}
           >
             <Icon name="Edit" aria-hidden="true" />
-            Rename
+            {t("Rename")}
           </DropdownMenuItem>
           <DropdownMenuItem
             disabled={archiveThreadsPending}
@@ -723,7 +725,7 @@ function EnvironmentThreadGroupHeaderActions({
             }}
           >
             <Icon name="Archive" aria-hidden="true" />
-            Archive
+            {t("Archive")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -1917,6 +1919,7 @@ export const ProjectThreadTree = memo(function ProjectThreadTree({
   onToggleThreadCollapsed,
   onToggleEnvironmentCollapsed,
 }: ProjectThreadTreeProps) {
+  const t = useTranslate();
   const projectThreads =
     threadListState.status === "ready"
       ? threadListState.threads
@@ -1950,8 +1953,8 @@ export const ProjectThreadTree = memo(function ProjectThreadTree({
       <ThreadListEmptyState
         message={
           threadListState.status === "unavailable"
-            ? "Threads unavailable"
-            : undefined
+            ? t("Threads unavailable")
+            : t("No threads")
         }
         className={PROJECT_THREAD_TREE_EMPTY_STATE_CLASS}
       />
@@ -1998,6 +2001,7 @@ export const ChronologicalSectionThreadSections = memo(
     pinnedThreads,
     onReorderPinnedThread,
   }: ChronologicalSectionThreadSectionsProps) {
+    const t = useTranslate();
     const threads =
       threadListState.status === "ready"
         ? threadListState.threads
@@ -2073,8 +2077,8 @@ export const ChronologicalSectionThreadSections = memo(
       <ThreadListEmptyState
         message={
           threadListState.status === "unavailable"
-            ? "Threads unavailable"
-            : undefined
+            ? t("Threads unavailable")
+            : t("No threads")
         }
         className={PROJECT_THREAD_TREE_EMPTY_STATE_CLASS}
       />

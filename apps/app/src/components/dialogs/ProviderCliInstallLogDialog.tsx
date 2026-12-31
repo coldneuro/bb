@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import {
   Dialog,
@@ -59,6 +60,7 @@ export function ProviderCliInstallLogDialog({
 export function ProviderCliInstallLogDialogContent({
   state,
 }: ProviderCliInstallLogDialogContentProps) {
+  const { t } = useLingui();
   return (
     <>
       <DialogHeader>
@@ -69,7 +71,7 @@ export function ProviderCliInstallLogDialogContent({
       <div className="relative overflow-hidden rounded-md border bg-background">
         <CopyButton
           text={state.log}
-          label="Copy setup log"
+          label={t`Copy setup log`}
           successMessage={`${state.displayName} setup log copied`}
           className="absolute right-2 top-2 z-10 opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100"
           iconClassName="size-3"

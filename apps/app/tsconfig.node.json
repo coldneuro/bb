@@ -22,6 +22,7 @@
     "vite-react-compiler.ts",
     "react-compiler-cache-prune.ts",
     "vite-plugin-zod-runtime.ts",
-    "vite-test-lazy-imports.ts"
+    "vite-test-lazy-imports.ts",
+    "vite-lingui-macro.ts"
   ]
 }

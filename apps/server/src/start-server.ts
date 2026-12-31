@@ -30,6 +30,7 @@ import {
   setAutoAppUpdate,
   setSkippedAppUpdate,
   listRunningThreads,
+  saveInitialLanguage,
   setAppSettings,
   startWalCheckpointer,
 } from "@bb/db";
@@ -186,6 +187,9 @@ export async function runServer(serverConfig: ServerConfig): Promise<void> {
       db,
       logger,
     });
+  }
+  if (serverConfig.BB_DEFAULT_LANGUAGE !== undefined) {
+    saveInitialLanguage(db, serverConfig.BB_DEFAULT_LANGUAGE);
   }
   if (serverConfig.BB_SKIP_ONBOARDING) {
     const settings = getAppSettings(db);

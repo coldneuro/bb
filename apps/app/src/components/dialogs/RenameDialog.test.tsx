@@ -12,7 +12,6 @@ function RenameDialogHarness({ open }: { open: boolean }) {
       <RenameDialog open={open} onOpenChange={vi.fn()}>
         {(inputRef) => (
           <RenameDialogContent
-            entityLabel="thread"
             initialName="Current title"
             pending={false}
             autoCapitalize="sentences"
@@ -35,7 +34,7 @@ it("restores focus after a programmatically opened rename dialog closes", async 
   view.rerender(<RenameDialogHarness open />);
   await waitFor(() =>
     expect(document.activeElement).toBe(
-      screen.getByRole("textbox", { name: "Thread name" }),
+      screen.getByRole("textbox", { name: "Project name" }),
     ),
   );
 

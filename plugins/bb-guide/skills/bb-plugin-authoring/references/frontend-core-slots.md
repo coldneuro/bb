@@ -62,12 +62,16 @@ Slot props contracts (versioned, additive-only):
 
 - `homepageSection` → `{ projectId: string | null }` (project in view on
   the compose surface). Registration: `{ id, title, component }`.
-- `settingsSection` → `{}` (deliberately no props in V1). Rendered on the
+- `settingsSection` → `{ experimental_language?: string }`. Rendered on the
   plugin detail page below the host-rendered declarative settings
   form for running, needs-configuration, and degraded plugins. Registration:
   `{ id, title?, description?, component }`; `title` is an optional host-rendered
   section heading and `description` is optional supporting copy rendered with
-  that heading; put your heading there instead of your own `h3`. Build the
+  that heading; put your heading there instead of your own `h3`. Optionally
+  provide `experimental_localizedText` keyed by language with translated
+  `title` and `description`; missing translations fall back to the registration's
+  default text. The component receives the current language as
+  `experimental_language` when the host supports it. Build the
   body from `npx shadcn add @bb/settings-section`, the primitives bb's own
   settings pages use: `SettingsList` is the settings card (optional
   `title`/`description` sub-heading); each `SettingsListItem` takes `title`,

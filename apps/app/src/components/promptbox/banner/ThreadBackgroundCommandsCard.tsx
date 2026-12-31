@@ -1,3 +1,7 @@
+import type { MessageDescriptor } from "@lingui/core";
+import { msg, plural } from "@lingui/core/macro";
+import type { Translate } from "@/i18n/translate";
+import { useLingui } from "@lingui/react/macro";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
   isBackgroundAgentTaskType,
@@ -48,34 +52,48 @@ type BackgroundActivityKind = "agent" | "command" | "script";
 
 interface BackgroundActivityDisplay {
   icon: "Code" | "Terminal" | "UserRoundPlus";
-  label: string;
-  runningPrefix: string;
+  label: MessageDescriptor;
+  runningPrefix: MessageDescriptor;
 }
 
 const BACKGROUND_ACTIVITY_DISPLAY: Record<
   BackgroundActivityKind,
-  BackgroundActivityDisplay & { groupLabel: string; noun: string }
+  BackgroundActivityDisplay & {
+    groupLabel: MessageDescriptor;
+    collapseLabel: MessageDescriptor;
+    runningCount: (count: number) => MessageDescriptor;
+    stopLabel: (description: string) => MessageDescriptor;
+  }
 > = {
   agent: {
     icon: "UserRoundPlus",
-    label: "Background agent",
-    runningPrefix: "Running background agent:",
-    groupLabel: "Background agents",
-    noun: "background agent",
+    label: msg`Background agent`,
+    runningPrefix: msg`Running background agent:`,
+    groupLabel: msg`Background agents`,
+    collapseLabel: msg`Collapse background agents`,
+    runningCount: (count) =>
+      msg`${plural(count, { one: "Running # background agent", other: "Running # background agents" })}`,
+    stopLabel: (description) => msg`Stop background agent: ${description}`,
   },
   command: {
     icon: "Terminal",
-    label: "Background command",
-    runningPrefix: "Running background command:",
-    groupLabel: "Background commands",
-    noun: "background command",
+    label: msg`Background command`,
+    runningPrefix: msg`Running background command:`,
+    groupLabel: msg`Background commands`,
+    collapseLabel: msg`Collapse background commands`,
+    runningCount: (count) =>
+      msg`${plural(count, { one: "Running # background command", other: "Running # background commands" })}`,
+    stopLabel: (description) => msg`Stop background command: ${description}`,
   },
   script: {
     icon: "Code",
-    label: "Background script",
-    runningPrefix: "Running background script:",
-    groupLabel: "Background scripts",
-    noun: "background script",
+    label: msg`Background script`,
+    runningPrefix: msg`Running background script:`,
+    groupLabel: msg`Background scripts`,
+    collapseLabel: msg`Collapse background scripts`,
+    runningCount: (count) =>
+      msg`${plural(count, { one: "Running # background script", other: "Running # background scripts" })}`,
+    stopLabel: (description) => msg`Stop background script: ${description}`,
   },
 };
 
@@ -104,14 +122,16 @@ function sharedBackgroundActivityKind(
 
 function backgroundActivityGroupLabel(
   rows: readonly TimelineWorkflowWorkRow[],
+  translate: Translate,
 ): string {
   const kind = sharedBackgroundActivityKind(rows);
   return kind === null
-    ? "Background activity"
-    : BACKGROUND_ACTIVITY_DISPLAY[kind].groupLabel;
+    ? translate(msg`Background activity`)
+    : translate(BACKGROUND_ACTIVITY_DISPLAY[kind].groupLabel);
 }
 
 function BackgroundScriptDetails({ row }: { row: TimelineWorkflowWorkRow }) {
+  const { t } = useLingui();
   const script = row.script;
   const outputRef = useRef<HTMLPreElement>(null);
   const output = script?.outputTail ?? null;
@@ -131,11 +151,11 @@ function BackgroundScriptDetails({ row }: { row: TimelineWorkflowWorkRow }) {
   return (
     <div
       className="ml-5 flex min-w-0 flex-col gap-0.5 pb-1 pr-3 text-xs text-muted-foreground"
-      aria-label={`What ${row.description} is doing`}
+      aria-label={t`What ${row.description} is doing`}
     >
       {script.currentCall === null ? null : (
         <div className="flex min-w-0 items-baseline gap-1.5">
-          <span className="shrink-0 text-subtle-foreground">Waiting for</span>
+          <span className="shrink-0 text-subtle-foreground">{t`Waiting for`}</span>
           <span
             className="min-w-0 truncate font-mono text-2xs"
             title={script.currentCall}
@@ -146,7 +166,7 @@ function BackgroundScriptDetails({ row }: { row: TimelineWorkflowWorkRow }) {
       )}
       {script.lastNotice === null ? null : (
         <div className="flex min-w-0 items-baseline gap-1.5">
-          <span className="shrink-0 text-subtle-foreground">Said</span>
+          <span className="shrink-0 text-subtle-foreground">{t`Said`}</span>
           <span className="min-w-0 line-clamp-2 break-words">
             {script.lastNotice}
           </span>
@@ -156,13 +176,13 @@ function BackgroundScriptDetails({ row }: { row: TimelineWorkflowWorkRow }) {
         <pre
           ref={outputRef}
           className="max-h-24 min-w-0 overflow-auto whitespace-pre-wrap break-all rounded-sm bg-muted/40 px-2 py-1 font-mono text-2xs leading-snug text-muted-foreground"
-          aria-label={`Output of ${row.description}`}
+          aria-label={t`Output of ${row.description}`}
         >
           {output}
         </pre>
       )}
       {quiet ? (
-        <span className="text-subtle-foreground">Nothing printed yet</span>
+        <span className="text-subtle-foreground">{t`Nothing printed yet`}</span>
       ) : null}
     </div>
   );
@@ -174,25 +194,30 @@ function backgroundActivityModel(row: TimelineWorkflowWorkRow): string | null {
 
 function backgroundActivityAriaLabel(
   row: TimelineWorkflowWorkRow,
-  label = backgroundActivityDisplay(row).label,
+  translate: Translate,
 ): string {
+  const label = translate(backgroundActivityDisplay(row).label);
   const model = backgroundActivityModel(row);
   return model
-    ? `${label}: ${row.description} · Model ${model}`
+    ? translate(msg`${label}: ${row.description} · Model ${model}`)
     : `${label}: ${row.description}`;
 }
 
 function compactBackgroundActivityLabel(
   rows: readonly TimelineWorkflowWorkRow[],
+  translate: Translate,
 ): string {
   const kind = sharedBackgroundActivityKind(rows);
   if (kind === null) {
-    return `Running ${rows.length} background activities`;
+    return translate(
+      msg`${plural(rows.length, { one: "Running # background activity", other: "Running # background activities" })}`,
+    );
   }
-  return `Running ${rows.length} ${BACKGROUND_ACTIVITY_DISPLAY[kind].noun}${rows.length === 1 ? "" : "s"}`;
+  return translate(BACKGROUND_ACTIVITY_DISPLAY[kind].runningCount(rows.length));
 }
 
 function BackgroundActivitySummary({ row }: { row: TimelineWorkflowWorkRow }) {
+  const { t } = useLingui();
   const display = backgroundActivityDisplay(row);
   const model = backgroundActivityModel(row);
   return (
@@ -203,7 +228,7 @@ function BackgroundActivitySummary({ row }: { row: TimelineWorkflowWorkRow }) {
           activityMetaClass("active"),
         )}
       >
-        {display.runningPrefix}
+        {t(display.runningPrefix)}
       </span>
       <ActivityRowText
         state="active"
@@ -218,7 +243,7 @@ function BackgroundActivitySummary({ row }: { row: TimelineWorkflowWorkRow }) {
             "shrink-0 whitespace-nowrap font-mono text-2xs",
             activityMetaClass("active"),
           )}
-          title={`Model: ${model}`}
+          title={t`Model: ${model}`}
         >
           {model}
         </span>
@@ -234,15 +259,17 @@ function StopBackgroundActivityButton({
   row: TimelineWorkflowWorkRow;
   onStop: (row: TimelineWorkflowWorkRow) => void;
 }) {
-  const label = backgroundActivityDisplay(row).label.toLowerCase();
+  const { t } = useLingui();
+  const stopLabel =
+    BACKGROUND_ACTIVITY_DISPLAY[backgroundActivityKind(row)].stopLabel;
   return (
     <button
       type="button"
       className="relative cursor-pointer rounded-sm text-muted-foreground underline decoration-transparent underline-offset-2 transition-colors after:absolute after:-inset-x-1.5 after:-inset-y-2 after:content-[''] hover:text-destructive-text hover:decoration-current focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-      aria-label={`Stop ${label}: ${row.description}`}
+      aria-label={t(stopLabel(row.description))}
       onClick={() => onStop(row)}
     >
-      Stop
+      {t`Stop`}
     </button>
   );
 }
@@ -308,6 +335,7 @@ function BackgroundCommandsCard({
   onToggle,
   onStop,
 }: ThreadBackgroundCommandsCardProps & { newest: TimelineWorkflowWorkRow }) {
+  const { t } = useLingui();
   const isCompactViewport = useIsCompactViewport();
   const cardRef = useRef<HTMLElement>(null);
   const [isCompactCard, setIsCompactCard] = useState<boolean | null>(null);
@@ -331,10 +359,11 @@ function BackgroundCommandsCard({
     (row) => backgroundActivityKind(row) === "script",
   );
   const canExpand = commands.length > 1 || isCompact || hasScript;
-  const summaryLabel = compactBackgroundActivityLabel(commands);
+  const summaryLabel = compactBackgroundActivityLabel(commands, t);
   const showNewestInSummary = !isCompact && !isExpanded;
   const newestDisplay = backgroundActivityDisplay(newest);
-  const groupLabel = backgroundActivityGroupLabel(commands);
+  const groupLabel = backgroundActivityGroupLabel(commands, t);
+  const sharedKind = sharedBackgroundActivityKind(commands);
   const showNewestTrailing = showNewestInSummary && commands.length === 1;
 
   return (
@@ -413,7 +442,7 @@ function BackgroundCommandsCard({
         {canExpand ? null : (
           <div
             className="flex min-h-8 w-full min-w-0 cursor-default items-center gap-1.5 rounded-none px-3 py-1.5 text-xs text-foreground"
-            aria-label={backgroundActivityAriaLabel(newest)}
+            aria-label={backgroundActivityAriaLabel(newest, t)}
           >
             <ActivityRowIcon
               state="active"
@@ -431,7 +460,11 @@ function BackgroundCommandsCard({
           labelledBy={TOGGLE_ID}
           isExpanded={isExpanded}
           collapsedBorder="none"
-          collapseLabel={`Collapse ${groupLabel.toLowerCase()}`}
+          collapseLabel={
+            sharedKind === null
+              ? t`Collapse background activity`
+              : t(BACKGROUND_ACTIVITY_DISPLAY[sharedKind].collapseLabel)
+          }
           collapseRef={collapseRef}
           onCollapse={onCollapseClick}
         >
@@ -466,7 +499,7 @@ function BackgroundCommandsCard({
                     {model ? (
                       <span
                         className="shrink-0 whitespace-nowrap font-mono text-2xs text-subtle-foreground"
-                        title={`Model: ${model}`}
+                        title={t`Model: ${model}`}
                       >
                         {model}
                       </span>

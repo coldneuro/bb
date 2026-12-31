@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import type {
   ThreadTimelinePendingTodoItem,
   ThreadTimelinePendingTodoItemStatus,
@@ -148,6 +149,7 @@ export function ThreadTodoCard({
   isExpanded,
   onToggle,
 }: ThreadTodoCardProps) {
+  const { t } = useLingui();
   const { triggerRef, collapseRef, onTriggerClick, onCollapseClick } =
     useDisclosureFocusHandoff(isExpanded, onToggle);
   const items = pendingTodos?.items ?? [];
@@ -157,7 +159,7 @@ export function ThreadTodoCard({
   const summary = getTodoSummary(items);
   return (
     <PromptStackCard
-      ariaLabel="To-do list"
+      ariaLabel={t`To-do list`}
       className="overflow-hidden"
       style={{ minHeight: PROMPT_STACK_CARD_ROW_HEIGHT }}
     >
@@ -167,7 +169,7 @@ export function ThreadTodoCard({
           id={TOGGLE_ID}
           aria-expanded={isExpanded}
           aria-controls={BODY_ID}
-          aria-label={`To-do list: ${summary.aria}`}
+          aria-label={t`To-do list: ${summary.aria}`}
           ref={triggerRef}
           onClick={onTriggerClick}
           className={cn(

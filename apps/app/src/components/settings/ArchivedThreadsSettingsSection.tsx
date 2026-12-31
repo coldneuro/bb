@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import type { ThreadListEntry } from "@bb/domain";
@@ -32,7 +33,7 @@ import {
   ThreadTitle,
   useResolveThreadTitle,
 } from "@/components/thread/ThreadTitleMentions";
-import { CHILD_THREAD_NOUN } from "@/lib/child-thread-copy";
+import { childThreadLabel } from "@/lib/child-thread-copy";
 
 const ALL_PROJECTS = "all";
 const ARCHIVED_THREAD_SEARCH_LIMIT = 50;
@@ -109,6 +110,7 @@ function filterArchivedThreadsBySearch(
 }
 
 export function ArchivedThreadsSettingsSection() {
+  const { t } = useLingui();
   const [search, setSearch] = useState("");
   const [kind, setKind] = useState<ArchivedThreadsKindFilter>("all");
   const [projectId, setProjectId] = useState(ALL_PROJECTS);
@@ -264,7 +266,7 @@ export function ArchivedThreadsSettingsSection() {
                                 className="size-3"
                                 aria-hidden
                               />
-                              {CHILD_THREAD_NOUN}
+                              {childThreadLabel(t)}
                             </span>
                           </Pill>
                         ) : null}

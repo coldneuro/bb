@@ -1,3 +1,4 @@
+import { translateMessage } from "../language.js";
 import { useMemo } from "react";
 import { useAtomValue } from "jotai";
 import { toast } from "sonner";
@@ -112,17 +113,21 @@ type MoveData = ReturnType<typeof useMoveData>;
 export const moveThreadAction = {
   id: "move",
   title: "Move to section",
+  experimental_localizedTitle: (language: string) =>
+    translateMessage("Move to section", language),
   icon: "SectionMove",
   group: THREAD_ACTION_GROUPS.organize,
   order: 50,
   useData: useMoveData,
   item: ({
     thread,
+    experimental_language = "en",
     data: { destinations, unpin, move },
   }: Pick<
     ThreadActionItemInput<MoveData>,
-    "thread" | "data"
+    "thread" | "data" | "experimental_language"
   >): ThreadAction | null => {
+    const t = (label: string) => translateMessage(label, experimental_language);
     if (
       destinations === null ||
       thread.parentThreadId !== null ||
@@ -137,12 +142,15 @@ export const moveThreadAction = {
       return null;
     }
     return {
-      label: "Move to section",
+      label: t("Move to section"),
       icon: "SectionMove",
       choices: {
         items: destinations.map((destination) => ({
           id: choiceId(destination.sectionId),
-          label: destination.label,
+          label:
+            destination.sectionId === null
+              ? t(destination.label)
+              : destination.label,
           selected: isCurrent(destination.sectionId),
           disabled: isCurrent(destination.sectionId),
         })),
@@ -177,11 +185,13 @@ export const moveThreadAction = {
   },
   bulkItem: ({
     threads,
+    experimental_language = "en",
     data: { destinations, unpin, move, roots: findRoots },
   }: Pick<
     ThreadActionBulkItemInput<MoveData>,
-    "threads" | "data"
+    "threads" | "data" | "experimental_language"
   >): ThreadAction | null => {
+    const t = (label: string) => translateMessage(label, experimental_language);
     if (destinations === null || destinations.length === 0) return null;
     const isCurrent = (sectionId: string | null) =>
       threads.every(
@@ -191,12 +201,15 @@ export const moveThreadAction = {
           thread.sectionId === sectionId,
       );
     return {
-      label: "Move to section",
+      label: t("Move to section"),
       icon: "SectionMove",
       choices: {
         items: destinations.map((destination) => ({
           id: choiceId(destination.sectionId),
-          label: destination.label,
+          label:
+            destination.sectionId === null
+              ? t(destination.label)
+              : destination.label,
           selected: isCurrent(destination.sectionId),
           disabled: isCurrent(destination.sectionId),
         })),
@@ -209,7 +222,7 @@ export const moveThreadAction = {
         const { sectionId } = destination;
         const roots = await findRoots(threads).catch(() => null);
         if (roots === null) {
-          toast.error("Failed to move threads.");
+          toast.error(t("Failed to move threads."));
           return;
         }
         const results = await Promise.allSettled(
@@ -226,7 +239,7 @@ export const moveThreadAction = {
           }),
         );
         if (results.some((result) => result.status === "rejected")) {
-          toast.error("Failed to move threads.");
+          toast.error(t("Failed to move threads."));
         }
       },
     };

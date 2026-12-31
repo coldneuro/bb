@@ -1,3 +1,4 @@
+import { say } from "./native-text.js";
 import type { StartupAction } from "./local-view.js";
 
 const ELECTRON_LOAD_ERROR_CODE = /\bERR_[A-Z_]+ \(-?\d+\)/u;
@@ -32,6 +33,14 @@ function describeServerUrl(serverUrl: string): string {
   return `the bb server at ${parsed.origin}`;
 }
 
+function describeServerUrlInRussian(serverUrl: string): string {
+  try {
+    return `Сервер bb по адресу ${new URL(serverUrl).origin}`;
+  } catch {
+    return "Сохранённый сервер bb";
+  }
+}
+
 function formatLoadFailure(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error);
   return ELECTRON_LOAD_ERROR_CODE.exec(message)?.[0] ?? "the page load failed";
@@ -56,14 +65,23 @@ export async function loadRemoteServerPage(
     );
     await args.loadStartupError({
       actions: [
-        { id: "retry", label: "Try again" },
-        { id: "choose-server", label: "Choose server…" },
+        { id: "retry", label: say("Try again", "Повторить") },
+        {
+          id: "choose-server",
+          label: say("Choose server…", "Выбрать сервер…"),
+        },
       ],
-      details:
+      details: say(
         `${label.charAt(0).toUpperCase()}${label.slice(1)} did not answer. ` +
-        "Check that the machine is awake and reachable.",
+          "Check that the machine is awake and reachable.",
+        `${describeServerUrlInRussian(args.serverUrl)} не отвечает. ` +
+          "Проверьте, что компьютер включён и доступен по сети.",
+      ),
       logs: "",
-      title: "Could not reach this bb server",
+      title: say(
+        "Could not reach this bb server",
+        "Не удалось подключиться к этому серверу bb",
+      ),
     });
     return false;
   }

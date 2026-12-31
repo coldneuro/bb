@@ -1,3 +1,4 @@
+import { i18n } from "@/i18n/i18n";
 import "../../../.ladle/composer-plugin";
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import type {
@@ -618,10 +619,13 @@ function Row({
   } | null>(null);
   const resolvedPlaceholder =
     promptPlaceholder ??
-    getFollowUpPromptPlaceholder(threadRuntimeDisplayStatus);
+    getFollowUpPromptPlaceholder(threadRuntimeDisplayStatus, i18n._.bind(i18n));
   const resolvedCompactPlaceholder =
     promptPlaceholder ??
-    getCompactFollowUpPromptPlaceholder(threadRuntimeDisplayStatus);
+    getCompactFollowUpPromptPlaceholder(
+      threadRuntimeDisplayStatus,
+      i18n._.bind(i18n),
+    );
   const dismissInlineEditor = useCallback(() => {
     setInlineEditingQueuedMessage(null);
   }, []);

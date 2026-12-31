@@ -1,3 +1,7 @@
+import type { MessageDescriptor } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+import type { Translate } from "@/i18n/translate";
+import { useLingui } from "@lingui/react/macro";
 import { nanoid } from "nanoid";
 import { MachineAccessControls } from "@/components/machines/MachineAccessSettings";
 import { useSystemConfig } from "@/hooks/queries/system-queries";
@@ -115,10 +119,17 @@ export function AddMachineContent({
   );
 }
 
-function serverMachineNotice(serverMachineName: string | null): string {
+function serverMachineNotice(
+  serverMachineName: string | null,
+  translate: Translate,
+): string {
   return serverMachineName === null
-    ? "The new machine will connect to your bb server. Keep the server machine on so the new machine can keep working."
-    : `The new machine will connect to the bb server on ${serverMachineName}. Keep that computer on so the new machine can keep working.`;
+    ? translate(
+        msg`The new machine will connect to your bb server. Keep the server machine on so the new machine can keep working.`,
+      )
+    : translate(
+        msg`The new machine will connect to the bb server on ${serverMachineName}. Keep that computer on so the new machine can keep working.`,
+      );
 }
 
 export type MachineAccessGateState =
@@ -133,12 +144,13 @@ export function MachineAccessGate({
   state: MachineAccessGateState;
   children: ReactNode;
 }) {
+  const { t } = useLingui();
   if (state.status === "checking") {
     return (
       <>
-        <DialogTitle className="sr-only">Add a machine</DialogTitle>
+        <DialogTitle className="sr-only">{t`Add a machine`}</DialogTitle>
         <p role="status" className="text-sm text-subtle-foreground">
-          Checking machine access…
+          {t`Checking machine access…`}
         </p>
       </>
     );
@@ -147,14 +159,14 @@ export function MachineAccessGate({
     return (
       <>
         <DialogHeader>
-          <DialogTitle>Add a machine</DialogTitle>
+          <DialogTitle>{t`Add a machine`}</DialogTitle>
           <DialogDescription className="text-destructive-text">
-            Couldn’t check whether machines can reach this server.
+            {t`Couldn’t check whether machines can reach this server.`}
           </DialogDescription>
         </DialogHeader>
         <div className="flex justify-end">
           <Button variant="outline" size="sm" onClick={state.onRetry}>
-            Try again
+            {t`Try again`}
           </Button>
         </div>
       </>
@@ -163,10 +175,9 @@ export function MachineAccessGate({
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Set up machine access</DialogTitle>
+        <DialogTitle>{t`Set up machine access`}</DialogTitle>
         <DialogDescription>
-          A new machine has to reach this server over the network. Set up at
-          least one route for it to get here.
+          {t`A new machine has to reach this server over the network. Set up at least one route for it to get here.`}
         </DialogDescription>
       </DialogHeader>
       {children}
@@ -401,6 +412,7 @@ export function QuickMachineSetupView({
   onRetry: () => void;
   onRegenerate: () => void;
 }) {
+  const { t } = useLingui();
   const [platform, setPlatform] = useState<MachineLaunchPlatform>("posix");
   if (errorMessage !== null) {
     return (
@@ -409,7 +421,7 @@ export function QuickMachineSetupView({
           {errorMessage}
         </p>
         <Button type="button" variant="outline" size="sm" onClick={onRetry}>
-          Try again
+          {t`Try again`}
         </Button>
       </div>
     );
@@ -418,10 +430,10 @@ export function QuickMachineSetupView({
     <div className="flex flex-col gap-3 text-xs text-muted-foreground">
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-          <p className="text-foreground">On the other machine, run:</p>
+          <p className="text-foreground">{t`On the other machine, run:`}</p>
           <div
             role="group"
-            aria-label="Machine operating system"
+            aria-label={t`Machine operating system`}
             className="flex items-center gap-1"
           >
             {MACHINE_LAUNCH_PLATFORMS.map((option, index) => (
@@ -458,8 +470,8 @@ export function QuickMachineSetupView({
       {connectedHost === null ? (
         <PendingStatus>
           {command === null
-            ? "Preparing a command…"
-            : "Waiting for it to connect…"}
+            ? t`Preparing a command…`
+            : t`Waiting for it to connect…`}
         </PendingStatus>
       ) : (
         <p role="status" className="flex items-center gap-1.5 text-foreground">
@@ -468,7 +480,7 @@ export function QuickMachineSetupView({
             aria-hidden
             className="size-3.5 shrink-0 text-success"
           />
-          {connectedHost.name} connected
+          {t`${connectedHost.name} connected`}
         </p>
       )}
     </div>
@@ -486,6 +498,7 @@ function QuickMachineCommand({
   unavailable: boolean;
   onRegenerate: () => void;
 }) {
+  const { t } = useLingui();
   const { copied, copy } = useClipboardCopy({ text: command });
   const remaining = useCountdown(expiresAt);
   const expired = remaining <= 0;
@@ -500,7 +513,7 @@ function QuickMachineCommand({
           variant="ghost"
           size="icon"
           className="size-6 shrink-0"
-          aria-label={copied ? "Copied" : "Copy command"}
+          aria-label={copied ? t`Copied` : t`Copy command`}
           disabled={expired || unavailable}
           onClick={() => void copy()}
         >
@@ -512,16 +525,16 @@ function QuickMachineCommand({
         </Button>
       </div>
       {unavailable ? (
-        <p role="status">Command used</p>
+        <p role="status">{t`Command used`}</p>
       ) : expired ? (
         <p role="status" className="flex flex-wrap items-center gap-x-2">
-          Command expired
+          {t`Command expired`}
           <InlineTextButton onClick={onRegenerate}>
-            Get a new command
+            {t`Get a new command`}
           </InlineTextButton>
         </p>
       ) : (
-        <p className="tabular-nums">Expires in {formatCountdown(remaining)}</p>
+        <p className="tabular-nums">{t`Expires in ${formatCountdown(remaining)}`}</p>
       )}
     </div>
   );
@@ -544,23 +557,24 @@ export function ManualMachineSetupView({
   onRegenerate: () => void;
   onOpenMachine: () => void;
 }) {
+  const { t } = useLingui();
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Add a machine</DialogTitle>
+        <DialogTitle>{t`Add a machine`}</DialogTitle>
         <DialogDescription
           className={
             errorMessage === null ? undefined : "text-destructive-text"
           }
         >
           {errorMessage ??
-            "Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server."}
+            t`Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server.`}
         </DialogDescription>
       </DialogHeader>
       {errorMessage === null ? null : (
         <div className="flex justify-end">
           <Button variant="outline" size="sm" onClick={onRetry}>
-            Try again
+            {t`Try again`}
           </Button>
         </div>
       )}
@@ -586,8 +600,8 @@ export function ManualMachineSetupView({
               />
               <span role="status" className="text-sm text-muted-foreground">
                 {command === null
-                  ? "Preparing an enrollment command…"
-                  : "Waiting for the machine to connect…"}
+                  ? t`Preparing an enrollment command…`
+                  : t`Waiting for the machine to connect…`}
               </span>
             </>
           ) : (
@@ -597,7 +611,7 @@ export function ManualMachineSetupView({
                 role="status"
                 className="min-w-0 flex-1 truncate text-sm text-foreground"
               >
-                {connectedHost.name} connected
+                {t`${connectedHost.name} connected`}
               </span>
               <Button
                 asChild
@@ -609,7 +623,7 @@ export function ManualMachineSetupView({
                   to={getSettingsTargetPath({ machineId: connectedHost.id })}
                   onClick={onOpenMachine}
                 >
-                  Open machine
+                  {t`Open machine`}
                   <Icon name="ArrowRight" />
                 </Link>
               </Button>
@@ -619,7 +633,7 @@ export function ManualMachineSetupView({
       ) : null}
       {errorMessage === null ? (
         <p className="text-xs text-subtle-foreground">
-          {serverMachineNotice(serverMachineName)}
+          {serverMachineNotice(serverMachineName, t)}
         </p>
       ) : null}
     </>
@@ -630,11 +644,11 @@ type MachineLaunchPlatform = "posix" | "windows";
 
 const MACHINE_LAUNCH_PLATFORMS: readonly {
   id: MachineLaunchPlatform;
-  label: string;
+  label: MessageDescriptor;
   shortLabel: string;
 }[] = [
-  { id: "posix", label: "macOS or Linux", shortLabel: "Mac/Linux" },
-  { id: "windows", label: "Windows", shortLabel: "Windows" },
+  { id: "posix", label: msg`macOS or Linux`, shortLabel: "Mac/Linux" },
+  { id: "windows", label: msg`Windows`, shortLabel: "Windows" },
 ];
 
 export function MachineLaunchCommand({
@@ -650,6 +664,7 @@ export function MachineLaunchCommand({
   unavailable?: boolean;
   onRegenerate: () => void;
 }) {
+  const { t } = useLingui();
   const [platform, setPlatform] = useState<MachineLaunchPlatform>("posix");
   const shownCommand = platform === "windows" ? windowsCommand : command;
   const { copied, copy } = useClipboardCopy({ text: shownCommand });
@@ -659,7 +674,7 @@ export function MachineLaunchCommand({
     <div className="overflow-hidden rounded-md border border-border bg-muted/30">
       <div
         role="group"
-        aria-label="Machine operating system"
+        aria-label={t`Machine operating system`}
         className="flex items-center gap-1 border-b border-border px-2 py-1.5"
       >
         {MACHINE_LAUNCH_PLATFORMS.map((option) => (
@@ -672,12 +687,12 @@ export function MachineLaunchCommand({
             className="h-6 px-2 text-xs"
             onClick={() => setPlatform(option.id)}
           >
-            {option.label}
+            {t(option.label)}
           </Button>
         ))}
         {platform === "windows" ? (
           <span className="ml-auto text-xs text-subtle-foreground">
-            Run in PowerShell
+            {t`Run in PowerShell`}
           </span>
         ) : null}
       </div>
@@ -687,12 +702,12 @@ export function MachineLaunchCommand({
       <div className="flex flex-wrap items-center gap-2 border-t border-border px-3 py-2">
         {unavailable ? (
           <span role="status" className="text-xs text-subtle-foreground">
-            Command used
+            {t`Command used`}
           </span>
         ) : expired ? (
           <>
             <span role="status" className="text-xs text-subtle-foreground">
-              Command expired
+              {t`Command expired`}
             </span>
             <Button
               type="button"
@@ -701,7 +716,7 @@ export function MachineLaunchCommand({
               className="h-7 px-2 text-xs"
               onClick={onRegenerate}
             >
-              Generate a new command
+              {t`Generate a new command`}
             </Button>
           </>
         ) : (
@@ -709,7 +724,7 @@ export function MachineLaunchCommand({
             role="status"
             className="text-xs tabular-nums text-subtle-foreground"
           >
-            Command expires in {formatCountdown(remaining)}
+            {t`Command expires in ${formatCountdown(remaining)}`}
           </span>
         )}
         <Button
@@ -720,7 +735,7 @@ export function MachineLaunchCommand({
           disabled={expired || unavailable}
           onClick={() => void copy()}
         >
-          {copied ? "Copied" : "Copy"}
+          {copied ? t`Copied` : t`Copy`}
         </Button>
       </div>
     </div>

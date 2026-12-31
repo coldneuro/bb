@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 import { isSettledWorkflowAgentState } from "@bb/domain";
 import type { TimelineWorkflowWorkRow } from "@bb/server-contract";
@@ -81,6 +82,7 @@ export function ThreadWorkflowCard({
   isExpanded,
   onToggle,
 }: ThreadWorkflowCardProps) {
+  const { t } = useLingui();
   const bodyId = useId();
   const toggleId = useId();
   const { triggerRef, collapseRef, onTriggerClick, onCollapseClick } =
@@ -91,7 +93,7 @@ export function ThreadWorkflowCard({
   const name = workflow.workflowName ?? workflow.description;
   return (
     <PromptStackCard
-      ariaLabel="Workflow"
+      ariaLabel={t`Workflow`}
       className="overflow-hidden"
       style={{ minHeight: PROMPT_STACK_CARD_ROW_HEIGHT }}
     >
@@ -101,7 +103,7 @@ export function ThreadWorkflowCard({
         id={toggleId}
         aria-expanded={isExpanded}
         aria-controls={bodyId}
-        aria-label={`Workflow: ${name}`}
+        aria-label={t`Workflow: ${name}`}
         onClick={onTriggerClick}
         className={cn(
           PROMPT_STACK_CARD_HEADER_BUTTON_CLASS,

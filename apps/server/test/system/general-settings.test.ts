@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { getAppSettings } from "@bb/db";
+import {
+  appSettingsValues,
+  getAppSettings,
+  saveInitialLanguage,
+  setAppSettings,
+} from "@bb/db";
 import { appSettingsSchema, defaultAppSettings } from "@bb/domain";
 import { systemConfigResponseSchema } from "@bb/server-contract";
 import { readJson } from "../helpers/json.js";
@@ -340,6 +345,47 @@ it("reports working agents and the saved quit preference in quit status", async 
     expect(await readJson(await status())).toEqual({
       confirmDesktopQuit: false,
       runningAgentCount: 2,
+    });
+  });
+});
+
+describe("interface language setting", () => {
+  it("applies a build's initial language only until one is saved", async () => {
+    await withTestHarness(async (harness) => {
+      harness.db.delete(appSettingsValues).run();
+      saveInitialLanguage(harness.db, "ru");
+      expect(getAppSettings(harness.db)).toEqual({
+        ...defaultAppSettings,
+        language: "ru",
+      });
+      setAppSettings(harness.db, { ...defaultAppSettings, language: "en" });
+      saveInitialLanguage(harness.db, "ru");
+      expect(getAppSettings(harness.db).language).toBe("en");
+    });
+  });
+
+  it("defaults to en, persists ru and is preserved by older clients", async () => {
+    await withTestHarness(async (harness) => {
+      expect(getAppSettings(harness.db).language).toBe("en");
+      const put = (settings: unknown) =>
+        harness.app.request("/api/v1/settings/general", {
+          method: "PUT",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(settings),
+        });
+      expect(
+        (await put({ ...defaultAppSettings, language: "ru" })).status,
+      ).toBe(200);
+      expect(getAppSettings(harness.db).language).toBe("ru");
+      const { language, ...legacy } = defaultAppSettings;
+      expect(language).toBe("en");
+      expect((await put({ ...legacy, showKeyboardHints: false })).status).toBe(
+        200,
+      );
+      expect(getAppSettings(harness.db).language).toBe("ru");
+      expect(
+        (await put({ ...defaultAppSettings, language: "xx" })).status,
+      ).toBe(400);
     });
   });
 });

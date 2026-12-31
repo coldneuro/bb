@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro";
+import type { MessageDescriptor } from "@lingui/core";
 import type {
   ExperimentalBadge,
   ExperimentalSidebarNavigationAction,
@@ -64,23 +66,38 @@ function hostRow(
   };
 }
 
-const HOST_ROWS: readonly SidebarNavigationRow[] = [
-  hostRow(NEW_THREAD_NAVIGATION_ITEM_ID, "New thread", "new-thread", {
-    kind: "new-thread",
-  }),
-  hostRow(SEARCH_THREADS_NAVIGATION_ITEM_ID, "Search threads", "search", {
-    kind: "search-threads",
-  }),
-  hostRow(PLUGINS_NAVIGATION_ITEM_ID, "Plugins", "extensions", {
-    kind: "open-extensions",
-  }),
-];
+function hostRows(
+  translate: (message: MessageDescriptor) => string,
+): SidebarNavigationRow[] {
+  return [
+    hostRow(
+      NEW_THREAD_NAVIGATION_ITEM_ID,
+      translate(msg`New thread`),
+      "new-thread",
+      {
+        kind: "new-thread",
+      },
+    ),
+    hostRow(
+      SEARCH_THREADS_NAVIGATION_ITEM_ID,
+      translate(msg`Search threads`),
+      "search",
+      {
+        kind: "search-threads",
+      },
+    ),
+    hostRow(PLUGINS_NAVIGATION_ITEM_ID, translate(msg`Plugins`), "extensions", {
+      kind: "open-extensions",
+    }),
+  ];
+}
 
 export function createSidebarNavigationRows(
   panelEntries: readonly PluginNavPanelChromeEntry[],
+  translate: (message: MessageDescriptor) => string,
 ): SidebarNavigationRow[] {
   return [
-    ...HOST_ROWS,
+    ...hostRows(translate),
     ...panelEntries
       .filter((entry) => !entry.chrome.hideFromNavigation)
       .map((entry): SidebarNavigationRow => {
@@ -91,7 +108,11 @@ export function createSidebarNavigationRows(
         return {
           pluginId: isSkills || isAutomations ? "__bb__" : chrome.pluginId,
           id: isSkills ? "skills" : isAutomations ? "automations" : chrome.id,
-          label: chrome.title,
+          label: isSkills
+            ? translate(msg`Skills`)
+            : isAutomations
+              ? translate(msg`Automations`)
+              : chrome.title,
           icon: {
             kind: "plugin",
             pluginId: chrome.pluginId,

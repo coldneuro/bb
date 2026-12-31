@@ -33,6 +33,7 @@ import { SidebarTouchSensor } from "../dnd/sidebarTouchSensor.js";
 import { useSidebarSortable } from "@/components/ui/sortable-motion";
 import { SIDEBAR_CONTROL_BUTTON_CLASS } from "@/components/ui/sidebar-row-classes";
 import { isNonImeKey } from "@/lib/ime-keyboard";
+import { useTranslate } from "../language.js";
 
 type RowActionSlot = string | null;
 
@@ -89,6 +90,7 @@ export function ThreadRowActionsEditor({
 }: {
   onDone: (restoreFocus: boolean) => void;
 }) {
+  const t = useTranslate();
   const [enabled, setEnabled] = useAtom(threadRowActionsAtom);
   const registrations = useThreadActionRegistrations();
   const slots = getRowActionSlots(enabled);
@@ -132,7 +134,7 @@ export function ThreadRowActionsEditor({
     <div
       ref={groupRef}
       role="group"
-      aria-label="Row actions"
+      aria-label={t("Row actions")}
       {...{ [CUSTOMIZE_ATTRIBUTE]: "" }}
       className={cn(
         "relative z-10 flex shrink-0 items-center gap-1 pr-0.5",
@@ -172,7 +174,7 @@ export function ThreadRowActionsEditor({
       <Button
         type="button"
         size="sm"
-        aria-label="Done"
+        aria-label={t("Done")}
         className="ml-0.5 h-6 shrink-0 gap-0.5 rounded-md px-1.5 text-xs font-normal focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-background/60 @max-[10rem]/row-actions:w-6 @max-[10rem]/row-actions:px-0 max-md:pointer-coarse:size-8 max-md:pointer-coarse:px-0"
         onClick={() => onDone(true)}
       >
@@ -182,7 +184,7 @@ export function ThreadRowActionsEditor({
           aria-hidden
         />
         <span className="@max-[10rem]/row-actions:hidden max-md:pointer-coarse:hidden">
-          Done
+          {t("Done")}
         </span>
       </Button>
     </div>
@@ -237,6 +239,7 @@ function RowActionSlotPicker({
   reorderDisabled: boolean;
   onChange: (value: RowActionSlot) => boolean;
 }) {
+  const t = useTranslate();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const focusHandedOff = useRef(false);
@@ -248,7 +251,7 @@ function RowActionSlotPicker({
     value === null
       ? undefined
       : registrations.find((candidate) => candidate.key === value);
-  const label = `Row action ${index + 1}: ${value === null ? "Empty" : (registration?.title ?? value)}`;
+  const label = `${t("Row action")} ${index + 1}: ${value === null ? t("Empty") : (registration?.title ?? value)}`;
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
@@ -316,7 +319,7 @@ function RowActionSlotPicker({
             <DropdownMenuSeparator />
             <RowActionOption
               icon="EyeOff"
-              label="Hide"
+              label={t("Hide")}
               selected={false}
               onSelect={() => {
                 focusHandedOff.current = onChange(null);

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { useMemo, useRef, useState } from "react";
 import type { Host } from "@bb/domain";
 import { Icon } from "@bb/shared-ui/icon";
@@ -77,6 +78,7 @@ export function MachinePickerUI({
   modal = false,
   machineProviders = [],
 }: MachinePickerUIProps) {
+  const { t } = useLingui();
   const [open, setOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const commandRef = useRef<HTMLDivElement>(null);
@@ -122,7 +124,7 @@ export function MachinePickerUI({
           type="button"
           variant="ghost"
           size="sm"
-          aria-label="Machine"
+          aria-label={t`Machine`}
           disabled={disabled}
           data-promptbox-shrinkable-control=""
           className={cn(
@@ -136,7 +138,7 @@ export function MachinePickerUI({
         >
           <span className={OPTION_TRIGGER_CONTENT_CLASS_NAME}>
             {selectedHost == null ? (
-              <span className="min-w-0 truncate">Machine</span>
+              <span className="min-w-0 truncate">{t`Machine`}</span>
             ) : (
               <MachineLabel
                 host={selectedHost}
@@ -161,22 +163,22 @@ export function MachinePickerUI({
       </PopoverTrigger>
       <PopoverContent
         align="start"
-        aria-label="Machine"
-        mobileTitle="Machine"
+        aria-label={t`Machine`}
+        mobileTitle={t`Machine`}
         autoFocusRef={showSearch ? searchInputRef : commandRef}
         className="flex w-72 flex-col overflow-hidden p-0 max-md:min-h-0 max-md:w-full max-md:flex-1"
       >
         <Command
           ref={commandRef}
-          label="Search machines"
+          label={t`Search machines`}
           shouldFilter={false}
           className="min-h-0"
         >
           {showSearch ? (
             <CommandInput
               ref={searchInputRef}
-              aria-label="Search machines"
-              placeholder="Search machines"
+              aria-label={t`Search machines`}
+              placeholder={t`Search machines`}
               value={searchQuery}
               onValueChange={setSearchQuery}
               className="h-8 text-xs"
@@ -220,21 +222,17 @@ export function MachinePickerUI({
                       />
                       {host.id === localDaemonHostId ? (
                         <span className={MACHINE_BADGE_CLASS_NAME}>
-                          this machine
+                          {t`this machine`}
                         </span>
                       ) : null}
                     </span>
-                    {formatHostUpdateStatus(host) !== null ? (
+                    {formatHostUpdateStatus(host, t) !== null ? (
                       <span className="shrink-0 text-2xs text-warning-foreground">
-                        {formatHostUpdateStatus(host)}
+                        {formatHostUpdateStatus(host, t)}
                       </span>
                     ) : !connected && host.lastSeenAt !== null ? (
                       <span className="shrink-0 text-2xs text-muted-foreground">
-                        last seen{" "}
-                        {formatRelativeTime({
-                          timestamp: host.lastSeenAt,
-                          now,
-                        })}
+                        {t`last seen ${formatRelativeTime({ timestamp: host.lastSeenAt, now })}`}
                       </span>
                     ) : null}
                     <Icon
@@ -252,7 +250,7 @@ export function MachinePickerUI({
               })}
               {showSearch && filteredHosts.length === 0 ? (
                 <div className="px-2 py-1.5 text-xs text-muted-foreground max-md:pointer-coarse:py-2">
-                  No machines found
+                  {t`No machines found`}
                 </div>
               ) : null}
             </CommandGroup>

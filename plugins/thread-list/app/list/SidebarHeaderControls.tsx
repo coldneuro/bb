@@ -1,3 +1,4 @@
+import { useLanguage, useTranslate } from "../language.js";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { SidebarSectionId } from "../model/sidebar-section-id.js";
 import { Button } from "@/components/ui/button";
@@ -46,6 +47,10 @@ export function SidebarHeaderControls({
   onOpenChange?: (open: boolean) => void;
   onCloseAutoFocus?: (event: Event) => void;
 }) {
+  const t = useTranslate();
+  const language = useLanguage();
+  const actionsLabel =
+    language === "ru" ? `Действия: ${label}` : `${label} actions`;
   const creation = useContext(HeaderCreationContext);
   const compact = useIsCompactViewport();
   const [page, setPage] = useState<"organize" | "sort" | "filter" | null>(null);
@@ -58,7 +63,11 @@ export function SidebarHeaderControls({
       primaryAction={
         showNewThread ? (
           <SidebarControlButton
-            label={`New thread in ${label}`}
+            label={
+              language === "ru"
+                ? `Новый тред: ${label}`
+                : `New thread in ${label}`
+            }
             icon="MessageSquarePlus"
             onClick={(event) => onNewThread?.(event.metaKey || event.ctrlKey)}
             disabled={!onNewThread}
@@ -72,7 +81,7 @@ export function SidebarHeaderControls({
             type="button"
             variant="ghost"
             size="icon"
-            aria-label={`${label} actions`}
+            aria-label={actionsLabel}
             data-sidebar-rename-anchor=""
             className={SIDEBAR_CONTROL_BUTTON_CLASS}
           >
@@ -89,12 +98,12 @@ export function SidebarHeaderControls({
           onCloseAutoFocus={onCloseAutoFocus}
           mobileTitle={
             page === "organize"
-              ? "Organize"
+              ? t("Organize")
               : page === "sort"
-                ? "Sort by"
+                ? t("Sort by")
                 : page === "filter"
-                  ? "Filter"
-                  : `${label} actions`
+                  ? t("Filter")
+                  : actionsLabel
           }
         >
           <SidebarHeaderMenuContents
@@ -119,12 +128,13 @@ export function SidebarSectionMenuItems({
   onRename?: () => void;
   onRemove?: () => void;
 }) {
+  const t = useTranslate();
   return (
     <>
       {onRename && (
         <DropdownMenuItem onSelect={onRename}>
           <Icon name="Edit" />
-          Rename
+          {t("Rename")}
         </DropdownMenuItem>
       )}
       <ThreadListVisibilityMenuItems />
@@ -133,7 +143,7 @@ export function SidebarSectionMenuItems({
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onSelect={onRemove}>
             <Icon name="Trash2" />
-            Remove
+            {t("Remove")}
           </DropdownMenuItem>
         </>
       )}

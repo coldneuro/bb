@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react";
 import {
   createContext,
   useContext,
@@ -171,11 +172,12 @@ export function SidebarNavigationModelProvider({
   children,
   ...host
 }: SidebarNavigationHostOptions & { children: ReactNode }) {
+  const { _: translate } = useLingui();
   const store = useStore();
   const panelEntries = usePluginNavPanelChrome();
   const rows = useMemo(
-    () => createSidebarNavigationRows(panelEntries),
-    [panelEntries],
+    () => createSidebarNavigationRows(panelEntries, translate),
+    [panelEntries, translate],
   );
   const arrangement = useSidebarNavigationArrangement(
     rows,

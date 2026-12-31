@@ -86,13 +86,11 @@ export interface PluginHomepageSectionProps {
   projectId: string | null;
 }
 
-/**
- * Props passed to a `settingsSection` component.
- *
- * Deliberately empty while sections read live app state through SDK hooks;
- * versioned additive like the other slot props.
- */
-export interface PluginSettingsSectionProps {}
+/** Props passed to a `settingsSection` component. */
+export interface PluginSettingsSectionProps {
+  /** Current interface language, when supplied by the host. */
+  experimental_language?: string;
+}
 
 /**
  * Stage of a setup guide section's setup attempt that failed.
@@ -348,6 +346,8 @@ export interface PluginSidebarFooterActionProps {}
 export interface ExperimentalSidebarFooterDisclosureProps {
   /** Hide this disclosure without affecting another plugin's open disclosure. */
   dismiss(): void;
+  /** Active interface language, when provided by the host. */
+  experimental_language?: string;
 }
 
 /** Display and accessibility metadata for a host-owned sidebar shortcut. */
@@ -556,6 +556,8 @@ export type ExperimentalSidebarNavigationPlacement = "rail" | "list";
  * {@link PluginSdkApp.experimental_useSidebarNavigation}.
  */
 export interface ExperimentalSidebarNavigationProps {
+  /** Active interface language, updated when the user switches language. */
+  experimental_language?: string;
   isCompactViewport: boolean;
   placement: ExperimentalSidebarNavigationPlacement;
   /**
@@ -594,6 +596,8 @@ export interface ExperimentalSidebarHeaderProps {
  * scrolling thread area, replaced wholesale by one plugin.
  */
 export interface PluginThreadListProps {
+  /** Active interface language, updated when the user switches language. */
+  experimental_language?: string;
   /** The thread the route currently shows; null on non-thread routes. */
   activeThreadId: string | null;
   /** The project the route currently shows; null when none is selected. */
@@ -981,6 +985,10 @@ export interface PluginSettingsSectionRegistration {
    * SettingsSection idiom (ignored when `title` is absent).
    */
   description?: string;
+  /** Translations of the host-rendered heading and subheading by language. */
+  experimental_localizedText?: Readonly<
+    Record<string, { title?: string; description?: string }>
+  >;
   component: ComponentType<PluginSettingsSectionProps>;
 }
 
@@ -3048,6 +3056,8 @@ export interface PluginThreadActionItemInput<
   Data,
 > extends ExperimentalPluginActionContext {
   thread: PluginThreadActionTarget;
+  /** Current interface language, when supplied by the host. */
+  experimental_language?: string;
   /** What `useData` last returned; undefined when the registration has none. */
   data: Data;
 }
@@ -3061,6 +3071,8 @@ export interface PluginThreadActionBulkItemInput<
 > extends ExperimentalPluginActionContext {
   /** The selected threads in the surface's list order; always two or more. */
   threads: readonly PluginThreadActionTarget[];
+  /** Current interface language, when supplied by the host. */
+  experimental_language?: string;
   /** What `useData` last returned; undefined when the registration has none. */
   data: Data;
 }
@@ -3088,6 +3100,8 @@ export interface PluginThreadActionRegistration<Data = undefined> {
   id: string;
   /** Static name, shown where the user picks a row's quick actions. */
   title: string;
+  /** Localized name for the quick-action picker, when available. */
+  experimental_localizedTitle?(language: string): string;
   /** Static icon for that picker; the evaluated action's `icon` wins in menus. */
   icon: BbIconName;
   /**

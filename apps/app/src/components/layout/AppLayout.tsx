@@ -1,5 +1,6 @@
 import { useChildThreads } from "@/hooks/queries/thread-queries";
 import { useCorePageTitle } from "./core-page-title";
+import { useLingui } from "@lingui/react/macro";
 import { type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import {
   lazy,
@@ -259,6 +260,7 @@ function SidebarTriggerOverlay({
   reserveMacosTrafficLights,
   usesDesktopChrome,
 }: SidebarTriggerOverlayProps) {
+  const { t } = useLingui();
   const isCompactViewport = useIsCompactViewport();
   const { openMobile } = useSidebar();
   const isFramed = useIsSidebarFramed();
@@ -269,8 +271,8 @@ function SidebarTriggerOverlay({
   const shortcut = useAppCommandShortcut("sidebar.toggle");
   const triggerProps = {
     "aria-label": shortcut
-      ? `Toggle sidebar (${shortcut.label})`
-      : "Toggle sidebar",
+      ? t`Toggle sidebar (${shortcut.label})`
+      : t`Toggle sidebar`,
     "aria-keyshortcuts": shortcut?.ariaKeyshortcuts,
   };
   if (isFramed) {
@@ -348,13 +350,15 @@ function SidebarTriggerOverlay({
 
 const routeTitles: Record<string, { title: string }> = {
   "/": { title: "bb" },
-  "/settings": { title: "Settings" },
   "/automations": { title: "Automations" },
 };
 
-function resolveRouteTitle(pathname: string): { title: string } | undefined {
+function resolveRouteTitle(
+  pathname: string,
+  settingsTitle: string,
+): { title: string } | undefined {
   if (matchPath(`${SETTINGS_ROUTE_PATH}/*`, pathname)) {
-    return routeTitles[SETTINGS_ROUTE_PATH];
+    return { title: settingsTitle };
   }
   return routeTitles[pathname];
 }
@@ -478,6 +482,7 @@ export function AppLayout({ children }: AppLayoutProps) {
 }
 
 function AppLayoutContent({ children }: AppLayoutProps) {
+  const { t } = useLingui();
   const quickCreateProject = useQuickCreateProjectController();
   const isCompactViewport = useIsCompactViewport();
   const store = useStore();
@@ -677,7 +682,9 @@ function AppLayoutContent({ children }: AppLayoutProps) {
             ? {
                 title: projectLabel ?? projectId,
               }
-            : (resolveRouteTitle(location.pathname) ?? { title: "" });
+            : (resolveRouteTitle(location.pathname, t`Settings`) ?? {
+                title: "",
+              });
 
   const documentTitle = (() => {
     if (focusedPageTitle) {
@@ -706,7 +713,7 @@ function AppLayoutContent({ children }: AppLayoutProps) {
     if (projectId) {
       return projectLabel ?? projectId;
     }
-    const routeTitle = resolveRouteTitle(location.pathname)?.title;
+    const routeTitle = resolveRouteTitle(location.pathname, t`Settings`)?.title;
     return routeTitle && routeTitle.length > 0 ? routeTitle : "BB";
   })();
   const currentThreadPendingInteractionsQuery = useThreadPendingInteractions(

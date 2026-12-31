@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro";
+import type { MessageDescriptor } from "@lingui/core";
 import {
   getSettingsSectionPath,
   getSettingsTargetPath,
@@ -10,6 +12,7 @@ interface BuildSettingsPaletteActionsArgs {
   navigate: (path: string) => void;
   pluginEntries: readonly PluginSettingsEntry[];
   sections: readonly SettingsNavSection[];
+  translate: (message: MessageDescriptor) => string;
 }
 
 export function buildSettingsPaletteActions(
@@ -20,7 +23,7 @@ export function buildSettingsPaletteActions(
       id: `settings:${section.id}`,
       bucket: "Settings" as const,
       group: "Settings",
-      title: `${section.label} settings`,
+      title: args.translate(msg`${section.label} settings`),
       shortcut: null,
       run: () => args.navigate(getSettingsSectionPath(section.id)),
     })),
@@ -28,7 +31,7 @@ export function buildSettingsPaletteActions(
       id: `settings:plugin:${plugin.id}`,
       bucket: "Settings" as const,
       group: "Plugin settings",
-      title: `${plugin.label} settings`,
+      title: args.translate(msg`${plugin.label} settings`),
       shortcut: null,
       run: () => args.navigate(getSettingsTargetPath({ pluginId: plugin.id })),
     })),

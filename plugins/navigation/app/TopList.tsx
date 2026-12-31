@@ -1,3 +1,4 @@
+import { useTranslate } from "./language.js";
 import {
   forwardRef,
   useLayoutEffect,
@@ -231,7 +232,10 @@ function useScrollOverflow(itemCount: number) {
   return [ref, overflow] as const;
 }
 
-export function TopList({ isCompactViewport }: SidebarNavigationProps) {
+export function TopList({
+  isCompactViewport,
+}: SidebarNavigationProps) {
+  const t = useTranslate();
   const { items } = useSidebarNavigation();
   const visible = items.filter((item) => item.isVisible);
   const hidden = items.filter((item) => !item.isVisible);
@@ -278,12 +282,14 @@ export function TopList({ isCompactViewport }: SidebarNavigationProps) {
               <ListRowButton
                 aria-label={
                   hiddenBadgeLabels.length > 0
-                    ? `More, ${hiddenBadgeLabels.join(", ")}`
+                    ? `${t("More")}, ${hiddenBadgeLabels.join(", ")}`
                     : undefined
                 }
               >
                 <Icon name="MoreHorizontal" aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate text-left">More</span>
+                <span className="min-w-0 flex-1 truncate text-left">
+                  {t("More")}
+                </span>
                 {hiddenBadgeTone !== null ? (
                   <NavigationBadgeMark
                     badge={{ tone: hiddenBadgeTone }}

@@ -1,3 +1,6 @@
+import { useLingui } from "@lingui/react/macro";
+import { msg } from "@lingui/core/macro";
+import type { Translate } from "@/i18n/translate";
 import { ExpandableText } from "@bb/shared-ui/expandable-text";
 import type { ReactNode } from "react";
 import type { SystemExecutionOptionsModelLoadError } from "@bb/server-contract";
@@ -10,28 +13,31 @@ interface ModelLoadErrorMessageProps {
 }
 
 interface FormatModelLoadErrorTextArgs {
+  translate: Translate;
   error: SystemExecutionOptionsModelLoadError;
   providerLabel: string;
 }
 
 export function formatModelLoadErrorSummary({
   providerLabel,
-}: Pick<FormatModelLoadErrorTextArgs, "providerLabel">): string {
-  return `Could not load models for ${providerLabel}.`;
+  translate,
+}: Pick<FormatModelLoadErrorTextArgs, "providerLabel" | "translate">): string {
+  return translate(msg`Could not load models for ${providerLabel}.`);
 }
 
 export function formatModelLoadErrorReason({
   error,
-}: Pick<FormatModelLoadErrorTextArgs, "error">): string | null {
+  translate,
+}: Pick<FormatModelLoadErrorTextArgs, "error" | "translate">): string | null {
   switch (error.code) {
     case "provider_unavailable":
-      return "Provider plugin failed to load";
+      return translate(msg`Provider plugin failed to load`);
     case "missing_executable":
-      return "CLI not found";
+      return translate(msg`CLI not found`);
     case "auth_required":
-      return "Not signed in";
+      return translate(msg`Not signed in`);
     case "timeout":
-      return "Timed out";
+      return translate(msg`Timed out`);
     case "failed":
       return error.detail;
   }
@@ -58,9 +64,10 @@ export function ModelLoadErrorMessage({
   providerLabel,
   installUrl,
 }: ModelLoadErrorMessageProps): ReactNode {
+  const { t } = useLingui();
   const helpUrl = error.code === "missing_executable" ? installUrl : undefined;
   const handleHelpLinkClick = useUrlAnchorClickHandler(helpUrl);
-  const reason = formatModelLoadErrorReason({ error });
+  const reason = formatModelLoadErrorReason({ error, translate: t });
   const signInGuidance =
     error.code === "auth_required" && error.detail !== reason
       ? error.detail
@@ -69,10 +76,13 @@ export function ModelLoadErrorMessage({
   return (
     <>
       <span className="block">
-        {formatModelLoadErrorSummary({ providerLabel })}
+        {formatModelLoadErrorSummary({ providerLabel, translate: t })}
       </span>
       {reason === null ? null : (
-        <ExpandableText expandLabel="Show details" className="mt-1 opacity-80">
+        <ExpandableText
+          expandLabel={t`Show details`}
+          className="mt-1 opacity-80"
+        >
           {helpUrl === undefined ? (
             reason
           ) : (
@@ -89,7 +99,10 @@ export function ModelLoadErrorMessage({
         </ExpandableText>
       )}
       {signInGuidance === null ? null : (
-        <ExpandableText expandLabel="Show details" className="mt-1 opacity-80">
+        <ExpandableText
+          expandLabel={t`Show details`}
+          className="mt-1 opacity-80"
+        >
           {signInGuidance}
         </ExpandableText>
       )}

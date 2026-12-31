@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
 import { PluginActionContextProvider } from "./lib/plugin-action-context-provider";
 import { App } from "./App";
+import { AppI18nProvider } from "./i18n/AppI18nProvider";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { ApplicationUrlDialog } from "./components/ApplicationUrlDialog";
 import { AppToaster } from "./components/AppToaster";
@@ -88,15 +89,17 @@ createRoot(document.getElementById("root")!, {
     <AppErrorBoundary>
       <QueryClientProvider client={appQueryClient}>
         <AccessGate>
-          <BrowserRouter>
-            <RouteNavigationProvider>
-              <PluginActionContextProvider>
-                <App />
-              </PluginActionContextProvider>
-            </RouteNavigationProvider>
-            <AppToaster />
-            <ApplicationUrlDialog />
-          </BrowserRouter>
+          <AppI18nProvider>
+            <BrowserRouter>
+              <RouteNavigationProvider>
+                <PluginActionContextProvider>
+                  <App />
+                </PluginActionContextProvider>
+              </RouteNavigationProvider>
+              <AppToaster />
+              <ApplicationUrlDialog />
+            </BrowserRouter>
+          </AppI18nProvider>
         </AccessGate>
       </QueryClientProvider>
     </AppErrorBoundary>

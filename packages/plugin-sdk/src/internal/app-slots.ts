@@ -316,6 +316,7 @@ export function collectAppSlots(
         useData,
         item,
         bulkItem,
+        experimental_localizedTitle,
       } = registration as targets.ThreadActionRegistration<unknown>;
       requireFunction(kind, "item", item);
       if (useData !== undefined) requireFunction(kind, "useData", useData);
@@ -323,6 +324,9 @@ export function collectAppSlots(
       core.experimental_threadAction({
         id,
         title,
+        ...(experimental_localizedTitle === undefined
+          ? {}
+          : { experimental_localizedTitle }),
         group,
         icon,
         ...(order === undefined ? {} : { order }),
@@ -333,12 +337,32 @@ export function collectAppSlots(
               useData: ({ threadIds, experimental_threads: threads }) =>
                 useData({ threadIds, threads }),
             }),
-        item: ({ thread, data, panel }) => item({ thread, data, panel }),
+        item: ({ thread, data, panel, experimental_language }) =>
+          item({
+            thread,
+            data,
+            panel,
+            ...(experimental_language === undefined
+              ? {}
+              : { experimental_language }),
+          }),
         ...(bulkItem === undefined
           ? {}
           : {
-              experimental_bulkItem: ({ threads, data, panel }) =>
-                bulkItem({ threads, data, panel }),
+              experimental_bulkItem: ({
+                threads,
+                data,
+                panel,
+                experimental_language,
+              }) =>
+                bulkItem({
+                  threads,
+                  data,
+                  panel,
+                  ...(experimental_language === undefined
+                    ? {}
+                    : { experimental_language }),
+                }),
             }),
       });
       return;

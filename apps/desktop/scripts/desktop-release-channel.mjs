@@ -30,7 +30,23 @@ export function resolveDesktopBuildPlatform(nodePlatform) {
   );
 }
 
-export function createDesktopReleaseConfig(channel) {
+export const RUSSIAN_DESKTOP_REVISION = "r3";
+
+export function isRussianDesktopBuild(env) {
+  return env.BB_DESKTOP_RUSSIAN_BUILD === "1";
+}
+
+export function createDesktopReleaseConfig(channel, env = {}) {
+  if (isRussianDesktopBuild(env)) {
+    return {
+      ...createDesktopReleaseConfig(channel),
+      appId: "dev.bb.desktop.ru",
+      applicationName: "bb RU",
+      artifactName: `bb-ru-\${version}-${RUSSIAN_DESKTOP_REVISION}-\${arch}.\${ext}`,
+      linuxExecutableName: "bb-ru",
+      windowsInstallName: "bb-ru",
+    };
+  }
   if (channel === "nightly") {
     return {
       appId: "dev.bb.desktop.nightly",

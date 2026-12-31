@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import type { RefObject } from "react";
 import type { ExperimentalSidebarNavigationPlacement } from "@get-bb/plugin-sdk";
 import { PopoverContent } from "@bb/shared-ui/popover";
@@ -30,7 +31,8 @@ export function SidebarNavigationCustomizePopoverContent({
   focusReturnRef: RefObject<HTMLElement | null>;
   onClose: () => void;
 }) {
-  const title = "Customize navigation";
+  const { t } = useLingui();
+  const title = t`Customize navigation`;
   return (
     <PopoverContent
       side="right"

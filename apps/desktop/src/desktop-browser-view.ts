@@ -1,3 +1,4 @@
+import { say } from "./native-text.js";
 import { randomUUID } from "node:crypto";
 import { buildDesktopContextMenuTemplate } from "./desktop-context-menu.js";
 import { captureDesktopBrowserPage } from "./desktop-browser-capture.js";
@@ -854,10 +855,19 @@ export function createDesktopBrowserViewManager(
           if (microphoneGrants.get(wc) !== origin) {
             const result = await dialog.showMessageBox({
               type: "question",
-              title: "Microphone access",
-              message: "Allow this site to use your microphone?",
-              detail: `${origin} can use your microphone in this browser tab until you close it.`,
-              buttons: ["Don’t allow", "Allow"],
+              title: say("Microphone access", "Доступ к микрофону"),
+              message: say(
+                "Allow this site to use your microphone?",
+                "Разрешить этому сайту использовать микрофон?",
+              ),
+              detail: say(
+                `${origin} can use your microphone in this browser tab until you close it.`,
+                `${origin} сможет использовать микрофон в этой вкладке, пока вы её не закроете.`,
+              ),
+              buttons: [
+                say("Don’t allow", "Не разрешать"),
+                say("Allow", "Разрешить"),
+              ],
               defaultId: 0,
               cancelId: 0,
               noLink: true,

@@ -37,6 +37,7 @@ export interface ThreadNotificationsData {
   setLevels(
     threadIds: readonly string[],
     level: OwnNotificationLevel,
+    failureMessage: string,
   ): Promise<void>;
 }
 
@@ -98,13 +99,17 @@ function useThreadNotificationsData({
     [query.data.levels],
   );
   const setLevels = useCallback(
-    async (threadIds: readonly string[], level: OwnNotificationLevel) => {
+    async (
+      threadIds: readonly string[],
+      level: OwnNotificationLevel,
+      failureMessage: string,
+    ) => {
       try {
         await Promise.all(
           threadIds.map((threadId) => saveLevel({ threadId, level })),
         );
       } catch (error) {
-        toast.error("Failed to update notifications", {
+        toast.error(failureMessage, {
           description: error instanceof Error ? error.message : undefined,
         });
       }
@@ -126,15 +131,49 @@ const LEVEL_ICONS: Record<NotificationLevel, string> = {
   muted: "push-notifications/off",
 };
 
-function capHint(row: ThreadNotifications): string | undefined {
-  if (row.source === "parent") return "Limited by a parent thread";
-  if (row.source === "ancestor") return "Limited by an ancestor thread";
+const english = {
+  title: "Notifications",
+  unavailable: "Notifications unavailable",
+  levels: NOTIFICATION_LEVEL_LABELS,
+  parent: "Limited by a parent thread",
+  ancestor: "Limited by an ancestor thread",
+  cappedThreads: "Some threads are limited by a parent thread",
+  mixed: "Mixed",
+  retry: "Retry",
+  failure: "Failed to update notifications",
+};
+
+const russian: typeof english = {
+  title: "Уведомления",
+  unavailable: "Уведомления недоступны",
+  levels: {
+    inherit: "Как по умолчанию",
+    all: "Вся активность",
+    "input-only": "Только когда нужен ответ",
+    muted: "Отключены",
+  },
+  parent: "Ограничено родительским тредом",
+  ancestor: "Ограничено вышестоящим тредом",
+  cappedThreads: "Уведомления некоторых тредов ограничены родительским тредом",
+  mixed: "Разные настройки",
+  retry: "Повторить",
+  failure: "Не удалось обновить уведомления",
+};
+
+function capHint(
+  row: ThreadNotifications,
+  copy: typeof english,
+): string | undefined {
+  if (row.source === "parent") return copy.parent;
+  if (row.source === "ancestor") return copy.ancestor;
   return undefined;
 }
 
 export const notificationsThreadAction = {
   id: "notifications",
-  title: "Notifications",
+  title: english.title,
+  experimental_localizedTitle: (language: string) =>
+    language === "ru" ? russian.title : english.title,
   icon: "BellDot",
   group: THREAD_ACTION_GROUPS.state,
   order: 50,
@@ -142,7 +181,9 @@ export const notificationsThreadAction = {
   item: ({
     thread,
     data,
+    experimental_language,
   }: ThreadActionItemInput<ThreadNotificationsData>): ThreadAction | null => {
+    const copy = experimental_language === "ru" ? russian : english;
     if (thread.archivedAt !== null) return null;
     const stored = data.levels.get(thread.id) ?? UNSET_THREAD_NOTIFICATIONS;
     const resolved =
@@ -155,14 +196,14 @@ export const notificationsThreadAction = {
           );
     const unavailable = data.unloadedThreadIds?.has(thread.id) ?? false;
     const hint =
-      data.error ?? (resolved === null ? undefined : capHint(resolved));
+      data.error ?? (resolved === null ? undefined : capHint(resolved, copy));
     return {
-      label: "Notifications",
+      label: copy.title,
       ...(unavailable
-        ? { detail: "Notifications unavailable" }
+        ? { detail: copy.unavailable }
         : resolved === null
           ? {}
-          : { detail: NOTIFICATION_LEVEL_LABELS[resolved.effective] }),
+          : { detail: copy.levels[resolved.effective] }),
       icon: resolved === null ? "BellDot" : LEVEL_ICONS[resolved.effective],
       choices: {
         ...(hint === undefined ? {} : { hint }),
@@ -171,10 +212,10 @@ export const notificationsThreadAction = {
             ? []
             : ownNotificationLevelSchema.options.map((id) => ({
                 id,
-                label: NOTIFICATION_LEVEL_LABELS[id],
+                label: copy.levels[id],
                 selected: id === stored.own,
               }))),
-          ...(data.error === null ? [] : [{ id: "retry", label: "Retry" }]),
+          ...(data.error === null ? [] : [{ id: "retry", label: copy.retry }]),
         ],
       },
       run: async ({ value }) => {
@@ -184,14 +225,16 @@ export const notificationsThreadAction = {
         }
         const level = ownNotificationLevelSchema.safeParse(value);
         if (!level.success) return;
-        await data.setLevels([thread.id], level.data);
+        await data.setLevels([thread.id], level.data, copy.failure);
       },
     };
   },
   bulkItem: ({
     threads,
     data,
+    experimental_language,
   }: ThreadActionBulkItemInput<ThreadNotificationsData>): ThreadAction | null => {
+    const copy = experimental_language === "ru" ? russian : english;
     const active = threads.filter((thread) => thread.archivedAt === null);
     const [first] = active;
     if (first === undefined) return null;
@@ -220,21 +263,19 @@ export const notificationsThreadAction = {
     const unavailable = active.some(
       (thread) => data.unloadedThreadIds?.has(thread.id) ?? false,
     );
-    const capped = resolved?.some((row) => capHint(row) !== undefined);
-    const hint =
-      data.error ??
-      (capped ? "Some threads are limited by a parent thread" : undefined);
+    const capped = resolved?.some((row) => capHint(row, copy) !== undefined);
+    const hint = data.error ?? (capped ? copy.cappedThreads : undefined);
     return {
-      label: "Notifications",
+      label: copy.title,
       ...(unavailable
-        ? { detail: "Notifications unavailable" }
+        ? { detail: copy.unavailable }
         : resolved === null
           ? {}
           : {
               detail:
                 sharedEffective === null
-                  ? "Mixed"
-                  : NOTIFICATION_LEVEL_LABELS[sharedEffective],
+                  ? copy.mixed
+                  : copy.levels[sharedEffective],
             }),
       icon: sharedEffective === null ? "BellDot" : LEVEL_ICONS[sharedEffective],
       choices: {
@@ -244,10 +285,10 @@ export const notificationsThreadAction = {
             ? []
             : ownNotificationLevelSchema.options.map((id) => ({
                 id,
-                label: NOTIFICATION_LEVEL_LABELS[id],
+                label: copy.levels[id],
                 selected: id === sharedOwn,
               }))),
-          ...(data.error === null ? [] : [{ id: "retry", label: "Retry" }]),
+          ...(data.error === null ? [] : [{ id: "retry", label: copy.retry }]),
         ],
       },
       run: async ({ value }) => {
@@ -260,6 +301,7 @@ export const notificationsThreadAction = {
         await data.setLevels(
           active.map((thread) => thread.id),
           level.data,
+          copy.failure,
         );
       },
     };

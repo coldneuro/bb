@@ -1,3 +1,4 @@
+import { LanguageContext } from "./app/language.js";
 import {
   Composer,
   Environments,
@@ -25,22 +26,25 @@ function ThreadList({
   isCompactViewport,
   onNavigate,
   scrollElement,
-}: ThreadListProps) {
+  experimental_language = "en",
+}: ThreadListProps & { experimental_language?: string }) {
   return (
-    <CompactViewportOverrideProvider isCompactViewport={isCompactViewport}>
-      <SidebarScrollAreaProvider scrollElement={scrollElement}>
-        <TooltipProvider>
-          <PreferencesSync />
-          <ThreadListReveal />
-          <ThreadSelectionProvider activeThreadId={activeThreadId}>
-            <ProjectList
-              activeThreadId={activeThreadId}
-              onProjectSelect={onNavigate}
-            />
-          </ThreadSelectionProvider>
-        </TooltipProvider>
-      </SidebarScrollAreaProvider>
-    </CompactViewportOverrideProvider>
+    <LanguageContext.Provider value={experimental_language}>
+      <CompactViewportOverrideProvider isCompactViewport={isCompactViewport}>
+        <SidebarScrollAreaProvider scrollElement={scrollElement}>
+          <TooltipProvider>
+            <PreferencesSync />
+            <ThreadListReveal />
+            <ThreadSelectionProvider activeThreadId={activeThreadId}>
+              <ProjectList
+                activeThreadId={activeThreadId}
+                onProjectSelect={onNavigate}
+              />
+            </ThreadSelectionProvider>
+          </TooltipProvider>
+        </SidebarScrollAreaProvider>
+      </CompactViewportOverrideProvider>
+    </LanguageContext.Provider>
   );
 }
 

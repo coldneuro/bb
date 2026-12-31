@@ -1,3 +1,6 @@
+import { msg } from "@lingui/core/macro";
+import type { Translate } from "@/i18n/translate";
+import { useLingui } from "@lingui/react/macro";
 import { useThreads } from "@/hooks/queries/thread-queries";
 import { createCoreComposerActions } from "@/lib/plugin-composer-handle";
 import { usePendingAttachmentUploads } from "./usePendingAttachmentUploads";
@@ -343,6 +346,7 @@ type ProjectDefaultsState =
   | { status: "resolved"; defaults: ProjectExecutionDefaults | null };
 
 export interface ResolveNewThreadSubmitDisabledReasonArgs {
+  translate: Translate;
   environmentProviderInputsBlocker: string | null;
   environmentSetupRequiredReason: string | null;
   isCopyingAttachments: boolean;
@@ -394,26 +398,34 @@ export function resolveNewThreadBlocker({
   selectedProviderId,
   selectedThreadModel,
   submissionEnvironmentUnavailable,
+  translate,
 }: ResolveNewThreadSubmitDisabledReasonArgs): NewThreadBlocker | null {
   const pending = (message: string) => ({ message, reason: null });
-  if (isSubmitting) return pending("Starting thread...");
+  if (isSubmitting) return pending(translate(msg`Starting thread...`));
   if (isCopyingAttachments) {
-    return pending("Moving attachments to the selected project...");
+    return pending(
+      translate(msg`Moving attachments to the selected project...`),
+    );
   }
   if (isUploading) return pending(UPLOADING_ATTACHMENTS);
   if (projectDefaultsUnavailable) {
     return projectDefaultsStatus === "error"
       ? {
-          message: "Could not load the project's execution defaults.",
+          message: translate(
+            msg`Could not load the project's execution defaults.`,
+          ),
           reason: "project_setup",
         }
-      : pending("Loading the project's execution defaults...");
+      : pending(translate(msg`Loading the project's execution defaults...`));
   }
   if (!selectedProviderId) {
-    return { message: "Select a provider.", reason: "provider_selection" };
+    return {
+      message: translate(msg`Select a provider.`),
+      reason: "provider_selection",
+    };
   }
   if (isLoadingModels) {
-    return pending("Loading models from the selected machine...");
+    return pending(translate(msg`Loading models from the selected machine...`));
   }
 
   const fatalModelLoadError =
@@ -425,6 +437,7 @@ export function resolveNewThreadBlocker({
       message: formatModelLoadErrorText({
         error: modelLoadError,
         providerLabel: providerDisplayName || selectedProviderId,
+        translate,
       }),
       reason:
         modelLoadError.code === "missing_executable"
@@ -438,14 +451,20 @@ export function resolveNewThreadBlocker({
     return { message: signInRequiredMessage, reason: "sign_in" };
   }
   if (!selectedThreadModel) {
-    return { message: "Select a model.", reason: "model_selection" };
+    return {
+      message: translate(msg`Select a model.`),
+      reason: "model_selection",
+    };
   }
   const setupMessage =
     environmentSetupRequiredReason ||
     environmentProviderInputsBlocker ||
-    (submissionEnvironmentUnavailable ? "Select an environment." : null);
+    (submissionEnvironmentUnavailable
+      ? translate(msg`Select an environment.`)
+      : null);
   if (setupMessage) return { message: setupMessage, reason: "project_setup" };
-  if (promptInputEmpty) return pending("Enter a prompt or attach a file.");
+  if (promptInputEmpty)
+    return pending(translate(msg`Enter a prompt or attach a file.`));
   return null;
 }
 
@@ -730,6 +749,7 @@ export function NewThreadComposer({
   focusRequest,
   children,
 }: NewThreadComposerProps) {
+  const { t } = useLingui();
   const navigate = useNavigate();
   const navigateRoute = useImmediateRouteNavigate();
   const [localPromptBoxFocusRequest, setLocalPromptBoxFocusRequest] = useState<
@@ -1204,8 +1224,15 @@ export function NewThreadComposer({
         isLoadingModels,
         modelLoadFailed,
         modelCount: offeredModelCount,
+        translate: t,
       }),
-    [isLoadingModels, modelLoadFailed, offeredModelCount, serverPlacedProvider],
+    [
+      isLoadingModels,
+      modelLoadFailed,
+      offeredModelCount,
+      serverPlacedProvider,
+      t,
+    ],
   );
   const parsedEnvironmentSelection = parseEnvironmentValue(
     environmentSelectionValue,
@@ -1238,8 +1265,9 @@ export function NewThreadComposer({
       buildSessionOptionMenuSections(
         placedSessionOptions.picker,
         NO_SESSION_OPTION_CHOICES,
+        t,
       ),
-    [placedSessionOptions.picker],
+    [placedSessionOptions.picker, t],
   );
   const providerIds = useMemo(
     () => providerOptions.map((option) => option.value),
@@ -1591,9 +1619,9 @@ export function NewThreadComposer({
         ? activeProviderInputsBlocked.reason
         : environmentProviderInputsRegistration === undefined &&
             controlRequiredForSelectedProvider
-          ? `${inputEnvironmentProvider.displayName} needs its plugin's control`
+          ? t`${inputEnvironmentProvider.displayName} needs its plugin's control`
           : submissionProviderInputs === null
-            ? `Configure ${inputEnvironmentProvider.displayName}`
+            ? t`Configure ${inputEnvironmentProvider.displayName}`
             : null;
   const environmentProviderInputsSlot = useMemo(() => {
     if (environmentProviderInputsRegistration === undefined) return null;
@@ -1911,12 +1939,13 @@ export function NewThreadComposer({
     selectedProviderId,
     selectedThreadModel,
     submissionEnvironmentUnavailable: submissionEnvironment === null,
+    translate: t,
   });
   const submissionReadinessReason = submissionBlocker?.message ?? null;
   const submissionBlockerReason = submissionBlocker?.reason ?? null;
   const submitDisabledReason =
     submissionReadinessReason ??
-    (promptInputEmpty ? "Enter a prompt or attach a file." : null);
+    (promptInputEmpty ? t`Enter a prompt or attach a file.` : null);
   const submitDraft = useCallback(
     async (
       blockedReason: string | null,
@@ -1940,8 +1969,8 @@ export function NewThreadComposer({
         throw new Error(
           blocker ??
             (input.length === 0
-              ? "Type a message first."
-              : "This composer is not ready to submit yet."),
+              ? t`Type a message first.`
+              : t`This composer is not ready to submit yet.`),
         );
       }
       const sources: CreateExecutionInputSources = {
@@ -1998,6 +2027,7 @@ export function NewThreadComposer({
       supportsServiceTier,
       setIsSubmitting,
       setAttachmentError,
+      t,
     ],
   );
 
@@ -2278,7 +2308,7 @@ export function NewThreadComposer({
                         )
                       }
                     >
-                      Sign in
+                      {t`Sign in`}
                     </Button>
                   }
                 />
@@ -2298,13 +2328,13 @@ export function NewThreadComposer({
                         )
                       }
                     >
-                      Set up machine access
+                      {t`Set up machine access`}
                     </Button>
                   }
                 />
               ) : setupRequiredProvider === null ? null : (
                 <ProviderRequirementBanner
-                  title={`${setupRequiredProvider.displayName} needs configuration`}
+                  title={t`${setupRequiredProvider.displayName} needs configuration`}
                   description={environmentSetupRequiredReason}
                   action={
                     <Button
@@ -2319,7 +2349,7 @@ export function NewThreadComposer({
                         )
                       }
                     >
-                      Configure {setupRequiredProvider.displayName}
+                      {t`Configure ${setupRequiredProvider.displayName}`}
                     </Button>
                   }
                 />
@@ -2332,7 +2362,7 @@ export function NewThreadComposer({
             allowNoProject: options.allowNoProject,
             ...(environmentIsHint
               ? {
-                  noProjectLabel: SERVER_PLACED_NO_PROJECT_LABEL,
+                  noProjectLabel: t(SERVER_PLACED_NO_PROJECT_LABEL),
                   noProjectIcon: SERVER_PLACED_NO_PROJECT_ICON,
                 }
               : {}),
@@ -2466,6 +2496,7 @@ export function NewThreadComposer({
       pickerSessionOptionSections,
       placedSessionOptions.footer,
       setSessionOption,
+      t,
     ],
   );
 

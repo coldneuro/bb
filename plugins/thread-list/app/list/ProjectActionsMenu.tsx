@@ -1,3 +1,4 @@
+import { useLanguage, useTranslate } from "../language.js";
 import type { MouseEvent, ReactNode } from "react";
 import {
   ContextMenu,
@@ -43,6 +44,7 @@ export function ProjectActionsMenuItems({
   onRemove,
   extraActions,
 }: ProjectActionsMenuItemsProps) {
+  const t = useTranslate();
   return (
     <>
       <ActionMenuItem
@@ -50,10 +52,10 @@ export function ProjectActionsMenuItems({
         icon="Settings"
         href={project.settingsHref}
       >
-        Project settings
+        {t("Project settings")}
       </ActionMenuItem>
       <ActionMenuItem surface={surface} icon="Edit" onSelect={onRename}>
-        Rename
+        {t("Rename")}
       </ActionMenuItem>
       {extraActions?.(surface)}
       <ActionMenuSeparator surface={surface} />
@@ -63,7 +65,7 @@ export function ProjectActionsMenuItems({
         variant="destructive"
         onSelect={onRemove}
       >
-        Remove
+        {t("Remove")}
       </ActionMenuItem>
     </>
   );
@@ -88,9 +90,14 @@ function ProjectActionsCompactLongPressMenu({
   onRemove,
   extraActions,
 }: ProjectActionsContextMenuProps) {
+  const language = useLanguage();
   return (
     <CompactLongPressMenu
-      label={`${project.name} actions`}
+      label={
+        language === "ru"
+          ? `Действия: ${project.name}`
+          : `${project.name} actions`
+      }
       onOpenChange={onOpenChange}
       disabled={disabled}
       items={
@@ -118,13 +125,18 @@ function ProjectActionsDesktopContextMenu({
   onCloseAutoFocus,
   extraActions,
 }: ProjectActionsContextMenuProps) {
+  const language = useLanguage();
   return (
     <ContextMenu onOpenChange={onOpenChange}>
       <ContextMenuTrigger asChild disabled={disabled}>
         {children}
       </ContextMenuTrigger>
       <ContextMenuContent
-        aria-label={`${project.name} actions`}
+        aria-label={
+          language === "ru"
+            ? `Действия: ${project.name}`
+            : `${project.name} actions`
+        }
         onCloseAutoFocus={onCloseAutoFocus}
         onClick={stopProjectActionsMenuClickPropagation}
       >

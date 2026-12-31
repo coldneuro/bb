@@ -45,6 +45,8 @@ function writeExecutable(path: string, content: string): void {
   chmodSync(path, 0o755);
 }
 
+const PROD_PORTS = { daemonPort: 38_887, serverPort: 38_886 };
+
 describe("bb command launcher", () => {
   posixIt(
     "runs the bb entry with the install's runtime and passes arguments through unchanged",
@@ -61,6 +63,7 @@ describe("bb command launcher", () => {
       await writeCliLauncher({
         content: renderCliLauncher({
           dataDir,
+          ports: PROD_PORTS,
           platform: process.platform,
           target: {
             electron: false,
@@ -100,6 +103,7 @@ describe("bb command launcher", () => {
       await writeCliLauncher({
         content: renderCliLauncher({
           dataDir: root,
+          ports: PROD_PORTS,
           platform: process.platform,
           target: {
             electron: false,
@@ -159,6 +163,7 @@ describe("bb command launcher", () => {
       await writeCliLauncher({
         content: renderCliLauncher({
           dataDir: join(root, "data"),
+          ports: PROD_PORTS,
           platform: "linux",
           target,
         }),
@@ -188,11 +193,13 @@ describe("bb command launcher", () => {
     };
     const electron = renderCliLauncher({
       dataDir: "/Users/me/.bb",
+      ports: PROD_PORTS,
       platform: "darwin",
       target: resolveCliLauncherTarget({ ...base, electron: true }),
     });
     const node = renderCliLauncher({
       dataDir: "/Users/me/.bb",
+      ports: PROD_PORTS,
       platform: "darwin",
       target: resolveCliLauncherTarget({ ...base, electron: false }),
     });
@@ -204,6 +211,7 @@ describe("bb command launcher", () => {
   it("writes a Windows batch launcher that survives percent signs and spaces", () => {
     const launcher = renderCliLauncher({
       dataDir: "C:\\Users\\me\\.bb",
+      ports: PROD_PORTS,
       platform: "win32",
       target: {
         electron: true,
@@ -231,6 +239,70 @@ describe("bb command launcher", () => {
       "",
     ]);
   });
+
+  it("points the command at its own server when the profile uses other ports", () => {
+    const args = {
+      dataDir: "C:\\Users\\me\\.bb-ru",
+      ports: { daemonPort: 19_273, serverPort: 19_272 },
+      target: {
+        electron: false,
+        entryPath: "C:\\bb-ru\\dist\\bb.js",
+        kind: "direct" as const,
+        runtimePath: "C:\\bb-ru\\bb.exe",
+      },
+    };
+    const windows = renderCliLauncher({ ...args, platform: "win32" });
+    const portLine =
+      'if not defined BB_DATA_DIR if not defined BB_SERVER_PORT set "BB_SERVER_PORT=19272"';
+    expect(windows).toContain(portLine);
+    expect(windows).toContain('set "BB_HOST_DAEMON_PORT=19273"');
+    expect(windows.indexOf(portLine)).toBeLessThan(
+      windows.indexOf('set "BB_DATA_DIR='),
+    );
+    expect(renderCliLauncher({ ...args, platform: "darwin" })).toContain(
+      '[ -n "${BB_DATA_DIR:-}" ] || export BB_SERVER_PORT="${BB_SERVER_PORT:-19272}"',
+    );
+  });
+
+  it.skipIf(process.platform !== "win32")(
+    "passes its ports to the command only when it also picks the data directory",
+    async () => {
+      const root = scratchDir();
+      const entryPath = join(root, "bb.mjs");
+      writeFileSync(
+        entryPath,
+        "process.stdout.write(JSON.stringify([process.env.BB_DATA_DIR, process.env.BB_SERVER_PORT ?? null]));\n",
+      );
+      const launcherPath = join(root, "bin", "bb.cmd");
+      await writeCliLauncher({
+        content: renderCliLauncher({
+          dataDir: root,
+          platform: "win32",
+          ports: { daemonPort: 19_273, serverPort: 19_272 },
+          target: {
+            electron: false,
+            entryPath,
+            kind: "direct",
+            runtimePath: process.execPath,
+          },
+        }),
+        launcherPath,
+      });
+      const run = async (env: NodeJS.ProcessEnv) => {
+        const { stdout } = await execFileAsync(
+          process.env.ComSpec ?? "cmd.exe",
+          ["/d", "/c", launcherPath],
+          { env: { SystemRoot: process.env.SystemRoot, ...env } },
+        );
+        return JSON.parse(stdout);
+      };
+      expect(await run({})).toEqual([root, "19272"]);
+      expect(await run({ BB_DATA_DIR: "D:\\other" })).toEqual([
+        "D:\\other",
+        null,
+      ]);
+    },
+  );
 
   it("leaves a launcher file that bb did not write", async () => {
     const root = scratchDir();

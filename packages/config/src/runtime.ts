@@ -23,6 +23,7 @@ export interface DevInstanceConfig {
 
 interface ResolveDevInstanceConfigArgs {
   homeDir: string;
+  instanceRoot?: string;
   repoRoot: string;
 }
 
@@ -92,6 +93,7 @@ const DEV_SERVER_PORT_BASE = 19_000;
 const DEV_HOST_DAEMON_PORT_BASE = 27_000;
 const DEV_CLOUD_PORT_BASE = 35_000;
 const DEV_CLOUD_WORKER_PORT_BASE = 43_000;
+export const DEV_INSTANCE_ROOT_ENV_NAME = "BB_DEV_INSTANCE_ROOT";
 const THREAD_CONTEXT_ENV_KEYS: readonly string[] = [
   "BB_ENVIRONMENT_ID",
   "BB_THREAD_ID",
@@ -207,9 +209,13 @@ export function resolveConfiguredDataDir(
 export function resolveDevInstanceConfig(
   args: ResolveDevInstanceConfigArgs,
 ): DevInstanceConfig {
-  const instanceId = resolveInstanceId(args);
+  const identityRoot = args.instanceRoot ?? args.repoRoot;
+  const instanceId = resolveInstanceId({
+    homeDir: args.homeDir,
+    repoRoot: identityRoot,
+  });
   const dataDir = join(args.homeDir, BB_DEV_DATA_ROOT_DIR, instanceId);
-  const ports = resolvePorts(args.repoRoot);
+  const ports = resolvePorts(identityRoot);
   const serverUrl = `http://${BB_LOOPBACK_HOST}:${ports.serverPort}`;
   return {
     dataDir,
@@ -227,6 +233,24 @@ export function resolveCurrentDevInstanceConfig(
   return resolveDevInstanceConfig({
     homeDir: homedir(),
     repoRoot,
+  });
+}
+
+export function resolveDevInstanceConfigFromEnv(args: {
+  env: NodeJS.ProcessEnv;
+  repoRoot: string;
+}): DevInstanceConfig {
+  const instanceRoot = args.env[DEV_INSTANCE_ROOT_ENV_NAME]?.trim();
+  if (instanceRoot === undefined || instanceRoot.length === 0) {
+    return resolveCurrentDevInstanceConfig(args.repoRoot);
+  }
+  if (!isAbsolute(instanceRoot)) {
+    throw new Error(`${DEV_INSTANCE_ROOT_ENV_NAME} must be an absolute path`);
+  }
+  return resolveDevInstanceConfig({
+    homeDir: homedir(),
+    instanceRoot,
+    repoRoot: args.repoRoot,
   });
 }
 
@@ -320,6 +344,7 @@ export function stripThreadContextEnv(
 
 export function toDevProcessEnv(args: DevProcessEnvArgs): NodeJS.ProcessEnv {
   const env = stripThreadContextEnv(args.baseEnv);
+  delete env[DEV_INSTANCE_ROOT_ENV_NAME];
   const inheritedSkillsRootPaths = resolveInheritedDevSkillsRootPaths({
     homeDir: args.config.homeDir,
     repoRoot: args.config.repoRoot,

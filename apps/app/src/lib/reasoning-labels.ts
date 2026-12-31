@@ -1,3 +1,6 @@
+import type { MessageDescriptor } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+import type { Translate } from "@/i18n/translate";
 import {
   isStandardReasoningLevel,
   type ModelReasoningEffort,
@@ -16,6 +19,23 @@ const STANDARD_REASONING_LABELS: Record<StandardReasoningLevel, string> = {
   max: "Max",
   ultra: "Ultra",
 };
+
+const LOCALIZED_REASONING_LABELS: Record<string, MessageDescriptor> = {
+  None: msg`None`,
+  Low: msg`Low`,
+  Medium: msg`Medium`,
+  High: msg`High`,
+  "Extra High": msg`Extra High`,
+  Max: msg`Max`,
+};
+
+export function localizeReasoningLabel(
+  label: string,
+  translate: Translate,
+): string {
+  const descriptor = LOCALIZED_REASONING_LABELS[label];
+  return descriptor === undefined ? label : translate(descriptor);
+}
 
 export type ReasoningLabelSource = Pick<ProviderInfo, "reasoningLevels">;
 

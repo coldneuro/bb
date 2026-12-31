@@ -1,4 +1,5 @@
 import { RequiredPluginNotice } from "@/components/plugin/RequiredPluginNotice";
+import { useLingui } from "@lingui/react/macro";
 import type { HTMLAttributes } from "react";
 import { Button } from "@bb/shared-ui/button";
 import { cn } from "@bb/shared-ui/lib/utils";
@@ -38,11 +39,12 @@ export function ComposerPlaceholder({
 }: {
   state: ComposerPlaceholderState;
 }) {
+  const { t } = useLingui();
   if (state.kind === "loading") {
     return (
       <ComposerLoadingSkeleton
         shape={state.shape}
-        aria-label="Loading composer"
+        aria-label={t`Loading composer`}
         data-composer-placeholder="loading"
       />
     );
@@ -61,13 +63,13 @@ export function ComposerPlaceholder({
   const alert =
     state.kind === "failed"
       ? {
-          message: "The composer couldn't load.",
-          action: "Retry",
+          message: t`The composer couldn't load.`,
+          action: t`Retry`,
           onClick: state.onRetry,
         }
       : {
-          message: `${state.pluginTitle} stopped working.`,
-          action: "Reload",
+          message: t`${state.pluginTitle} stopped working.`,
+          action: t`Reload`,
           onClick: state.onReload,
         };
   return (

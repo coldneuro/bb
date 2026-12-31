@@ -136,11 +136,11 @@ export type CommandRegistration = Omit<
 export type ThreadActionDataInput = Plain<PluginThreadActionDataInput>;
 export type ThreadActionItemInput<Data> = Pick<
   PluginThreadActionItemInput<Data>,
-  "data" | "thread" | "panel"
+  "data" | "thread" | "panel" | "experimental_language"
 >;
 export type ThreadActionBulkItemInput<Data> = Pick<
   PluginThreadActionBulkItemInput<Data>,
-  "data" | "threads" | "panel"
+  "data" | "threads" | "panel" | "experimental_language"
 >;
 export type ThreadActionRegistration<Data = undefined> = Omit<
   PluginThreadActionRegistration<Data>,

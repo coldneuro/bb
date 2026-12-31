@@ -1,3 +1,4 @@
+import { useLanguage } from "../language.js";
 import {
   SidebarHeaderControls,
   SidebarSectionMenuItems,
@@ -87,6 +88,7 @@ function SidebarSectionRowComponent({
   onRemove,
   stickyLevel,
 }: SidebarSectionRowProps) {
+  const language = useLanguage();
   const [isActionsOpen, setIsActionsOpen] = useState(false);
   const collapsedSplitIndicator = useThreadGroupSplitIndicator(
     collapsedThreads,
@@ -171,8 +173,16 @@ function SidebarSectionRowComponent({
           disabled={Boolean(labelEditor)}
           className={labelEditor ? "hidden" : undefined}
           isCollapsed={isCollapsed}
-          expandLabel={`Expand ${label} section`}
-          collapseLabel={`Collapse ${label} section`}
+          expandLabel={
+            language === "ru"
+              ? `Развернуть раздел «${label}»`
+              : `Expand ${label} section`
+          }
+          collapseLabel={
+            language === "ru"
+              ? `Свернуть раздел «${label}»`
+              : `Collapse ${label} section`
+          }
           onToggle={onToggleCollapsed}
         />
       </span>

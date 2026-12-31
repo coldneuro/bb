@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { type RefObject, useLayoutEffect } from "react";
 import { atom, useAtom, useAtomValue, useSetAtom } from "jotai";
 import { observeSharedResize } from "@bb/shared-ui/lib/shared-resize-observer";
@@ -63,18 +64,19 @@ export function footerPreferenceKey(item: {
 }
 
 export function useSidebarFooterPreferences() {
+  const { t } = useLingui();
   const sidebarFooterItems = usePluginSlotKind("sidebarFooterItems");
   const [order, setOrder] = useAtom(sidebarFooterOrderAtom);
   const [hidden, setHidden] = useAtom(sidebarFooterHiddenAtom);
   const capacity = useAtomValue(sidebarFooterCapacityAtom);
   const hasRail = useSidebarNavigationPlacement() === "rail";
   const items: FooterItem[] = [
-    ...(hasRail ? [] : [SETTINGS_FOOTER_ITEM]),
+    ...(hasRail ? [] : [{ ...SETTINGS_FOOTER_ITEM, label: t`Settings` }]),
     {
       kind: "builtin",
       id: "mobile",
       key: "builtin:mobile",
-      label: "Mobile apps",
+      label: t`Mobile apps`,
       icon: "Smartphone",
     },
     ...sidebarFooterItems.map((slot): FooterItem => ({
@@ -88,7 +90,7 @@ export function useSidebarFooterPreferences() {
       kind: "builtin",
       id: "report-bug",
       key: "builtin:report-bug",
-      label: "Report a bug",
+      label: t`Report a bug`,
       icon: "Bug",
     },
   ];

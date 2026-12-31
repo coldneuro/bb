@@ -36,6 +36,17 @@ function createHostDaemonRuntimeEnv(
   };
 }
 
+describe("default interface language", () => {
+  it("is unset unless configured and rejects unknown languages", () => {
+    const load = (env: NodeJS.ProcessEnv) =>
+      loadServerConfig({ env: createServerRuntimeEnv(env) })
+        .BB_DEFAULT_LANGUAGE;
+    expect(load({})).toBeUndefined();
+    expect(load({ BB_DEFAULT_LANGUAGE: "ru" })).toBe("ru");
+    expect(() => load({ BB_DEFAULT_LANGUAGE: "xx" })).toThrow(/en, ru/u);
+  });
+});
+
 describe("common config", () => {
   it("requires repoRoot or BB_DATA_DIR for development data dir resolution", () => {
     expect(() =>

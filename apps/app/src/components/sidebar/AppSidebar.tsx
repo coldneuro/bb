@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { BUG_REPORT_NEW_ISSUE_URL } from "@/lib/bug-report-url";
 import {
   useCallback,
@@ -17,6 +18,7 @@ import {
   SidebarCollapsibleBody,
   SidebarFooter,
   SidebarMenu,
+  SidebarMenuItem,
   useCloseMobileSidebar,
   useSidebar,
   useIsSidebarFramed,
@@ -63,6 +65,7 @@ import {
   shouldUseMacosDesktopChrome,
 } from "@/lib/bb-desktop";
 import { NavRailSettingsButton } from "./NavRailSettingsButton";
+import { LanguageToggleButton } from "@/components/layout/LanguageToggleButton";
 import { SidebarNavigationHeader } from "./SidebarNavigationHeader";
 import {
   SidebarNavigationProviderMount,
@@ -132,6 +135,7 @@ export function AppSidebar({
     THREAD_JUMP_APP_COMMAND_IDS,
   );
   const isAppCommandModifierHeld = useIsAppCommandModifierHeld();
+  const { t } = useLingui();
   const settingsShortcut = useAppCommandShortcut("settings.open");
   const pluginSidebarFooter = usePluginSidebarFooterDisclosure();
 
@@ -292,6 +296,9 @@ export function AppSidebar({
           isFooterCustomizing && "hidden",
         )}
       >
+        <SidebarMenuItem className="w-8 shrink-0">
+          <LanguageToggleButton />
+        </SidebarMenuItem>
         <PluginSidebarFooterItems
           onCustomize={() => {
             pluginSidebarFooter.dismiss();
@@ -308,8 +315,8 @@ export function AppSidebar({
                     id: "settings" as const,
                     href: settingsRoutePath,
                     ariaLabel: settingsShortcut
-                      ? `Settings (${settingsShortcut.label})`
-                      : "Settings",
+                      ? t`Settings (${settingsShortcut.label})`
+                      : t`Settings`,
                     ariaKeyShortcuts: settingsShortcut?.ariaKeyshortcuts,
                     onActivate: () => {
                       closeOnMobile();

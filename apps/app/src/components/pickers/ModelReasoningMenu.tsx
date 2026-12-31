@@ -1,3 +1,5 @@
+import { localizeReasoningLabel } from "@/lib/reasoning-labels";
+import { useLingui } from "@lingui/react/macro";
 import {
   Fragment,
   useEffect,
@@ -140,6 +142,7 @@ export function ModelReasoningMenu({
   onAgentOptionChange,
   onStartHandoff,
 }: ModelReasoningMenuProps) {
+  const { t } = useLingui();
   const isCompactViewport = useIsCompactViewport();
   const brandPrefix = provider?.brandPrefix;
   const singleServiceTier =
@@ -223,18 +226,18 @@ export function ModelReasoningMenu({
           key={providerId || "no-provider"}
           role={listboxId ? "listbox" : undefined}
           id={listboxId}
-          aria-label={listboxId ? "Models" : undefined}
+          aria-label={listboxId ? t`Models` : undefined}
           className={cn(
             "relative min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-1 pb-1 pt-0",
             !isCompactViewport && "max-h-64",
           )}
         >
           {isShowingModelError ? null : (
-            <MenuSectionLabel>Model</MenuSectionLabel>
+            <MenuSectionLabel>{t`Model`}</MenuSectionLabel>
           )}
           {modelIsLoading ? (
             <PickerLoadingRows
-              label="Loading models"
+              label={t`Loading models`}
               rowDataAttribute="data-model-loading-row"
             />
           ) : hasModelOptions ? (
@@ -295,7 +298,7 @@ export function ModelReasoningMenu({
                     "py-[0.3125rem] max-md:pointer-coarse:py-2",
                   )}
                 >
-                  No models match your search
+                  {t`No models match your search`}
                 </div>
               ) : null}
             </>
@@ -310,6 +313,7 @@ export function ModelReasoningMenu({
                   ? formatModelLoadErrorTitle({
                       error: modelLoadError,
                       providerLabel,
+                      translate: t,
                     })
                   : undefined
               }
@@ -323,9 +327,9 @@ export function ModelReasoningMenu({
                     : { installUrl: provider.installUrl })}
                 />
               ) : modelLoadFailed ? (
-                "Could not load models."
+                t`Could not load models.`
               ) : (
-                "No models available"
+                t`No models available`
               )}
             </div>
           )}
@@ -436,7 +440,7 @@ export function ModelReasoningMenu({
                         LIST_HOVER_TRANSITION,
                       )}
                     >
-                      {option.label}
+                      {localizeReasoningLabel(option.label, t)}
                     </ToggleGroupItem>
                   ))}
                 </ToggleGroup>
@@ -573,6 +577,7 @@ function MoreModelsToggleRow({
   isActive?: boolean;
   id?: string;
 }) {
+  const { t } = useLingui();
   const { hoverProps } = useMenuItemHover();
   return (
     <button
@@ -590,7 +595,7 @@ function MoreModelsToggleRow({
       )}
       {...hoverProps}
     >
-      <span>{expanded ? "Fewer models" : "More models"}</span>
+      <span>{expanded ? t`Fewer models` : t`More models`}</span>
       <Icon
         name={expanded ? "ChevronUp" : "ChevronDown"}
         className="size-3.5 shrink-0"
@@ -622,6 +627,7 @@ function MoreModelsSubmenu({
   options: readonly ModelPickerOption[];
   onSelect: (value: string) => void;
 }) {
+  const { t } = useLingui();
   const { isLastHovered, hoverProps } = useMenuItemHover();
   const contentRef = useRef<HTMLDivElement | null>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -693,7 +699,7 @@ function MoreModelsSubmenu({
           )}
           data-last-hovered={hoverProps["data-last-hovered"]}
         >
-          <span>More models</span>
+          <span>{t`More models`}</span>
           <Icon name="ChevronRight" className="size-3.5 shrink-0" />
         </button>
       </PopoverAnchor>

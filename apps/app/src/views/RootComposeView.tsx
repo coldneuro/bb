@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { useCompactSidebarPages } from "@/hooks/queries/compact-sidebar-pages";
 import { AppPanelTabsPublisher } from "@/lib/app-panel-tabs";
 import { appendQuoteAndAttachmentsToDraft } from "@get-bb/plugin-sdk/internal/composer-handle";
@@ -264,8 +265,9 @@ export function RootComposeRightPanelToggle({
   isOpen,
   onToggle,
 }: RootComposeRightPanelToggleProps) {
+  const { t } = useLingui();
   const shortcut = useAppCommandShortcut("panel.toggle");
-  const rightPanelLabel = isOpen ? "Hide right panel" : "Show right panel";
+  const rightPanelLabel = isOpen ? t`Hide right panel` : t`Show right panel`;
   const rightPanelIconName = RIGHT_PANEL_TOGGLE_ICON_NAME;
 
   return (
@@ -491,6 +493,7 @@ function RootComposeSurface({
   rootComposeProjectId,
   setRootComposeProjectId,
 }: RootComposeSurfaceProps) {
+  const { t } = useLingui();
   const paneContext = useOptionalPaneContext();
   const isFocusedPane = paneContext?.isFocused ?? true;
   const location = useLocation();
@@ -1503,7 +1506,7 @@ function RootComposeSurface({
       blockingProviderCliStatus === null
         ? undefined
         : {
-            message: providerCliBlockedReason(blockingProviderCliStatus),
+            message: providerCliBlockedReason(blockingProviderCliStatus, t),
             reason: blockingProviderCliStatus.installed
               ? "agent_update"
               : "agent_missing",

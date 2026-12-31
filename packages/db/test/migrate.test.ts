@@ -1961,6 +1961,7 @@ describe("migrate", () => {
         confirmDesktopQuit: true,
         showDiagnosticEvents: true,
         keepHistoryAfterContextClear: false,
+        language: "en",
         summarizeShellCommands: true,
         resumeThreadsAfterRestart: false,
         providerOrder: [],

@@ -83,6 +83,29 @@ function findDesktopSettingsServerSubmenu(
 }
 
 describe("application menu", () => {
+  it("switches Windows menu labels without changing commands or shortcuts", () => {
+    const openNewThread = vi.fn();
+    const args = menuArgs(() => {}, {
+      isMac: false,
+      accelerators: DEFAULT_APPLICATION_MENU_ACCELERATORS,
+      openNewThread,
+    });
+    const russian = buildApplicationMenuTemplate({ ...args, language: "ru" });
+    const english = buildApplicationMenuTemplate({ ...args, language: "en" });
+    const russianItem = (
+      russian.find((item) => item.label === "Файл")
+        ?.submenu as MenuItemConstructorOptions[]
+    ).find((item) => item.label === "Новый тред");
+    const englishItem = (
+      english.find((item) => item.label === "File")
+        ?.submenu as MenuItemConstructorOptions[]
+    ).find((item) => item.label === "New Thread");
+    expect(russianItem?.accelerator).toBe(englishItem?.accelerator);
+    expect(russianItem?.click).toBeDefined();
+    Reflect.apply(russianItem!.click!, undefined, []);
+    expect(openNewThread).toHaveBeenCalledOnce();
+  });
+
   it("closes a native panel when Electron omits its window", () => {
     vi.mocked(Menu.sendActionToFirstResponder).mockClear();
     const closeWindowOrSideTab = vi.fn();

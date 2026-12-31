@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import {
   useMemo,
   useRef,
@@ -97,8 +98,21 @@ export function SettingsSidebarContent({
     [pluginEntries],
   );
 
+  const { t } = useLingui();
+  const labels: Record<string, string> = {
+    Search: t`Search`,
+    "Search settings": t`Search settings`,
+    "Clear settings search": t`Clear settings search`,
+    "No settings found": t`No settings found`,
+    "Settings search results": t`Settings search results`,
+    Plugins: t`Plugins`,
+    "This phone": t`This phone`,
+    "This device": t`This device`,
+    Archived: t`Archived`,
+  };
   return (
     <SettingsSidebarFrame
+      translate={(text) => labels[text] ?? text}
       activePluginId={activePluginId}
       activeSection={activeSection}
       hiddenSettings={hiddenSettings}

@@ -1,3 +1,4 @@
+import { i18n } from "@/i18n/i18n";
 // @vitest-environment jsdom
 
 import { useLayoutEffect, useRef, type ReactNode } from "react";
@@ -1737,6 +1738,7 @@ describe("ModelReasoningPicker service tiers", () => {
           },
         ],
         {},
+        i18n._.bind(i18n),
       ),
     });
     openPicker();

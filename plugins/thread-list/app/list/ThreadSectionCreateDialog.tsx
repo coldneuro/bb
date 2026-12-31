@@ -1,3 +1,4 @@
+import { useTranslate } from "../language.js";
 import { useId, useState, type FormEvent, type RefObject } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -53,13 +54,14 @@ function ThreadSectionDialogContent({
   onSubmit,
   inputRef,
 }: ThreadSectionDialogContentProps) {
+  const t = useTranslate();
   const inputId = useId();
   const [name, setName] = useState("");
   const [hiddenErrorMessage, setHiddenErrorMessage] = useState<string | null>(
     null,
   );
   const { validationMessage, validate, clearMessage } = useNameValidation({
-    emptyMessage: "Section name cannot be empty.",
+    emptyMessage: t("Section name cannot be empty."),
   });
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -79,15 +81,17 @@ function ThreadSectionDialogContent({
   return (
     <>
       <DialogHeader>
-        <DialogTitle>New section</DialogTitle>
-        <DialogDescription>Create a section for threads.</DialogDescription>
+        <DialogTitle>{t("New section")}</DialogTitle>
+        <DialogDescription>
+          {t("Create a section for threads.")}
+        </DialogDescription>
       </DialogHeader>
       <form className="space-y-4" onSubmit={handleSubmit}>
         <div className="space-y-2">
           <Input
             ref={inputRef}
             id={inputId}
-            aria-label="Section name"
+            aria-label={t("Section name")}
             value={name}
             autoCapitalize="sentences"
             autoCorrect="off"
@@ -105,7 +109,7 @@ function ThreadSectionDialogContent({
         </div>
         <DialogFooter>
           <Button type="submit" disabled={pending}>
-            Create section
+            {t("Create section")}
           </Button>
         </DialogFooter>
       </form>

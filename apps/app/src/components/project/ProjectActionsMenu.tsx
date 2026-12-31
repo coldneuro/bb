@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { Icon } from "@bb/shared-ui/icon";
 import {
   ActionMenuItem,
@@ -55,6 +56,7 @@ export function ProjectActionsMenuItems({
     pickerHostId != null &&
     !findLocalPathProjectSourceForHost(project.sources, pickerHostId);
 
+  const { t } = useLingui();
   return (
     <>
       <ActionMenuItem
@@ -64,7 +66,7 @@ export function ProjectActionsMenuItems({
           void navigate(getSettingsTargetPath({ projectId: project.id }));
         }}
       >
-        Project settings
+        {t`Project settings`}
       </ActionMenuItem>
       <ActionMenuItem
         surface={surface}
@@ -74,7 +76,7 @@ export function ProjectActionsMenuItems({
           else requestRename(project);
         }}
       >
-        Rename
+        {t`Rename`}
       </ActionMenuItem>
       {showAddLocalPath ? (
         <ActionMenuItem
@@ -84,7 +86,7 @@ export function ProjectActionsMenuItems({
             requestAddLocalPath(project);
           }}
         >
-          Add local path
+          {t`Add local path`}
         </ActionMenuItem>
       ) : null}
       {extraActions?.(surface)}
@@ -97,7 +99,7 @@ export function ProjectActionsMenuItems({
           requestDelete(project);
         }}
       >
-        Remove
+        {t`Remove`}
       </ActionMenuItem>
     </>
   );
@@ -110,6 +112,7 @@ export function ProjectActionsMenu({
   onCloseAutoFocus,
   extraActions,
 }: ProjectActionsMenuProps) {
+  const { t } = useLingui();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -122,7 +125,7 @@ export function ProjectActionsMenu({
             triggerClassName,
             "data-[state=open]:bg-state-active data-[state=open]:text-foreground",
           )}
-          aria-label={`${project.name} actions`}
+          aria-label={t`${project.name} actions`}
           onClick={(event) => {
             event.stopPropagation();
           }}

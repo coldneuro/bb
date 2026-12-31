@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import {
   useCallback,
   useEffect,
@@ -82,6 +83,7 @@ export function RemotePathBrowser({
   onDirectoryChange,
   disabled = false,
 }: RemotePathBrowserProps) {
+  const { t } = useLingui();
   const [currentPath, setCurrentPath] = useState<string | null>(initialPath);
   const [isEditing, setIsEditing] = useState(false);
   const [editValue, setEditValue] = useState("");
@@ -249,12 +251,14 @@ export function RemotePathBrowser({
       <EmptyState
         icon="Spinner"
         iconMotion="spin"
-        message="Loading…"
+        message={t`Loading…`}
         className="px-2 py-3"
       />
     );
   } else if (entries.length === 0) {
-    body = <EmptyState message="This folder is empty." className="px-2 py-3" />;
+    body = (
+      <EmptyState message={t`This folder is empty.`} className="px-2 py-3" />
+    );
   } else {
     body = (
       <ul className="relative" style={{ height: entriesTotalSize }}>
@@ -317,7 +321,7 @@ export function RemotePathBrowser({
           <>
             <Input
               ref={editInputRef}
-              aria-label="Project path"
+              aria-label={t`Project path`}
               className="h-7 flex-1 text-xs"
               value={editValue}
               disabled={disabled}
@@ -338,7 +342,7 @@ export function RemotePathBrowser({
               variant="ghost"
               size="icon"
               className="size-7 shrink-0"
-              aria-label="Go to path"
+              aria-label={t`Go to path`}
               disabled={disabled}
               onClick={commitEditor}
             >
@@ -352,7 +356,7 @@ export function RemotePathBrowser({
               variant="ghost"
               size="icon"
               className="size-7 shrink-0"
-              aria-label="Go to parent folder"
+              aria-label={t`Go to parent folder`}
               disabled={interactionDisabled || !data?.parent}
               onClick={() => {
                 if (data?.parent) navigateTo(data.parent);
@@ -392,7 +396,7 @@ export function RemotePathBrowser({
                       </DropdownMenuTrigger>
                       <DropdownMenuContent
                         align="start"
-                        mobileTitle="Drive"
+                        mobileTitle={t`Drive`}
                         className="max-h-72 overflow-y-auto"
                       >
                         {roots.map((root) => (
@@ -428,7 +432,7 @@ export function RemotePathBrowser({
                 variant="ghost"
                 size="icon"
                 className="size-7 shrink-0"
-                aria-label="New folder"
+                aria-label={t`New folder`}
                 disabled={!canCreateFolderHere}
                 onClick={startCreatingFolder}
               >
@@ -440,7 +444,7 @@ export function RemotePathBrowser({
               variant="ghost"
               size="icon"
               className="size-7 shrink-0"
-              aria-label="Edit path"
+              aria-label={t`Edit path`}
               disabled={interactionDisabled}
               onClick={openEditor}
             >
@@ -460,7 +464,7 @@ export function RemotePathBrowser({
         {isCreatingFolder ? (
           <div
             role="group"
-            aria-label="Create new folder"
+            aria-label={t`Create new folder`}
             className="mb-1 flex flex-col gap-1"
           >
             <div className="flex items-center gap-2 px-2">
@@ -470,11 +474,11 @@ export function RemotePathBrowser({
               />
               <Input
                 ref={newFolderInputRef}
-                aria-label="New folder name"
+                aria-label={t`New folder name`}
                 className="-ml-1 h-7 min-w-0 flex-1 px-1 text-sm"
                 value={newFolderName}
                 disabled={interactionDisabled}
-                placeholder="Folder name"
+                placeholder={t`Folder name`}
                 onChange={(event) => {
                   setNewFolderName(event.target.value);
                   setNewFolderError(null);
@@ -495,7 +499,7 @@ export function RemotePathBrowser({
                   variant="ghost"
                   size="icon"
                   className="size-7 shrink-0"
-                  aria-label="Create folder"
+                  aria-label={t`Create folder`}
                   disabled={interactionDisabled}
                   onClick={commitNewFolder}
                 >
@@ -510,7 +514,7 @@ export function RemotePathBrowser({
                   variant="ghost"
                   size="icon"
                   className="size-7 shrink-0"
-                  aria-label="Cancel new folder"
+                  aria-label={t`Cancel new folder`}
                   disabled={interactionDisabled}
                   onClick={cancelCreatingFolder}
                 >

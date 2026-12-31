@@ -116,6 +116,20 @@ function parseAppSettingsRows(rows: readonly StoredSettingRow[]): AppSettings {
   return appSettingsSchema.parse(values);
 }
 
+export function saveInitialLanguage(
+  db: DbConnection,
+  language: AppSettings["language"],
+): void {
+  db.insert(appSettingsValues)
+    .values({
+      key: appSettingsKeySchema.enum.language,
+      value: JSON.stringify(language),
+      updatedAt: Date.now(),
+    })
+    .onConflictDoNothing()
+    .run();
+}
+
 export function setAppSettings(db: DbConnection, settings: AppSettings): void {
   const updatedAt = Date.now();
   db.transaction((transaction) => {

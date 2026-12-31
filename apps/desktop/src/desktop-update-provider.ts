@@ -3,11 +3,14 @@ import {
   type BbDesktopVersionFeedPlatform,
 } from "@bb/desktop-contract";
 
+export const IS_RUSSIAN_DESKTOP_BUILD =
+  process.env.BB_DESKTOP_RUSSIAN_BUILD === "1";
+
 type DesktopReleaseChannel = "latest" | "nightly";
 
 interface DesktopReleaseInfo {
-  appId: "dev.bb.desktop" | "dev.bb.desktop.nightly";
-  applicationName: "bb" | "bb Nightly";
+  appId: "dev.bb.desktop" | "dev.bb.desktop.nightly" | "dev.bb.desktop.ru";
+  applicationName: "bb" | "bb Nightly" | "bb RU";
   channel: DesktopReleaseChannel;
   iconFileName: "icon.png" | "icon-nightly.png";
   releaseTag: "desktop-latest" | "desktop-nightly";
@@ -48,9 +51,12 @@ function resolveBuiltDesktopReleaseChannel(
 export const DESKTOP_RELEASE_CHANNEL = resolveBuiltDesktopReleaseChannel(
   process.env.BB_DESKTOP_RELEASE_CHANNEL,
 );
-export const DESKTOP_RELEASE_INFO = createDesktopReleaseInfo(
-  DESKTOP_RELEASE_CHANNEL,
-);
+export const DESKTOP_RELEASE_INFO: DesktopReleaseInfo = {
+  ...createDesktopReleaseInfo(DESKTOP_RELEASE_CHANNEL),
+  ...(IS_RUSSIAN_DESKTOP_BUILD
+    ? { appId: "dev.bb.desktop.ru", applicationName: "bb RU" }
+    : {}),
+};
 const DESKTOP_UPDATE_RELEASE_BASE_URL =
   DESKTOP_RELEASE_INFO.updateReleaseBaseUrl;
 
@@ -86,6 +92,8 @@ interface ResolveDesktopUpdateSupportArgs {
 export function resolveDesktopUpdateSupport(
   args: ResolveDesktopUpdateSupportArgs,
 ): DesktopUpdateSupport {
+  if (IS_RUSSIAN_DESKTOP_BUILD)
+    return { autoUpdate: false, versionCheck: false };
   if (args.platform === "macos" || args.platform === "windows") {
     return { autoUpdate: true, versionCheck: true };
   }

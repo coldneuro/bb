@@ -1,9 +1,10 @@
+import { plural } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import type { Thread } from "@bb/domain";
 import {
   ConfirmDeleteDialog,
   ConfirmDeleteDialogContent,
 } from "@bb/shared-ui/confirm-delete-dialog";
-import { formatChildThreadCount } from "@/lib/child-thread-copy";
 
 export interface ThreadDeleteDialogTarget {
   threads: readonly Thread[];
@@ -56,27 +57,35 @@ export function ThreadDeleteDialogContent<
   onOpenChange,
   onDelete,
 }: ThreadDeleteDialogContentProps<Target>) {
+  const { t } = useLingui();
   const single = target.threads.length === 1;
-  const label = single ? "thread" : `${target.threads.length} threads`;
+  const count = target.threads.length;
+  const childCount = target.childThreadCount ?? 0;
 
   return (
     <ConfirmDeleteDialogContent
-      title={`Delete ${label}?`}
+      title={
+        single
+          ? t`Delete thread?`
+          : t`${plural(count, { one: "Delete # thread?", other: "Delete # threads?" })}`
+      }
       description={
         <>
           {target.childThreadCount ? (
             <>
-              {single ? "Its" : "Their"}{" "}
-              <span className="font-semibold">
-                {formatChildThreadCount(target.childThreadCount)}
-              </span>{" "}
-              will be deleted too.{" "}
+              {single
+                ? t`${plural(childCount, { one: "Its # child thread will be deleted too.", other: "Its # child threads will be deleted too." })}`
+                : t`${plural(childCount, { one: "Their # child thread will be deleted too.", other: "Their # child threads will be deleted too." })}`}{" "}
             </>
           ) : null}
-          This action cannot be undone.
+          {t`This action cannot be undone.`}
         </>
       }
-      confirmLabel={`Delete ${label}`}
+      confirmLabel={
+        single
+          ? t`Delete thread`
+          : t`${plural(count, { one: "Delete # thread", other: "Delete # threads" })}`
+      }
       pending={pending}
       onConfirm={() => onDelete(target)}
       onCancel={() => onOpenChange(false)}
