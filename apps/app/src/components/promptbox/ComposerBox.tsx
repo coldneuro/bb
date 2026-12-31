@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import {
   createContext,
   useCallback,
@@ -488,6 +489,7 @@ function useComposerRendererHostApi({
     }
     previousAttachmentPathsRef.current = paths;
   }, [draftAttachments]);
+  const { t } = useLingui();
   const inputSubmission = composerSubmission(submission, onSubmit);
   const hostState = useStableComposerHostState(
     composerHostState({
@@ -495,6 +497,7 @@ function useComposerRendererHostApi({
       attachments: attachments ?? {},
       voiceState: voice?.state ?? null,
       hasInput: draft.text.trim().length > 0 || draft.attachments.length > 0,
+      translate: t,
     }),
   );
   const submitForPlugin =
@@ -508,7 +511,7 @@ function useComposerRendererHostApi({
         current.text.trim().length === 0 &&
         current.attachments.length === 0
       ) {
-        throw new Error("Type a message first.");
+        throw new Error(t`Type a message first.`);
       }
       const onModifierSubmit = submission?.onModifierSubmit;
       const runsSteer =
@@ -519,7 +522,7 @@ function useComposerRendererHostApi({
       if (run === undefined || state.isSubmittingBlocked) {
         throw new Error(
           state.submittingBlockedReason ??
-            "This composer can't submit right now.",
+            t`This composer can't submit right now.`,
         );
       }
       await run(extras);
@@ -728,6 +731,7 @@ export function ComposerRendererHostProvider({
 }
 
 export function ComposerBox(props: ComposerBoxProps) {
+  const { t } = useLingui();
   const replacement = useComposerReplacement();
   const bootSettled = usePluginFrontendsSettled();
   const loadFailed = usePluginFrontendLoadFailed();
@@ -742,16 +746,17 @@ export function ComposerBox(props: ComposerBoxProps) {
   }, [pluginId]);
   const handleCrash = useCallback(
     (crashedPluginId: string) => {
-      appToast.error(`${registration?.title ?? "Composer"} crashed`, {
+      const composerTitle = registration?.title ?? t`Composer`;
+      appToast.error(t`${composerTitle} crashed`, {
         description:
           fallback === null
-            ? `The ${crashedPluginId} plugin's composer stopped working.`
-            : `The ${crashedPluginId} plugin's composer stopped working; showing ${fallback.title} until you reload it.`,
-        action: { label: "Reload", onClick: handleReload },
+            ? t`The ${crashedPluginId} plugin's composer stopped working.`
+            : t`The ${crashedPluginId} plugin's composer stopped working; showing ${fallback.title} until you reload it.`,
+        action: { label: t`Reload`, onClick: handleReload },
         duration: Number.POSITIVE_INFINITY,
       });
     },
-    [fallback, handleReload, registration?.title],
+    [fallback, handleReload, registration?.title, t],
   );
 
   if (registration === null) {

@@ -23,6 +23,7 @@ const VALUE_SETTING_CHANGES: {
   [K in ValueSetting]-?: (settings: AppSettings) => Pick<AppSettings, K>;
 } = {
   providerOrder: () => ({ providerOrder: ["codex", PROVIDER_ID] }),
+  language: (s) => ({ language: s.language === "ru" ? "en" : "ru" }),
   defaultProviderId: () => ({ defaultProviderId: "codex" }),
   providerCompletedTurnDisplay: () => ({
     providerCompletedTurnDisplay: { [PROVIDER_ID]: "flat" },

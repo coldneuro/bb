@@ -51,7 +51,7 @@ describe("electron-builder Windows config", () => {
     expect(config).toMatchObject({
       appId: "dev.bb.desktop.ru",
       productName: "bb RU",
-      artifactName: "bb-ru-${version}-${arch}.${ext}",
+      artifactName: "bb-ru-${version}-r3-${arch}.${ext}",
       extraMetadata: { name: "bb-ru" },
       publish: null,
     });

@@ -1,3 +1,4 @@
+import { useTranslate } from "../language";
 import {
   useEffect,
   useLayoutEffect,
@@ -104,8 +105,9 @@ function ThreadRelationPill({
 }: {
   relation: ExperimentalComposerThreadRelation;
 }) {
-  const label = THREAD_MENTION_RELATION_LABEL[relation];
-  const compactLabel = THREAD_MENTION_RELATION_COMPACT_LABEL[relation];
+  const t = useTranslate();
+  const label = t(THREAD_MENTION_RELATION_LABEL[relation]);
+  const compactLabel = t(THREAD_MENTION_RELATION_COMPACT_LABEL[relation]);
   return (
     <Pill variant="secondary" size="sm">
       {label === compactLabel ? (
@@ -255,7 +257,8 @@ function ThreadSuggestionRow({
 }: Omit<SuggestionRowProps, "primary" | "title"> & {
   item: ThreadMentionSuggestion;
 }) {
-  const threadTitle = item.title || "Untitled thread";
+  const t = useTranslate();
+  const threadTitle = item.title || t("Untitled thread");
   const displayTitle = useThreadTitleDisplayText(threadTitle);
   return (
     <SuggestionRow
@@ -267,10 +270,11 @@ function ThreadSuggestionRow({
 }
 
 function CloseSuggestionsButton({ onDismiss }: { onDismiss: () => void }) {
+  const t = useTranslate();
   return (
     <button
       type="button"
-      aria-label="Close suggestions"
+      aria-label={t("Close suggestions")}
       onMouseDown={(event) => event.preventDefault()}
       onClick={onDismiss}
       className="flex size-11 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-state-hover hover:text-foreground"
@@ -314,6 +318,7 @@ function MenuSectionHeader({
   refreshing?: boolean;
   onDismiss?: () => void;
 }) {
+  const t = useTranslate();
   return (
     <div
       className={cn(
@@ -324,10 +329,10 @@ function MenuSectionHeader({
       )}
     >
       <span className="flex min-w-0 items-center gap-1.5">
-        <span>{label}</span>
+        <span>{t(label)}</span>
         <span
           role="status"
-          aria-label={refreshing ? "Updating results" : undefined}
+          aria-label={refreshing ? t("Updating results") : undefined}
           className={cn("flex", !refreshing && "invisible")}
         >
           <ActivityMotion
@@ -361,10 +366,11 @@ function MentionResults({
   onDismiss,
   itemRefs,
 }: MentionResultsProps) {
+  const t = useTranslate();
   if (groups.length === 0) {
     return (
       <MenuStatusRow onDismiss={onDismiss} className="text-muted-foreground">
-        No matching mentions
+        {t("No matching mentions")}
       </MenuStatusRow>
     );
   }
@@ -389,7 +395,7 @@ function MentionResults({
                 let secondaryContextKind: SecondaryContextKind | null = null;
 
                 if (item.kind === "thread") {
-                  primary = item.title || "Untitled thread";
+                  primary = item.title || t("Untitled thread");
                   secondaryContext = item.projectName;
                   secondaryContextKind =
                     item.projectName === null ? null : "project";
@@ -666,6 +672,7 @@ export function MentionMenu({
   onApply,
   onDismiss,
 }: MentionMenuProps) {
+  const t = useTranslate();
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -691,7 +698,7 @@ export function MentionMenu({
             onDismiss={onDismiss}
             className="text-muted-foreground"
           >
-            Type to search mentions
+            {t("Type to search mentions")}
           </MenuStatusRow>
         ) : innerState.kind === "loading" ? (
           <MenuStatusRow
@@ -705,15 +712,15 @@ export function MentionMenu({
             />
             <span>
               {state.trigger === "command"
-                ? "Searching commands…"
-                : "Searching mentions…"}
+                ? t("Searching commands…")
+                : t("Searching mentions…")}
             </span>
           </MenuStatusRow>
         ) : innerState.kind === "error" ? (
           <MenuStatusRow onDismiss={onDismiss} className="text-destructive">
             {state.trigger === "command"
-              ? "Failed to load commands"
-              : "Failed to load suggestions"}
+              ? t("Failed to load commands")
+              : t("Failed to load suggestions")}
           </MenuStatusRow>
         ) : state.trigger === "command" ? (
           state.state.kind === "results" ? (

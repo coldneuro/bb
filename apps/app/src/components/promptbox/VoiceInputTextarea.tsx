@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { useEffect, useRef } from "react";
 import { Button } from "@bb/shared-ui/button";
 import { ActivityMotion } from "@bb/shared-ui/activity-motion";
@@ -25,6 +26,7 @@ export function VoiceInputTextarea({
   className,
   ...props
 }: VoiceInputTextareaProps) {
+  const { t } = useLingui();
   const mountedRef = useRef(true);
   const latestRef = useRef({ value, onValueChange, onVoiceInputActiveChange });
   useEffect(() => {
@@ -91,8 +93,8 @@ export function VoiceInputTextarea({
                 variant="ghost"
                 aria-label={
                   voice.isProcessing
-                    ? "Cancel transcription"
-                    : "Cancel recording"
+                    ? t`Cancel transcription`
+                    : t`Cancel recording`
                 }
                 className="size-8 rounded-full p-0 max-md:pointer-coarse:size-10"
                 onClick={voice.cancel}
@@ -107,7 +109,7 @@ export function VoiceInputTextarea({
                 />
               </div>
               <span className="sr-only" aria-live="polite">
-                {voice.isProcessing ? "Transcribing" : "Recording"}
+                {voice.isProcessing ? t`Transcribing` : t`Recording`}
               </span>
               <Button
                 type="button"
@@ -115,8 +117,8 @@ export function VoiceInputTextarea({
                 variant="secondary"
                 aria-label={
                   voice.isProcessing
-                    ? "Transcribing voice input"
-                    : "Stop and add text"
+                    ? t`Transcribing voice input`
+                    : t`Stop and add text`
                 }
                 className="size-8 rounded-md p-0 max-md:pointer-coarse:size-10"
                 disabled={disabled || voice.isProcessing}
@@ -141,7 +143,7 @@ export function VoiceInputTextarea({
                 type="button"
                 size="icon"
                 variant="ghost"
-                aria-label="Start voice input"
+                aria-label={t`Start voice input`}
                 className="size-8 rounded-md p-0 max-md:pointer-coarse:size-10"
                 disabled={disabled}
                 onClick={() => {

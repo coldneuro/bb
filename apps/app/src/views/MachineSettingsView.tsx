@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { MachineLifecycleNoticeContent } from "@/components/machines/MachineLifecycleNotice";
 import { useMemo, useState, type ComponentProps } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -241,6 +242,7 @@ export function MachineSettingsHeader({
 }
 
 export function MachineSettingsView() {
+  const { t } = useLingui();
   const { hostId } = useParams<{ hostId: string }>();
   const navigate = useNavigate();
   const [openedAt] = useState(Date.now);
@@ -355,7 +357,7 @@ export function MachineSettingsView() {
     );
   }
 
-  const updateStatus = formatHostUpdateStatus(host);
+  const updateStatus = formatHostUpdateStatus(host, t);
   const lastServerMove = serverMoveStatus.data?.lastMove ?? null;
 
   return (

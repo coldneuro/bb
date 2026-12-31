@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -8,17 +8,24 @@ import {
   findEmptyTranslations,
   parsePoFile,
 } from "../src/i18n/po-catalog.ts";
+import { checkUntranslatedStrings } from "./i18n-untranslated-strings.mjs";
 
 const appDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_LOCALE = "en";
 const TARGET_LOCALES = ["ru"];
 
-function readCatalog(locale) {
-  return parsePoFile(
-    readFileSync(join(appDir, "locales", locale, "messages.po"), "utf8"),
-  );
+function catalogPath(locale) {
+  return join(appDir, "locales", locale, "messages.po");
 }
 
+function readCatalog(locale) {
+  return parsePoFile(readFileSync(catalogPath(locale), "utf8"));
+}
+
+const committedCatalogs = [SOURCE_LOCALE, ...TARGET_LOCALES].map((locale) => ({
+  path: catalogPath(locale),
+  text: readFileSync(catalogPath(locale), "utf8"),
+}));
 const before = readCatalog(SOURCE_LOCALE);
 
 const linguiCli = new URL("./lingui.js", import.meta.resolve("@lingui/cli"));
@@ -30,6 +37,10 @@ const extract = spawnSync(
     encoding: "utf8",
   },
 );
+const after = extract.status === 0 ? readCatalog(SOURCE_LOCALE) : before;
+for (const catalog of committedCatalogs) {
+  writeFileSync(catalog.path, catalog.text);
+}
 if (extract.status !== 0) {
   console.error(extract.stdout);
   console.error(extract.stderr);
@@ -37,12 +48,9 @@ if (extract.status !== 0) {
   process.exit(1);
 }
 
-const problems = [];
+const problems = checkUntranslatedStrings();
 
-const { added } = diffKeySets(
-  activeKeySet(before),
-  activeKeySet(readCatalog(SOURCE_LOCALE)),
-);
+const { added } = diffKeySets(activeKeySet(before), activeKeySet(after));
 if (added.length > 0) {
   problems.push(
     `Messages found in code but missing from the committed catalogs (${added.length}). Run "pnpm --filter @bb/app i18n:extract", translate them in locales/*/messages.po and commit:\n` +

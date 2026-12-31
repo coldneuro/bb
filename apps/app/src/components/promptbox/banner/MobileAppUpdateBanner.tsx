@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { Button } from "@bb/shared-ui/button";
 import {
   RECOMMENDED_MOBILE_APP,
@@ -11,9 +12,10 @@ export function MobileAppUpdateBanner({
 }: {
   install: MobileAppInstall;
 }) {
+  const { t } = useLingui();
   return (
     <ProviderRequirementBanner
-      title="Update the bb app"
+      title={t`Update the bb app`}
       description={`${RECOMMENDED_MOBILE_APP.updateReason} ${RECOMMENDED_MOBILE_APP.updateBenefit}`}
       action={
         <Button
@@ -22,7 +24,7 @@ export function MobileAppUpdateBanner({
           className="h-8 shrink-0 px-3"
           onClick={() => openUrlInExternalBrowser(install.downloadUrl)}
         >
-          Get the latest app
+          {t`Get the latest app`}
         </Button>
       }
     />

@@ -1,10 +1,12 @@
+import { msg } from "@lingui/core/macro";
+import type { Translate } from "@/i18n/translate";
 import type { ProviderInfo } from "@bb/domain";
 
 export const SERVER_PLACED_THREAD_ENVIRONMENT = {
   type: "project-default",
 } as const;
 
-export const SERVER_PLACED_NO_PROJECT_LABEL = "Agent chooses";
+export const SERVER_PLACED_NO_PROJECT_LABEL = msg`Agent chooses`;
 export const SERVER_PLACED_NO_PROJECT_ICON = "FolderSearch";
 
 export function findServerPlacedProvider(
@@ -30,6 +32,7 @@ export function resolveServerPlacedSignInPrompt(args: {
   isLoadingModels: boolean;
   modelLoadFailed: boolean;
   modelCount: number;
+  translate: Translate;
 }): ServerPlacedSignInPrompt | null {
   const { provider } = args;
   if (
@@ -43,7 +46,7 @@ export function resolveServerPlacedSignInPrompt(args: {
   }
   return {
     pluginId: provider.pluginId,
-    title: `${provider.displayName} has no model to use yet`,
+    title: args.translate(msg`${provider.displayName} has no model to use yet`),
     description: provider.strings.signInHint,
   };
 }

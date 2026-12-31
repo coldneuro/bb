@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  resolveCurrentDevInstanceConfig,
+  resolveDevInstanceConfigFromEnv,
   toDevProcessEnv,
 } from "@bb/config/runtime";
 import { forwardSignalsAndMirrorExit } from "./child-process-helpers.mjs";
@@ -51,7 +51,10 @@ async function isViteDevServerReachable(appUrl) {
   }
 }
 
-const devConfig = resolveCurrentDevInstanceConfig(repoRoot);
+const devConfig = resolveDevInstanceConfigFromEnv({
+  env: process.env,
+  repoRoot,
+});
 const childEnv = createElectronAppEnv(process.env, devConfig);
 const dataDir = devConfig.dataDir;
 const desktopUserDataDir = resolveDesktopUserDataDir(childEnv, dataDir);

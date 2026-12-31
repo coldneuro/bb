@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { delimiter } from "node:path";
-import { defaultFeatureFlags } from "@bb/domain";
+import {
+  appLanguageSchema,
+  defaultFeatureFlags,
+  type AppLanguage,
+} from "@bb/domain";
 import { DEFAULTS } from "./defaults.js";
 import {
   APP_UPDATE_MODE_ENV_NAME,
@@ -60,6 +64,16 @@ function parseAppSurfaceEnvValue(args: EnvVarParseArgs): AppSurface {
     return parsed;
   }
   throw new Error(`${args.name} must be one of ${formatAppSurfaceValues()}`);
+}
+
+function parseAppLanguageEnvValue(args: EnvVarParseArgs): AppLanguage {
+  const parsed = appLanguageSchema.safeParse(args.value);
+  if (parsed.success) {
+    return parsed.data;
+  }
+  throw new Error(
+    `${args.name} must be one of ${appLanguageSchema.options.join(", ")}`,
+  );
 }
 
 function parseAppUpdateModeEnvValue(args: EnvVarParseArgs): AppUpdateMode {
@@ -301,6 +315,13 @@ export const BB_SKIP_ONBOARDING_ENV = defineEnvVar<boolean>({
     "Mark first-run setup as completed at server startup so the setup screen is skipped. Settings can still replay it.",
   name: "BB_SKIP_ONBOARDING",
   parse: parseBooleanEnvValue,
+});
+
+export const BB_DEFAULT_LANGUAGE_ENV = defineEnvVar<AppLanguage>({
+  description:
+    "Interface language saved at server startup when this data directory has no saved language yet. A language chosen in Settings always wins.",
+  name: "BB_DEFAULT_LANGUAGE",
+  parse: parseAppLanguageEnvValue,
 });
 
 export const BB_TELEMETRY_ENV = defineEnvVar<boolean>({

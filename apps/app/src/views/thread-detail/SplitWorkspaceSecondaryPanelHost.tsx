@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { preloadThreadSecondaryPanel } from "@/components/secondary-panel/lazySecondaryPanelComponents";
 import {
   useCallback,
@@ -202,7 +203,8 @@ export function SplitWorkspaceSecondaryPanelHost({
   };
 
   const transitionsReady = model?.transitionsReady ?? true;
-  const toggleLabel = isOpen ? "Hide right panel" : "Show right panel";
+  const { t } = useLingui();
+  const toggleLabel = isOpen ? t`Hide right panel` : t`Show right panel`;
   const toggleIconName = RIGHT_PANEL_TOGGLE_ICON_NAME;
   const showsCornerToggle = !isPaneMaximized && !(isOpen && model !== null);
   const pinsCornerToggle = showsCornerToggle && !isOpen;

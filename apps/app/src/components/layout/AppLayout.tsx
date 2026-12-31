@@ -260,6 +260,7 @@ function SidebarTriggerOverlay({
   reserveMacosTrafficLights,
   usesDesktopChrome,
 }: SidebarTriggerOverlayProps) {
+  const { t } = useLingui();
   const isCompactViewport = useIsCompactViewport();
   const { openMobile } = useSidebar();
   const isFramed = useIsSidebarFramed();
@@ -270,8 +271,8 @@ function SidebarTriggerOverlay({
   const shortcut = useAppCommandShortcut("sidebar.toggle");
   const triggerProps = {
     "aria-label": shortcut
-      ? `Toggle sidebar (${shortcut.label})`
-      : "Toggle sidebar",
+      ? t`Toggle sidebar (${shortcut.label})`
+      : t`Toggle sidebar`,
     "aria-keyshortcuts": shortcut?.ariaKeyshortcuts,
   };
   if (isFramed) {

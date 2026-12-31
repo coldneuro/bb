@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { useId } from "react";
 import { cn } from "@bb/shared-ui/lib/utils";
 import type { TimelineWorkflowWorkRow } from "@bb/server-contract";
@@ -33,6 +34,7 @@ export function ThreadWorkflowStack({
   expandedWorkflowIds,
   onToggleWorkflow,
 }: ThreadWorkflowStackProps) {
+  const { t } = useLingui();
   const listId = useId();
   const { triggerRef, collapseRef, onTriggerClick, onCollapseClick } =
     useDisclosureFocusHandoff(isStackExpanded, onToggleStack);
@@ -46,7 +48,7 @@ export function ThreadWorkflowStack({
     return (
       <PromptStackPeekLayers hiddenCount={running.length - 1}>
         <PromptStackCard
-          ariaLabel="Workflows"
+          ariaLabel={t`Workflows`}
           className="overflow-hidden"
           style={{ minHeight: PROMPT_STACK_CARD_ROW_HEIGHT }}
         >
@@ -54,7 +56,7 @@ export function ThreadWorkflowStack({
             ref={triggerRef}
             type="button"
             aria-expanded="false"
-            aria-label={`${running.length} workflows running. Show all`}
+            aria-label={t`${running.length} workflows running. Show all`}
             onClick={onTriggerClick}
             className={cn(
               PROMPT_STACK_CARD_HEADER_BUTTON_CLASS,
@@ -84,7 +86,7 @@ export function ThreadWorkflowStack({
         <PromptStackCollapseRow
           buttonRef={collapseRef}
           controlsId={listId}
-          label={`Collapse ${running.length} workflows`}
+          label={t`Collapse ${running.length} workflows`}
           onCollapse={onCollapseClick}
         />
       ) : null}

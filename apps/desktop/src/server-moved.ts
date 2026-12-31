@@ -1,3 +1,4 @@
+import { say } from "./native-text.js";
 import { watch as watchDirectory } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -296,8 +297,14 @@ export function formatServerMovedNotice(
   move: DesktopServerMove,
 ): ServerMovedNotice {
   return {
-    detail: "bb now opens there. This computer stays connected.",
-    message: `Your bb server moved to ${move.toHostName}`,
+    detail: say(
+      "bb now opens there. This computer stays connected.",
+      "Теперь bb открывается там. Этот компьютер остаётся подключённым.",
+    ),
+    message: say(
+      `Your bb server moved to ${move.toHostName}`,
+      `Сервер bb перенесён на ${move.toHostName}`,
+    ),
   };
 }
 

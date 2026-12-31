@@ -137,8 +137,8 @@ interface FaviconColorOption {
 
 interface LocalOpenTargetPreferenceDefinition {
   capability: WorkspaceOpenTargetCapability;
-  emptyDescription: string;
-  label: string;
+  emptyDescription: MessageDescriptor;
+  label: MessageDescriptor;
 }
 
 interface LocalOpenTargetPreferenceControlProps {
@@ -397,14 +397,14 @@ function FaviconColorSettingsControl({
 
 const DIRECTORY_TARGET_PREFERENCE: LocalOpenTargetPreferenceDefinition = {
   capability: "openDirectory",
-  emptyDescription: "No local app can open directories.",
-  label: "Directory default",
+  emptyDescription: msg`No local app can open directories.`,
+  label: msg`Directory default`,
 };
 
 const FILE_TARGET_PREFERENCE: LocalOpenTargetPreferenceDefinition = {
   capability: "openFile",
-  emptyDescription: "No local app can open files.",
-  label: "File default",
+  emptyDescription: msg`No local app can open files.`,
+  label: msg`File default`,
 };
 
 function LocalOpenTargetPreferenceControl({
@@ -413,6 +413,8 @@ function LocalOpenTargetPreferenceControl({
   preferredTargetId,
   targets,
 }: LocalOpenTargetPreferenceControlProps) {
+  const { t } = useLingui();
+  const label = t(definition.label);
   const compatibleTargets = useMemo(
     () =>
       targets.filter((target) =>
@@ -433,23 +435,23 @@ function LocalOpenTargetPreferenceControl({
     [definition.capability, preferredTargetId, targets],
   );
   const unavailableMessage =
-    compatibleTargets.length === 0 ? definition.emptyDescription : null;
+    compatibleTargets.length === 0 ? t(definition.emptyDescription) : null;
   const selectedTargetId = resolvedTarget?.id ?? preferredTargetId;
   const buttonLabel =
     resolvedTarget?.label ??
     (preferredTargetId
       ? getWorkspaceOpenTargetFallbackLabel(preferredTargetId)
-      : "Unavailable");
+      : t`Unavailable`);
 
   return (
-    <SettingsWithControl label={definition.label}>
+    <SettingsWithControl label={label}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
             variant="outline"
             size="sm"
             className={SETTINGS_DROPDOWN_TRIGGER_CLASS}
-            aria-label={definition.label}
+            aria-label={label}
           >
             <span className="flex min-w-0 items-center gap-2">
               {selectedTargetId ? (
@@ -531,6 +533,7 @@ export function LocalOpenTargetSettingsSection({
   onRequestAccess,
   targets,
 }: LocalOpenTargetSettingsSectionProps) {
+  const { t } = useLingui();
   const [accessRequestPending, setAccessRequestPending] = useState(false);
 
   if (accessState === "unavailable") {
@@ -544,24 +547,24 @@ export function LocalOpenTargetSettingsSection({
     const accessDenied = accessState === "denied";
     const accessAvailable = accessState === "available";
     const descriptionText = accessDenied
-      ? "Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb."
+      ? t`Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb.`
       : accessAvailable
-        ? "bb couldn’t connect to its local editor helper. Make sure the bb desktop app or CLI is running on this device, then retry. If it is already running, a remote browser origin may need to be configured."
-        : "Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access.";
+        ? t`bb couldn’t connect to its local editor helper. Make sure the bb desktop app or CLI is running on this device, then retry. If it is already running, a remote browser origin may need to be configured.`
+        : t`Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access.`;
     const buttonLabel = accessRequestPending
       ? accessAvailable
-        ? "Retrying…"
-        : "Enabling…"
+        ? t`Retrying…`
+        : t`Enabling…`
       : accessDenied
-        ? "Blocked"
+        ? t`Blocked`
         : accessAvailable
-          ? "Retry"
-          : "Enable";
+          ? t`Retry`
+          : t`Enable`;
 
     return (
-      <SettingsSection title="Default apps">
+      <SettingsSection title={t`Default apps`}>
         <SettingsWithControl
-          label="Local editor integration"
+          label={t`Local editor integration`}
           description={
             <>
               {descriptionText}{" "}
@@ -575,7 +578,7 @@ export function LocalOpenTargetSettingsSection({
                   openUrlInExternalBrowser(LOCAL_EDITOR_INTEGRATION_DOCS_URL);
                 }}
               >
-                Setup guide
+                {t`Setup guide`}
                 <Icon
                   name="ExternalLink"
                   className="size-3 shrink-0"
@@ -600,7 +603,7 @@ export function LocalOpenTargetSettingsSection({
   }
 
   return (
-    <SettingsSection title="Default apps">
+    <SettingsSection title={t`Default apps`}>
       <div className="space-y-5">
         <LocalOpenTargetPreferenceControl
           definition={DIRECTORY_TARGET_PREFERENCE}
@@ -1133,7 +1136,7 @@ export function GeneralSettingsSection({
           />
         </SettingsWithControl>
       </SettingsSection>
-      <SettingsSection title="Git">
+      <SettingsSection title={t`Git`}>
         <div className="space-y-5">
           <ManagedBranchPrefixSetting
             value={managedBranchPrefix}

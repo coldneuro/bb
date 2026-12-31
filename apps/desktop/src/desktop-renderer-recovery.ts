@@ -1,3 +1,4 @@
+import { say } from "./native-text.js";
 import type {
   Event,
   RenderProcessGoneDetails,
@@ -25,6 +26,17 @@ const REASON_DESCRIPTIONS: Record<RendererGoneReason, string> = {
   "launch-failed": "could not start",
   "memory-eviction": "was closed to free memory",
   oom: "ran out of memory",
+};
+
+const RUSSIAN_REASON_DESCRIPTIONS: Record<RendererGoneReason, string> = {
+  "abnormal-exit": "неожиданно завершилась",
+  "clean-exit": "неожиданно завершилась",
+  crashed: "аварийно завершилась",
+  "integrity-failure": "не прошла проверку целостности кода",
+  killed: "остановлена системой",
+  "launch-failed": "не смогла запуститься",
+  "memory-eviction": "закрыта для освобождения памяти",
+  oom: "исчерпала память",
 };
 
 export interface RecoverableWebContents {
@@ -81,12 +93,17 @@ function crashPageUrl(
     automaticReloads === 0
       ? `${cause}.`
       : `${cause} again after bb reloaded it ${automaticReloads === 1 ? "once" : `${automaticReloads} times`}.`;
+  const russianCause = `Страница окна ${RUSSIAN_REASON_DESCRIPTIONS[reason]}`;
+  const russianDetails =
+    automaticReloads === 0
+      ? `${russianCause}.`
+      : `${russianCause} снова после автоматической перезагрузки (попыток: ${automaticReloads}).`;
   return createLocalViewUrl({
     viewModel: {
-      details,
+      details: say(details, russianDetails),
       kind: "renderer-crash",
       reloadHref: CRASH_PAGE_RELOAD_URL,
-      title: "This window stopped working",
+      title: say("This window stopped working", "Это окно перестало работать"),
     },
   });
 }

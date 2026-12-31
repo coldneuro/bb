@@ -1695,9 +1695,9 @@ function ProjectListComponent({
     >
       {sectionDeleteDialog.target ? (
         <ConfirmDeleteDialogContent
-          title="Remove section?"
-          description="Threads in this section will move back to Threads."
-          confirmLabel="Remove section"
+          title={t("Remove section?")}
+          description={t("Threads in this section will move back to Threads.")}
+          confirmLabel={t("Remove section")}
           pending={isDeleteThreadSectionPending}
           onConfirm={handleConfirmRemoveThreadSection}
           onCancel={sectionDeleteDialog.onClose}
@@ -1820,13 +1820,13 @@ function ProjectListComponent({
             size="sm"
             disabled={page.isFetchingNextPage}
             onClick={() => void page.fetchNextPage()}
-            aria-label="Load more threads"
+            aria-label={t("Load more threads")}
           >
             {page.isFetchingNextPage
-              ? "Loading…"
+              ? t("Loading…")
               : page.isFetchNextPageError
-                ? "Retry loading"
-                : "Load more threads"}
+                ? t("Retry loading")
+                : t("Load more threads")}
           </Button>
         )}
         {archived !== null && (
@@ -1834,8 +1834,8 @@ function ProjectListComponent({
             {status === "ready" && archived.status !== "ready" && (
               <div role="status">
                 {archived.status === "error"
-                  ? "Archived threads unavailable"
-                  : "Loading archived threads…"}
+                  ? t("Archived threads unavailable")
+                  : t("Loading archived threads…")}
               </div>
             )}
             {archived.hasNextPage && (
@@ -1844,13 +1844,13 @@ function ProjectListComponent({
                 size="sm"
                 disabled={archived.isFetchingNextPage}
                 onClick={() => void archived.fetchNextPage()}
-                aria-label="Load more archived threads"
+                aria-label={t("Load more archived threads")}
               >
                 {archived.isFetchingNextPage
-                  ? "Loading…"
+                  ? t("Loading…")
                   : archived.isFetchNextPageError
-                    ? "Retry loading"
-                    : "Show more"}
+                    ? t("Retry loading")
+                    : t("Show more")}
               </Button>
             )}
           </>

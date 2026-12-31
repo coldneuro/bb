@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { useRef, useState, type ComponentProps } from "react";
 import { cn } from "@bb/shared-ui/lib/utils";
 import { Button } from "@bb/shared-ui/button";
@@ -13,6 +14,7 @@ export function VoiceInputButton({
 }: ComponentProps<typeof Button> & {
   warning: string | null;
 }) {
+  const { t } = useLingui();
   const [open, setOpen] = useState(false);
   const [recoveredWarning, setRecoveredWarning] = useState<string | null>(null);
   const visibleWarning = recoveredWarning === warning ? null : warning;
@@ -34,7 +36,7 @@ export function VoiceInputButton({
                 className={cn("relative", props.className)}
                 aria-label={
                   visibleWarning
-                    ? "Microphone warning: open voice preferences"
+                    ? t`Microphone warning: open voice preferences`
                     : props["aria-label"]
                 }
                 onClick={(event) => {
@@ -77,11 +79,11 @@ export function VoiceInputButton({
                 <>
                   <span className="block">{visibleWarning}</span>
                   <span className="block">
-                    Click to open voice preferences.
+                    {t`Click to open voice preferences.`}
                   </span>
                 </>
               ) : (
-                "Start voice input · Right-click for voice preferences"
+                t`Start voice input · Right-click for voice preferences`
               )}
             </TooltipContent>
           </Tooltip>

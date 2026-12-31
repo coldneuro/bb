@@ -1,3 +1,5 @@
+import { formatQuitConfirmation } from "./desktop-quit-text.js";
+import { say, setNativeLanguage } from "./native-text.js";
 import { resolveBbAppRuntimeState } from "../../../packages/bb-app/src/launcher.js";
 import { pathToFileURL } from "node:url";
 import { spawnHostProcess as spawn, hostToolchain } from "@bb/process-utils";
@@ -221,6 +223,7 @@ import {
   IS_RUSSIAN_DESKTOP_BUILD,
   resolveDesktopUpdateSupport,
 } from "./desktop-update-provider.js";
+import { applyRussianBuildEnv } from "./russian-build-env.js";
 import type { DesktopUpdateService } from "./desktop-update-scheduler.js";
 import {
   createDesktopAutoUpdateService,
@@ -443,7 +446,11 @@ let desktopBrowserBroker: DesktopBrowserBroker | null = null;
 let desktopBrowserBrokerClient: ReturnType<
   typeof createDesktopBrowserBrokerClient
 > | null = null;
-let currentMenuLanguage: AppLanguage = defaultAppSettings.language;
+let currentMenuLanguage: AppLanguage =
+  IS_RUSSIAN_DESKTOP_BUILD || process.env.BB_DEFAULT_LANGUAGE === "ru"
+    ? "ru"
+    : defaultAppSettings.language;
+setNativeLanguage(currentMenuLanguage);
 let currentAppKeybindings: AppKeybindings = STARTUP_RELOAD_KEYBINDINGS;
 let currentApplicationMenuAccelerators = DEFAULT_APPLICATION_MENU_ACCELERATORS;
 let desktopUpdateService: DesktopUpdateService | null = null;
@@ -545,6 +552,7 @@ function readDesktopAboutFacts(applicationName: string): DesktopAboutFacts {
     osType: osType(),
     platform: process.platform,
     pluginSdkVersion: process.env.BB_DESKTOP_PLUGIN_SDK_VERSION ?? "",
+    russianRevision: process.env.BB_DESKTOP_RUSSIAN_REVISION ?? "",
     version: getDesktopVersion(process.env.BB_DESKTOP_VERSION),
   };
 }
@@ -691,12 +699,16 @@ function sendDesktopWindowStateChanged(
   );
 }
 
+if (IS_RUSSIAN_DESKTOP_BUILD) {
+  applyRussianBuildEnv({ env: process.env, homeDir: homedir() });
+}
+
 const desktopLogger = createDesktopLogger({ logDir: formatLogDirectory() });
 
 function resolveDataDirFromEnv(args: ResolveDataDirFromEnvArgs): string {
   const rawDataDir = args.env.BB_DATA_DIR?.trim();
   if (rawDataDir === undefined || rawDataDir.length === 0) {
-    return join(args.homeDir, IS_RUSSIAN_DESKTOP_BUILD ? ".bb-ru" : ".bb");
+    return join(args.homeDir, ".bb");
   }
   if (rawDataDir === "~") {
     return args.homeDir;
@@ -719,11 +731,11 @@ function formatLogDirectory(): string {
 
 function formatExitResult(result: BbAppProcessExit): string {
   if (result.code !== null) {
-    return `exit code ${result.code}`;
+    return say(`exit code ${result.code}`, `код выхода ${result.code}`);
   }
   return result.signal === null
-    ? "without an exit code"
-    : `signal ${result.signal}`;
+    ? say("without an exit code", "без кода выхода")
+    : say(`signal ${result.signal}`, `сигнал ${result.signal}`);
 }
 
 function createDesktopPathContext(): DesktopPathContext {
@@ -1119,6 +1131,7 @@ async function refreshSystemConfig(
       return;
     }
     currentMenuLanguage = config.language;
+    setNativeLanguage(currentMenuLanguage);
     currentAppKeybindings = config.keybindings;
     currentApplicationMenuAccelerators = resolveApplicationMenuAccelerators(
       currentAppKeybindings,
@@ -1795,7 +1808,7 @@ async function runStartupAction(
       actions: [],
       details: error instanceof Error ? error.message : String(error),
       logs: "",
-      title: "Could not open bb",
+      title: say("Could not open bb", "Не удалось открыть bb"),
     });
   } finally {
     startupActionPending = false;
@@ -1820,7 +1833,9 @@ function openConnectSignIn(parentWindow: BrowserWindow | null): void {
     height: 720,
     parent: parentWindow ?? undefined,
     title:
-      targetUrl === null ? "Sign in to bb Connect" : "Reconnect bb Connect",
+      targetUrl === null
+        ? say("Sign in to bb Connect", "Вход в bb Connect")
+        : say("Reconnect bb Connect", "Повторное подключение к bb Connect"),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -1903,14 +1918,26 @@ async function selectBuiltinServer(): Promise<void> {
 async function loadServerMovedView(move: DesktopServerMove): Promise<void> {
   await loadActionView({
     actions: [
-      { id: "open-moved-server", label: `Open ${move.toHostName}` },
-      { id: "choose-server", label: "Choose server…" },
+      {
+        id: "open-moved-server",
+        label: say(`Open ${move.toHostName}`, `Открыть ${move.toHostName}`),
+      },
+      { id: "choose-server", label: say("Choose server…", "Выбрать сервер…") },
     ],
     details: move.oldCopyKept
-      ? "The old copy on this computer is locked after the move."
-      : "The old copy on this computer was deleted.",
+      ? say(
+          "The old copy on this computer is locked after the move.",
+          "Старая копия на этом компьютере заблокирована после переноса.",
+        )
+      : say(
+          "The old copy on this computer was deleted.",
+          "Старая копия на этом компьютере удалена.",
+        ),
     logs: "",
-    title: `bb moved to ${move.toHostName}`,
+    title: say(
+      `bb moved to ${move.toHostName}`,
+      `bb перенесён на ${move.toHostName}`,
+    ),
   });
 }
 
@@ -1949,14 +1976,23 @@ async function applyServerTarget(): Promise<void> {
     if (!attached) {
       await loadStartupError({
         actions: [
-          { id: "retry", label: "Try again" },
-          { id: "choose-server", label: "Choose server…" },
+          { id: "retry", label: say("Try again", "Повторить") },
+          {
+            id: "choose-server",
+            label: say("Choose server…", "Выбрать сервер…"),
+          },
         ],
-        details:
+        details: say(
           `Could not connect to the local bb server on ${process.platform === "darwin" ? "this Mac" : "this computer"}. ` +
-          "Check that the port is free or that a compatible bb server is running.",
+            "Check that the port is free or that a compatible bb server is running.",
+          `Не удалось подключиться к локальному серверу bb на ${process.platform === "darwin" ? "этом Mac" : "этом компьютере"}. ` +
+            "Проверьте, что порт свободен или что запущен совместимый сервер bb.",
+        ),
         logs: "",
-        title: "Could not connect to bb server",
+        title: say(
+          "Could not connect to bb server",
+          "Не удалось подключиться к серверу bb",
+        ),
       });
       refreshApplicationMenu();
       return;
@@ -1990,21 +2026,38 @@ async function applyServerTarget(): Promise<void> {
             ? [
                 {
                   id: "reconnect-connect" as const,
-                  label: "Reconnect",
+                  label: say("Reconnect", "Подключиться снова"),
                 },
               ]
-            : [{ id: "retry" as const, label: "Try again" }]),
-          { id: "choose-server", label: "Choose server…" },
+            : [{ id: "retry" as const, label: say("Try again", "Повторить") }]),
+          {
+            id: "choose-server",
+            label: say("Choose server…", "Выбрать сервер…"),
+          },
         ],
         details: unauthorized
-          ? "The desktop app could not establish a session for this Connect server. " +
+          ? say(
+              "The desktop app could not establish a session for this Connect server. ",
+              "Приложению не удалось установить сеанс с этим сервером Connect. ",
+            ) +
             (result.detail === "this account does not own the selected server"
-              ? `(unauthorized: This account does not own ${new URL(target.server.url).host}.)`
-              : "(unauthorized: The app was rejected.)")
-          : "The desktop app could not establish a session for this Connect server. " +
-            `(${result.code}: ${result.detail})`,
+              ? say(
+                  `(unauthorized: This account does not own ${new URL(target.server.url).host}.)`,
+                  `(unauthorized: этот аккаунт не владеет ${new URL(target.server.url).host}.)`,
+                )
+              : say(
+                  "(unauthorized: The app was rejected.)",
+                  "(unauthorized: приложению отказано в доступе.)",
+                ))
+          : say(
+              "The desktop app could not establish a session for this Connect server. ",
+              "Приложению не удалось установить сеанс с этим сервером Connect. ",
+            ) + `(${result.code}: ${result.detail})`,
         logs: "",
-        title: "Could not authenticate with bb Connect",
+        title: say(
+          "Could not authenticate with bb Connect",
+          "Не удалось войти в bb Connect",
+        ),
       });
       refreshApplicationMenu();
       return;
@@ -2076,7 +2129,10 @@ async function pairCurrentServer(
     return {
       ok: false,
       code: BB_DESKTOP_PAIR_SERVER_NOT_DEVICE_TARGET,
-      message: "This window signs in like a browser.",
+      message: say(
+        "This window signs in like a browser.",
+        "Это окно выполняет вход как браузер.",
+      ),
     };
   }
   const paired = await pairDevice({
@@ -2095,8 +2151,10 @@ async function pairCurrentServer(
     return {
       ok: false,
       code: "browser_session_failed",
-      message:
+      message: say(
         "Signed in, but the window could not get its session. Try again.",
+        "Вход выполнен, но окно не получило сеанс. Повторите попытку.",
+      ),
     };
   }
   return { ok: true };
@@ -2265,7 +2323,7 @@ async function loadLogViewerWindow(
     minHeight: 520,
     minWidth: 840,
     show: false,
-    title: "bb - Local Logs",
+    title: say("bb - Local Logs", "bb — локальные журналы"),
     titleBarStyle: "default",
     webPreferences: {
       contextIsolation: true,
@@ -2376,8 +2434,11 @@ async function loadLoadingView(): Promise<void> {
     url: createLocalViewUrl({
       viewModel: {
         kind: "loading",
-        message: "Starting local services and opening the bb workspace.",
-        title: "Opening bb",
+        message: say(
+          "Starting local services and opening the bb workspace.",
+          "Запускаем локальные службы и открываем рабочее пространство bb.",
+        ),
+        title: say("Opening bb", "Открываем bb"),
       },
     }),
   });
@@ -2390,8 +2451,11 @@ async function loadWindowsInstallerWaitView(): Promise<void> {
     url: createLocalViewUrl({
       viewModel: {
         kind: "loading",
-        message: "bb opens when the installer is done.",
-        title: "Finishing the bb update",
+        message: say(
+          "bb opens when the installer is done.",
+          "bb откроется, когда установщик закончит работу.",
+        ),
+        title: say("Finishing the bb update", "Завершаем обновление bb"),
       },
     }),
   });
@@ -2407,7 +2471,7 @@ async function loadStartupError(args: LoadStartupErrorArgs): Promise<void> {
     ...args,
     details:
       args.actions.length === 0
-        ? `${args.details} Logs are under ${formatLogDirectory()}/.`
+        ? `${args.details} ${say(`Logs are under ${formatLogDirectory()}/.`, `Журналы: ${formatLogDirectory()}/.`)}`
         : args.details,
   });
 }
@@ -2513,22 +2577,11 @@ const quitController = createDesktopQuitController({
     return desktopQuitStatusSchema.parse(await response.json());
   },
   async confirm(count) {
-    const localServerLabel =
-      process.platform === "darwin"
-        ? "this Mac's bb server"
-        : "this computer's bb server";
     const options: MessageBoxOptions = {
       type: "warning",
-      title: "Quit bb?",
-      message:
-        count === null
-          ? `Agents may be working on ${localServerLabel}`
-          : `${count} agent${count === 1 ? " is" : "s are"} working on ${localServerLabel}`,
-      detail: `Quitting bb stops ${count === 1 ? "it" : "them"}.`,
-      buttons: ["Quit anyway", "Cancel"],
+      ...formatQuitConfirmation(count, process.platform),
       defaultId: 1,
       cancelId: 1,
-      checkboxLabel: "Don't ask again",
       checkboxChecked: false,
       noLink: true,
     };
@@ -2900,12 +2953,13 @@ function reportOwnedRuntimeExit({ bbProcess, runtime }: OwnedRuntime): void {
       return;
     }
     void loadStartupError({
-      details: `The Electron-owned bb-app process stopped with ${formatExitResult(
-        exit,
-      )}.`,
+      details: say(
+        `The Electron-owned bb-app process stopped with ${formatExitResult(exit)}.`,
+        `Процесс bb-app, запущенный приложением, остановился: ${formatExitResult(exit)}.`,
+      ),
       logs: bbProcess.logs.text(),
       actions: [],
-      title: "bb stopped",
+      title: say("bb stopped", "bb остановлен"),
     });
   });
 }
@@ -2982,12 +3036,13 @@ async function startOwnedRuntime(
       return startOwnedRuntime(args);
     }
     await loadStartupError({
-      details: `bb-app exited before the server was ready with ${formatExitResult(
-        raceResult.exit,
-      )}.`,
+      details: say(
+        `bb-app exited before the server was ready with ${formatExitResult(raceResult.exit)}.`,
+        `bb-app завершился до готовности сервера: ${formatExitResult(raceResult.exit)}.`,
+      ),
       logs: bbProcess.logs.text(),
       actions: [],
-      title: "Could not start bb",
+      title: say("Could not start bb", "Не удалось запустить bb"),
     });
     return null;
   }
@@ -3000,11 +3055,17 @@ async function startOwnedRuntime(
   await loadStartupError({
     details:
       raceResult.result.kind === "incompatible"
-        ? `Port ${args.serverUrl} is responding, but it does not look like bb: ${raceResult.result.reason}.`
-        : `Timed out waiting for bb at ${args.serverUrl}: ${raceResult.result.reason}.`,
+        ? say(
+            `Port ${args.serverUrl} is responding, but it does not look like bb: ${raceResult.result.reason}.`,
+            `Адрес ${args.serverUrl} отвечает, но это не похоже на bb: ${raceResult.result.reason}.`,
+          )
+        : say(
+            `Timed out waiting for bb at ${args.serverUrl}: ${raceResult.result.reason}.`,
+            `bb не ответил вовремя по адресу ${args.serverUrl}: ${raceResult.result.reason}.`,
+          ),
     logs: bbProcess.logs.text(),
     actions: [],
-    title: "Could not start bb",
+    title: say("Could not start bb", "Не удалось запустить bb"),
   });
   await stopOwnedRuntime();
   return null;
@@ -3083,41 +3144,65 @@ async function decideOnExistingServer(
   });
   if (stopResult.kind === "unverified") {
     await loadStartupError({
-      details:
+      details: say(
         `The bb at ${probe.serverUrl} records process ${String(stopResult.pid)}, but that ` +
-        "process no longer matches the record. bb did not stop it. Stop it yourself, then open bb again.",
+          "process no longer matches the record. bb did not stop it. Stop it yourself, then open bb again.",
+        `Копия bb по адресу ${probe.serverUrl} указывает процесс ${String(stopResult.pid)}, но он ` +
+          "больше не соответствует записи. bb не стал его останавливать. Остановите его сами и снова откройте bb.",
+      ),
       logs: "",
       actions: [],
-      title: "Could not stop the running bb",
+      title: say(
+        "Could not stop the running bb",
+        "Не удалось остановить запущенный bb",
+      ),
     });
     return "quit";
   }
   if (stopResult.kind === "still-running") {
     await loadStartupError({
-      details: `bb could not stop process ${String(stopResult.pid)}, even after SIGKILL.`,
+      details: say(
+        `bb could not stop process ${String(stopResult.pid)}, even after SIGKILL.`,
+        `bb не смог остановить процесс ${String(stopResult.pid)} даже после SIGKILL.`,
+      ),
       logs: "",
       actions: [],
-      title: "Could not stop the running bb",
+      title: say(
+        "Could not stop the running bb",
+        "Не удалось остановить запущенный bb",
+      ),
     });
     return "quit";
   }
   if (stopResult.kind === "replaced") {
     await loadStartupError({
-      details:
+      details: say(
         `Another bb started at ${probe.serverUrl} while the question was open, so bb stopped nothing. ` +
-        "Open bb again to see the copy that runs now.",
+          "Open bb again to see the copy that runs now.",
+        `Пока был открыт вопрос, по адресу ${probe.serverUrl} запустилась другая копия bb, поэтому ничего не остановлено. ` +
+          "Откройте bb снова, чтобы увидеть работающую копию.",
+      ),
       logs: "",
       actions: [],
-      title: "Could not stop the running bb",
+      title: say(
+        "Could not stop the running bb",
+        "Не удалось остановить запущенный bb",
+      ),
     });
     return "quit";
   }
   if (!(await waitForServerToStop(probe.serverUrl))) {
     await loadStartupError({
-      details: `The bb at ${probe.serverUrl} stopped, but the address is still in use.`,
+      details: say(
+        `The bb at ${probe.serverUrl} stopped, but the address is still in use.`,
+        `Копия bb по адресу ${probe.serverUrl} остановлена, но адрес всё ещё занят.`,
+      ),
       logs: "",
       actions: [],
-      title: "Could not stop the running bb",
+      title: say(
+        "Could not stop the running bb",
+        "Не удалось остановить запущенный bb",
+      ),
     });
     return "quit";
   }
@@ -3171,10 +3256,13 @@ async function initializeRuntime(args: InitializeRuntimeArgs): Promise<void> {
 
   if (existingProbe.kind === "incompatible") {
     await loadStartupError({
-      details: `Port ${args.serverUrl} is already in use, but it is not a compatible bb server: ${existingProbe.reason}.`,
+      details: say(
+        `Port ${args.serverUrl} is already in use, but it is not a compatible bb server: ${existingProbe.reason}.`,
+        `Адрес ${args.serverUrl} уже занят, но это не совместимый сервер bb: ${existingProbe.reason}.`,
+      ),
       logs: "",
       actions: [],
-      title: "Port conflict",
+      title: say("Port conflict", "Конфликт портов"),
     });
     return;
   }
@@ -3196,11 +3284,6 @@ async function runDesktopApp(): Promise<void> {
     ? DESKTOP_RELEASE_INFO.applicationName
     : "bb-dev";
   app.setName(applicationName);
-  if (IS_RUSSIAN_DESKTOP_BUILD) {
-    process.env.BB_DATA_DIR ??= join(homedir(), ".bb-ru");
-    process.env.BB_SERVER_PORT ??= "19272";
-    process.env.BB_HOST_DAEMON_PORT ??= "19273";
-  }
   installAboutPanel(applicationName);
 
   if (!app.requestSingleInstanceLock()) {
@@ -3291,7 +3374,13 @@ async function runDesktopApp(): Promise<void> {
     },
   });
 
-  app.setAppUserModelId(DESKTOP_RELEASE_INFO.appId);
+  const windowsAppId =
+    process.platform === "win32" &&
+    !app.isPackaged &&
+    process.env.BB_DESKTOP_LOCAL_RUSSIAN === "1"
+      ? "dev.bb.desktop.ru.local"
+      : DESKTOP_RELEASE_INFO.appId;
+  app.setAppUserModelId(windowsAppId);
   if (app.isPackaged) {
     await hostToolchain.refresh();
     Object.assign(process.env, hostToolchain.environment());
@@ -3773,6 +3862,6 @@ void runDesktopApp().catch((error) => {
     details: message,
     logs: "",
     actions: [],
-    title: "Could not open bb",
+    title: say("Could not open bb", "Не удалось открыть bb"),
   });
 });

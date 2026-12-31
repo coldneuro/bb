@@ -1,6 +1,10 @@
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative } from "node:path";
 import { CLI_LAUNCHER_MARKER } from "@bb/config/cli-command";
+import {
+  BB_PROD_HOST_DAEMON_PORT,
+  BB_PROD_SERVER_PORT,
+} from "@bb/config/runtime";
 
 const CLI_LAUNCHER_MOVED_MESSAGE =
   "bb has moved or been removed. Start bb once to update this command.";
@@ -102,8 +106,25 @@ export function resolveCliLauncherTarget(args: {
   };
 }
 
+export interface CliLauncherPorts {
+  daemonPort: number;
+  serverPort: number;
+}
+
+function launcherPortEnv(ports: CliLauncherPorts): [string, number][] {
+  return [
+    ...(ports.serverPort === BB_PROD_SERVER_PORT
+      ? []
+      : [["BB_SERVER_PORT", ports.serverPort] satisfies [string, number]]),
+    ...(ports.daemonPort === BB_PROD_HOST_DAEMON_PORT
+      ? []
+      : [["BB_HOST_DAEMON_PORT", ports.daemonPort] satisfies [string, number]]),
+  ];
+}
+
 function renderWindowsCliLauncher(args: {
   dataDir: string;
+  ports: CliLauncherPorts;
   target: Extract<CliLauncherTarget, { kind: "direct" }>;
 }): string {
   const paths = [args.target.runtimePath, args.target.entryPath, args.dataDir];
@@ -121,6 +142,10 @@ function renderWindowsCliLauncher(args: {
           "chcp 65001 >nul",
         ]
       : []),
+    ...launcherPortEnv(args.ports).map(
+      ([name, port]) =>
+        `if not defined BB_DATA_DIR if not defined ${name} set "${name}=${port}"`,
+    ),
     `if not defined BB_DATA_DIR set "BB_DATA_DIR=${cmdText(args.dataDir)}"`,
     ...(args.target.electron ? ['set "ELECTRON_RUN_AS_NODE=1"'] : []),
     `if not exist ${cmdWord(args.target.runtimePath)} goto moved`,
@@ -141,6 +166,7 @@ function renderWindowsCliLauncher(args: {
 export function renderCliLauncher(args: {
   dataDir: string;
   platform: NodeJS.Platform;
+  ports: CliLauncherPorts;
   target: CliLauncherTarget;
 }): string {
   const { target } = args;
@@ -148,12 +174,20 @@ export function renderCliLauncher(args: {
     if (target.kind !== "direct") {
       throw new Error("An AppImage bb command launcher is Linux only.");
     }
-    return renderWindowsCliLauncher({ dataDir: args.dataDir, target });
+    return renderWindowsCliLauncher({
+      dataDir: args.dataDir,
+      ports: args.ports,
+      target,
+    });
   }
   const header = [
     "#!/bin/sh",
     `# ${CLI_LAUNCHER_MARKER}`,
     `data_dir=${shellWord(args.dataDir)}`,
+    ...launcherPortEnv(args.ports).map(
+      ([name, port]) =>
+        `[ -n "\${BB_DATA_DIR:-}" ] || export ${name}="\${${name}:-${port}}"`,
+    ),
     'export BB_DATA_DIR="${BB_DATA_DIR:-$data_dir}"',
   ];
   const moved = [`  echo "${CLI_LAUNCHER_MOVED_MESSAGE}" >&2`, "  exit 127"];

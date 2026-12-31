@@ -8,15 +8,15 @@ export interface DesktopUpdateMetadataFileNames {
 }
 
 export interface DesktopReleaseConfig {
-  appId: "dev.bb.desktop" | "dev.bb.desktop.nightly";
-  applicationName: "bb" | "bb Nightly";
+  appId: "dev.bb.desktop" | "dev.bb.desktop.nightly" | "dev.bb.desktop.ru";
+  applicationName: "bb" | "bb Nightly" | "bb RU";
   artifactName: string;
   iconFileName: "icon.png" | "icon-nightly.png";
-  linuxExecutableName: "bb" | "bb-nightly";
+  linuxExecutableName: "bb" | "bb-nightly" | "bb-ru";
   macIconPath: "assets/icon.icns" | "assets/icon-nightly.icns";
   releaseTag: "desktop-latest" | "desktop-nightly";
   updateMetadataFileNames: DesktopUpdateMetadataFileNames;
-  windowsInstallName: "bb" | "bb-nightly";
+  windowsInstallName: "bb" | "bb-nightly" | "bb-ru";
 }
 
 export function resolveDesktopReleaseChannel(
@@ -27,8 +27,13 @@ export function resolveDesktopBuildPlatform(
   nodePlatform: string,
 ): DesktopBuildPlatform;
 
+export const RUSSIAN_DESKTOP_REVISION: string;
+
+export function isRussianDesktopBuild(env: NodeJS.ProcessEnv): boolean;
+
 export function createDesktopReleaseConfig(
   channel: DesktopReleaseChannel,
+  env?: NodeJS.ProcessEnv,
 ): DesktopReleaseConfig;
 
 export function createDesktopUpdateReleaseBaseUrl(

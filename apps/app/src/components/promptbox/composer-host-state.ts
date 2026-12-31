@@ -1,3 +1,5 @@
+import type { Translate } from "@/i18n/translate";
+import { msg } from "@lingui/core/macro";
 import type {
   ExperimentalComposerAttachments,
   ExperimentalComposerSubmission,
@@ -15,6 +17,7 @@ export interface ComposerHostStateInput {
   attachments: Pick<ExperimentalComposerAttachments, "isAttaching" | "error">;
   voiceState: ExperimentalComposerVoice["state"] | null;
   hasInput: boolean;
+  translate: Translate;
 }
 
 function blockedReason({
@@ -22,6 +25,7 @@ function blockedReason({
   attachments,
   voiceState,
   hasInput,
+  translate,
 }: ComposerHostStateInput): string | null {
   const isAttaching = attachments.isAttaching === true;
   const isSubmitting = submission.isSubmitting === true;
@@ -34,13 +38,13 @@ function blockedReason({
     submission.disabled === true ||
     (submission.enter.requiresInput && !hasInput);
   if (!blocked) return null;
-  if (isAttaching) return "Uploading attachments...";
+  if (isAttaching) return translate(msg`Uploading attachments...`);
   if (submission.disabledReason !== undefined) return submission.disabledReason;
-  if (voiceActive) return "Finish voice input first.";
-  if (isSubmitting) return "Submitting...";
+  if (voiceActive) return translate(msg`Finish voice input first.`);
+  if (isSubmitting) return translate(msg`Submitting...`);
   return hasInput
-    ? "This composer can't submit right now."
-    : "Type a message first.";
+    ? translate(msg`This composer can't submit right now.`)
+    : translate(msg`Type a message first.`);
 }
 
 export function composerHostState(

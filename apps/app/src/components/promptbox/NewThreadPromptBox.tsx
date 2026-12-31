@@ -1,3 +1,6 @@
+import { useLingui } from "@lingui/react/macro";
+import { msg } from "@lingui/core/macro";
+import type { Translate } from "@/i18n/translate";
 import {
   memo,
   useCallback,
@@ -149,10 +152,13 @@ interface NewThreadPromptBoxUIProps {
   execution: ExecutionControlsProps;
 }
 
-function getNewThreadPromptPlaceholder(isProjectless: boolean): string {
+function getNewThreadPromptPlaceholder(
+  isProjectless: boolean,
+  translate: Translate,
+): string {
   return isProjectless
-    ? "Ask anything."
-    : "Ask anything. @ to mention files, folders, or sections";
+    ? translate(msg`Ask anything.`)
+    : translate(msg`Ask anything. @ to mention files, folders, or sections`);
 }
 
 export const NewThreadPromptBoxUI = memo(function NewThreadPromptBoxUI({
@@ -272,9 +278,11 @@ const DefaultNewThreadComposer = memo(function DefaultNewThreadComposer({
   onComposerLayoutChange,
   onFocusCommand,
 }: DefaultNewThreadComposerProps) {
+  const { t } = useLingui();
   const isProjectlessPrompt = project?.value === null;
   const placeholder =
-    placeholderOverride ?? getNewThreadPromptPlaceholder(isProjectlessPrompt);
+    placeholderOverride ??
+    getNewThreadPromptPlaceholder(isProjectlessPrompt, t);
   const { permissionDisplayOverride, permissionPickerDisabledByPlanMode } =
     usePromptModePermissionDisplay({
       execution,
@@ -282,10 +290,10 @@ const DefaultNewThreadComposer = memo(function DefaultNewThreadComposer({
       activePromptMode: null,
     });
   const submitTitle = isSubmitting
-    ? "Submitting..."
+    ? t`Submitting...`
     : execution.model.isLoading
-      ? "Loading models..."
-      : "Submit (Enter)";
+      ? t`Loading models...`
+      : t`Submit (Enter)`;
 
   return (
     <div

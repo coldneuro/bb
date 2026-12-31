@@ -42,7 +42,38 @@ const russian: Readonly<Record<string, string>> = {
   Done: "Готово",
   Empty: "Пусто",
   Hide: "Скрыть",
+  Archive: "Архивировать",
+  "New thread in environment": "Новый тред в окружении",
+  "Environment actions": "Действия с окружением",
+  "Remove section?": "Удалить раздел?",
+  "Threads in this section will move back to Threads.":
+    "Треды из этого раздела вернутся в «Треды».",
+  "Remove section": "Удалить раздел",
+  "Load more threads": "Загрузить ещё треды",
+  "Loading…": "Загрузка…",
+  "Retry loading": "Повторить загрузку",
+  "Archived threads unavailable": "Архивные треды недоступны",
+  "Loading archived threads…": "Загрузка архивных тредов…",
+  "Load more archived threads": "Загрузить ещё архивные треды",
+  "Show more": "Показать ещё",
+  "Create a section for threads.": "Создайте раздел для тредов.",
+  "Section name": "Название раздела",
+  "Section name cannot be empty.": "Название раздела не может быть пустым.",
+  "Create section": "Создать раздел",
+  "Move to section": "Переместить в раздел",
+  "Failed to unpin thread.": "Не удалось открепить тред.",
+  "Failed to unpin and move thread.":
+    "Не удалось открепить и переместить тред.",
+  "Failed to move thread.": "Не удалось переместить тред.",
+  "Failed to move threads.": "Не удалось переместить треды.",
 };
+
+export function translateMessage(
+  message: string,
+  language: string | undefined,
+): string {
+  return language === "ru" ? (russian[message] ?? message) : message;
+}
 
 export const LanguageContext = createContext("en");
 
@@ -52,6 +83,5 @@ export function useLanguage() {
 
 export function useTranslate(): (message: string) => string {
   const language = useLanguage();
-  return (message) =>
-    language === "ru" ? (russian[message] ?? message) : message;
+  return (message) => translateMessage(message, language);
 }

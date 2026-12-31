@@ -1,3 +1,4 @@
+import { translateMessage } from "../language.js";
 import { useMemo } from "react";
 import { useAtomValue } from "jotai";
 import { toast } from "sonner";
@@ -88,11 +89,15 @@ export const moveThreadAction: PluginThreadActionRegistration<
 > = {
   id: "move",
   title: "Move to section",
+  experimental_localizedTitle: (language) =>
+    translateMessage("Move to section", language),
   icon: "SectionMove",
   group: experimental_THREAD_ACTION_GROUPS.organize,
   order: 50,
   useData: useMoveDestinations,
-  item: ({ thread, data: destinations, sdk }) => {
+  item: ({ thread, data: destinations, sdk, experimental_language }) => {
+    const t = (message: string) =>
+      translateMessage(message, experimental_language);
     if (
       destinations === null ||
       thread.parentThreadId !== null ||
@@ -107,12 +112,15 @@ export const moveThreadAction: PluginThreadActionRegistration<
       return null;
     }
     return {
-      label: "Move to section",
+      label: t("Move to section"),
       icon: "SectionMove",
       choices: {
         items: destinations.map((destination) => ({
           id: choiceId(destination.sectionId),
-          label: destination.label,
+          label:
+            destination.sectionId === null
+              ? t(destination.label)
+              : destination.label,
           selected: isCurrent(destination.sectionId),
           disabled: isCurrent(destination.sectionId),
         })),
@@ -127,7 +135,7 @@ export const moveThreadAction: PluginThreadActionRegistration<
         if (thread.pinnedAt !== null) {
           if (thread.sectionId === sectionId) {
             void sdk.threads.unpin({ threadId }).catch(() => {
-              toast.error("Failed to unpin thread.");
+              toast.error(t("Failed to unpin thread."));
             });
             return;
           }
@@ -135,18 +143,25 @@ export const moveThreadAction: PluginThreadActionRegistration<
             sdk.threads.unpin({ threadId }),
             sdk.threads.update({ threadId, sectionId }),
           ]).catch(() => {
-            toast.error("Failed to unpin and move thread.");
+            toast.error(t("Failed to unpin and move thread."));
           });
           return;
         }
         if (thread.sectionId === sectionId) return;
         void sdk.threads.update({ threadId, sectionId }).catch(() => {
-          toast.error("Failed to move thread.");
+          toast.error(t("Failed to move thread."));
         });
       },
     };
   },
-  experimental_bulkItem: ({ threads, data: destinations, sdk }) => {
+  experimental_bulkItem: ({
+    threads,
+    data: destinations,
+    sdk,
+    experimental_language,
+  }) => {
+    const t = (message: string) =>
+      translateMessage(message, experimental_language);
     if (destinations === null || destinations.length === 0) return null;
     const isCurrent = (sectionId: string | null) =>
       threads.every(
@@ -156,12 +171,15 @@ export const moveThreadAction: PluginThreadActionRegistration<
           thread.sectionId === sectionId,
       );
     return {
-      label: "Move to section",
+      label: t("Move to section"),
       icon: "SectionMove",
       choices: {
         items: destinations.map((destination) => ({
           id: choiceId(destination.sectionId),
-          label: destination.label,
+          label:
+            destination.sectionId === null
+              ? t(destination.label)
+              : destination.label,
           selected: isCurrent(destination.sectionId),
           disabled: isCurrent(destination.sectionId),
         })),
@@ -174,7 +192,7 @@ export const moveThreadAction: PluginThreadActionRegistration<
         const { sectionId } = destination;
         const roots = await selectedRoots(sdk, threads).catch(() => null);
         if (roots === null) {
-          toast.error("Failed to move threads.");
+          toast.error(t("Failed to move threads."));
           return;
         }
         const results = await Promise.allSettled(
@@ -197,7 +215,7 @@ export const moveThreadAction: PluginThreadActionRegistration<
           }),
         );
         if (results.some((result) => result.status === "rejected")) {
-          toast.error("Failed to move threads.");
+          toast.error(t("Failed to move threads."));
         }
       },
     };

@@ -1,3 +1,6 @@
+import { msg } from "@lingui/core/macro";
+import type { Translate } from "@/i18n/translate";
+import { useLingui } from "@lingui/react/macro";
 import { useEffect, useState, type FormEvent } from "react";
 import type { ThreadQueuedMessage } from "@bb/domain";
 import { Button } from "@bb/shared-ui/button";
@@ -77,6 +80,7 @@ async function saveQueuedMessageSendTime({
   onDone,
   onChangeSendTime,
   setError,
+  translate,
 }: {
   sendAt: number | null;
   queuedMessage: ThreadQueuedMessage;
@@ -84,6 +88,7 @@ async function saveQueuedMessageSendTime({
   onDone: () => void;
   onChangeSendTime: (request: QueuedMessageSendTimeRequest) => Promise<void>;
   setError: (error: string | null) => void;
+  translate: Translate;
 }): Promise<void> {
   onBusyChange(true);
   setError(null);
@@ -96,14 +101,16 @@ async function saveQueuedMessageSendTime({
     onDone();
     appToast.success(
       sendAt === null
-        ? "Send time removed"
-        : `Sending ${formatScheduleTime(sendAt, Date.now())}`,
+        ? translate(msg`Send time removed`)
+        : translate(msg`Sending ${formatScheduleTime(sendAt, Date.now())}`),
     );
   } catch (saveError: unknown) {
     setError(
       getMutationErrorMessage({
         error: saveError,
-        fallbackMessage: "Failed to change when the queued message sends",
+        fallbackMessage: translate(
+          msg`Failed to change when the queued message sends`,
+        ),
         lifecycleOperation: "update_queued_message",
       }),
     );
@@ -125,6 +132,7 @@ function QueuedMessageSendTimeForm({
   onDone: () => void;
   onChangeSendTime: (request: QueuedMessageSendTimeRequest) => Promise<void>;
 }) {
+  const { t } = useLingui();
   const [now, setNow] = useState(() => Date.now());
   const [selection, setSelection] = useState(() =>
     initialSelection(queuedMessage.sendAt, now),
@@ -143,6 +151,7 @@ function QueuedMessageSendTimeForm({
 
   const save = (sendAt: number | null) =>
     saveQueuedMessageSendTime({
+      translate: t,
       sendAt,
       queuedMessage,
       onBusyChange,
@@ -168,9 +177,9 @@ function QueuedMessageSendTimeForm({
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Change send time</DialogTitle>
+        <DialogTitle>{t`Change send time`}</DialogTitle>
         <DialogDescription>
-          Choose when this message should send.
+          {t`Choose when this message should send.`}
         </DialogDescription>
       </DialogHeader>
       <form className="flex flex-col gap-4 text-sm" onSubmit={handleSubmit}>
@@ -197,7 +206,7 @@ function QueuedMessageSendTimeForm({
             type="button"
             variant="ghost"
           >
-            Remove send time
+            {t`Remove send time`}
           </Button>
           <Button
             disabled={busy}
@@ -205,10 +214,10 @@ function QueuedMessageSendTimeForm({
             type="button"
             variant="outline"
           >
-            Cancel
+            {t`Cancel`}
           </Button>
           <Button disabled={busy || !preview.ok} type="submit">
-            {busy ? "Saving…" : "Save"}
+            {busy ? t`Saving…` : t`Save`}
           </Button>
         </div>
       </form>

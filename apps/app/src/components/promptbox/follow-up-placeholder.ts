@@ -1,24 +1,29 @@
+import { msg } from "@lingui/core/macro";
+import type { Translate } from "@/i18n/translate";
 import type { ThreadRuntimeDisplayStatus } from "@bb/domain";
 import { assertNever } from "@bb/core-ui";
 
 export function getFollowUpPromptPlaceholder(
   displayStatus: ThreadRuntimeDisplayStatus,
+  translate: Translate,
 ): string {
   switch (displayStatus) {
     case "provisioning":
-      return "Setting up environment...";
+      return translate(msg`Setting up environment...`);
     case "starting":
-      return "Starting thread...";
+      return translate(msg`Starting thread...`);
     case "stopping":
-      return "Queue a message to run after the stop";
+      return translate(msg`Queue a message to run after the stop`);
     case "waiting-for-host":
-      return "Queue a message for when the host reconnects";
+      return translate(msg`Queue a message for when the host reconnects`);
     case "error":
-      return "Send a follow-up message";
+      return translate(msg`Send a follow-up message`);
     case "pending":
     case "idle":
     case "active":
-      return "Ask for a follow-up. @ to mention files, folders, sections, or threads";
+      return translate(
+        msg`Ask for a follow-up. @ to mention files, folders, sections, or threads`,
+      );
     default:
       return assertNever(displayStatus);
   }
@@ -26,22 +31,23 @@ export function getFollowUpPromptPlaceholder(
 
 export function getCompactFollowUpPromptPlaceholder(
   displayStatus: ThreadRuntimeDisplayStatus,
+  translate: Translate,
 ): string {
   switch (displayStatus) {
     case "provisioning":
-      return "Setting up...";
+      return translate(msg`Setting up...`);
     case "starting":
-      return "Starting...";
+      return translate(msg`Starting...`);
     case "stopping":
-      return "Queue for after the stop";
+      return translate(msg`Queue for after the stop`);
     case "waiting-for-host":
-      return "Queue for when the host is back";
+      return translate(msg`Queue for when the host is back`);
     case "error":
-      return "Send a follow-up";
+      return translate(msg`Send a follow-up`);
     case "pending":
     case "idle":
     case "active":
-      return "Ask a follow-up";
+      return translate(msg`Ask a follow-up`);
     default:
       return assertNever(displayStatus);
   }

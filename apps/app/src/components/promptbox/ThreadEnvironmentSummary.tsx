@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { memo } from "react";
 import { Button } from "@bb/shared-ui/button";
 import {
@@ -32,12 +33,13 @@ export function ThreadDetailsButton({
   label: string;
   onOpenDetails: () => void;
 }) {
+  const { t } = useLingui();
   return (
     <Button
       type="button"
       variant="ghost"
       size="sm"
-      aria-label={`Thread details: ${label}`}
+      aria-label={t`Thread details: ${label}`}
       onClick={onOpenDetails}
       className={cn(
         OPTION_BASE_CLASS_NAME,
@@ -75,6 +77,7 @@ export const ThreadEnvironmentSummary = memo(function ThreadEnvironmentSummary({
   environmentCheckout,
   onCreateNewThreadInEnvironment,
 }: ThreadEnvironmentSummaryProps) {
+  const { t } = useLingui();
   if (
     !projectName &&
     !environmentLabel &&
@@ -90,7 +93,7 @@ export const ThreadEnvironmentSummary = memo(function ThreadEnvironmentSummary({
     <div className="flex min-w-0 max-w-full items-center gap-2 pr-1.5">
       {projectName ? (
         <OptionDisplay
-          label="Project"
+          label={t`Project`}
           value={projectName}
           compactValue={projectName}
           leading={<Icon name="Folder" className="size-4 shrink-0" />}
@@ -132,7 +135,7 @@ export const ThreadEnvironmentSummary = memo(function ThreadEnvironmentSummary({
             />
           ) : null}
           <OptionDisplay
-            label="Environment"
+            label={t`Environment`}
             value={environmentLabel}
             compactValue={environmentCompactLabel}
             className="h-6 min-w-0 shrink px-0"
@@ -149,10 +152,10 @@ export const ThreadEnvironmentSummary = memo(function ThreadEnvironmentSummary({
               onClick={() => {
                 void copyToClipboardWithToast(checkoutCopyValue, {
                   successMessage:
-                    environmentCheckout.copySuccessMessage ?? "Value copied",
+                    environmentCheckout.copySuccessMessage ?? t`Value copied`,
                   errorMessage:
                     environmentCheckout.copyErrorMessage ??
-                    "Failed to copy value",
+                    t`Failed to copy value`,
                 });
               }}
             >
@@ -177,7 +180,7 @@ export const ThreadEnvironmentSummary = memo(function ThreadEnvironmentSummary({
           <TooltipTrigger asChild>
             <button
               type="button"
-              aria-label="New thread in this environment"
+              aria-label={t`New thread in this environment`}
               onClick={onCreateNewThreadInEnvironment}
               className={cn(
                 "-ml-1 inline-flex cursor-pointer shrink-0 items-center justify-center rounded-md px-1 py-0.5 transition-colors hover:bg-state-hover",
@@ -187,7 +190,7 @@ export const ThreadEnvironmentSummary = memo(function ThreadEnvironmentSummary({
               <Icon name="MessageSquarePlus" className="size-4" />
             </button>
           </TooltipTrigger>
-          <TooltipContent>New thread in this environment</TooltipContent>
+          <TooltipContent>{t`New thread in this environment`}</TooltipContent>
         </Tooltip>
       ) : null}
     </div>

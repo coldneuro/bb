@@ -1,3 +1,4 @@
+import { say } from "./native-text.js";
 import { ipcMain, type BrowserWindow } from "electron";
 import { escapeHtmlText } from "@bb/text-utils";
 import {
@@ -32,25 +33,38 @@ interface OpenServerUrlDialogArgs {
   preloadPath: string;
 }
 
-const SERVER_URL_DIALOG_TITLES: Record<ServerUrlDialogMode, string> = {
-  add: "Add Server",
-  edit: "Edit Server",
-  rename: "Edit Server",
-};
+function serverUrlDialogTitle(mode: ServerUrlDialogMode): string {
+  return mode === "add"
+    ? say("Add Server", "Добавить сервер")
+    : say("Edit Server", "Изменить сервер");
+}
 
-const SERVER_URL_DIALOG_DESCRIPTIONS: Record<ServerUrlDialogMode, string> = {
-  add: "Save another bb server to the Server menu.",
-  edit: "Edit this saved server. Leave the URL empty to remove it.",
-  rename:
-    "Name this bb Connect server. Its address comes from your bb account.",
-};
+function serverUrlDialogDescription(mode: ServerUrlDialogMode): string {
+  switch (mode) {
+    case "add":
+      return say(
+        "Save another bb server to the Server menu.",
+        "Сохраните ещё один сервер bb в меню «Сервер».",
+      );
+    case "edit":
+      return say(
+        "Edit this saved server. Leave the URL empty to remove it.",
+        "Измените сохранённый сервер. Чтобы удалить его, оставьте URL пустым.",
+      );
+    case "rename":
+      return say(
+        "Name this bb Connect server. Its address comes from your bb account.",
+        "Назовите этот сервер bb Connect. Его адрес берётся из вашего аккаунта bb.",
+      );
+  }
+}
 
 function renderServerUrlDialogHtml(
   mode: ServerUrlDialogMode,
   initialUrl: string | null,
   initialName: string | null,
 ): string {
-  const title = SERVER_URL_DIALOG_TITLES[mode];
+  const title = serverUrlDialogTitle(mode);
   return `<!doctype html>
 <html>
 <head>
@@ -99,14 +113,14 @@ ${DESKTOP_DIALOG_BASE_CSS}
 </head>
 <body>
   <h1>${title}</h1>
-  <p>${SERVER_URL_DIALOG_DESCRIPTIONS[mode]}</p>
+  <p>${serverUrlDialogDescription(mode)}</p>
   <form>
     <input name="url" type="text" placeholder="https://example.com:38886" value="${escapeHtmlText(initialUrl ?? "")}"${mode === "rename" ? " readonly" : ""} autocomplete="off" spellcheck="false">
-    <input name="name" type="text" placeholder="Name (optional)" value="${escapeHtmlText(initialName ?? "")}" maxlength="${MAX_SERVER_NAME_LENGTH}" autocomplete="off" spellcheck="false">
+    <input name="name" type="text" placeholder="${say("Name (optional)", "Название (необязательно)")}" value="${escapeHtmlText(initialName ?? "")}" maxlength="${MAX_SERVER_NAME_LENGTH}" autocomplete="off" spellcheck="false">
     <div data-error></div>
     <div class="actions">
-      <button type="button" data-cancel>Cancel</button>
-      <button type="submit">Save</button>
+      <button type="button" data-cancel>${say("Cancel", "Отмена")}</button>
+      <button type="submit">${say("Save", "Сохранить")}</button>
     </div>
   </form>
 </body>
@@ -129,7 +143,7 @@ export function openServerUrlDialog(
   const dialogWindow = createDesktopDialogWindow({
     parentWindow: args.parentWindow,
     preloadPath: args.preloadPath,
-    title: SERVER_URL_DIALOG_TITLES[args.mode],
+    title: serverUrlDialogTitle(args.mode),
     width: 440,
   });
 
@@ -167,7 +181,13 @@ export function openServerUrlDialog(
         }
         const parsed = serverUrlDialogSubmitRequestSchema.safeParse(payload);
         if (!parsed.success) {
-          return { ok: false, message: "Enter a valid http(s) URL." };
+          return {
+            ok: false,
+            message: say(
+              "Enter a valid http(s) URL.",
+              "Введите корректный URL http(s).",
+            ),
+          };
         }
         if (args.mode === "rename" && args.initialUrl !== null) {
           finish({
@@ -183,7 +203,13 @@ export function openServerUrlDialog(
         }
         const normalized = normalizeCustomServerUrl(parsed.data.url);
         if (normalized === null) {
-          return { ok: false, message: "Enter a valid http(s) URL." };
+          return {
+            ok: false,
+            message: say(
+              "Enter a valid http(s) URL.",
+              "Введите корректный URL http(s).",
+            ),
+          };
         }
         finish({
           kind: "set",

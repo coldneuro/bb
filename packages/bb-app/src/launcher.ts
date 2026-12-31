@@ -195,6 +195,7 @@ const STARTUP_ONLY_MANAGED_ENV_KEYS = new Set<string>([
   "BB_APP_SURFACE",
   "BB_APP_URL",
   "BB_DATA_DIR",
+  "BB_DEFAULT_LANGUAGE",
   "BB_DEV_APP_PORT",
   "BB_EXTERNAL_URL",
   "BB_HOST_DAEMON_PORT",
@@ -2098,6 +2099,10 @@ async function writeOwnCliLauncher(
       content: renderCliLauncher({
         dataDir: context.dataDir,
         platform: process.platform,
+        ports: {
+          daemonPort: context.daemonPort,
+          serverPort: context.serverPort,
+        },
         target: resolveCliLauncherTarget({
           electron: process.versions.electron !== undefined,
           env: process.env,
@@ -2640,8 +2645,12 @@ export function createServerEnv(args: CreateServerEnvArgs): NodeJS.ProcessEnv {
 }
 
 export function createDaemonEnv(args: CreateDaemonEnvArgs): NodeJS.ProcessEnv {
+  const inheritedEnv = hostToolchain.environment(
+    stripThreadContextEnv(args.env),
+  );
+  delete inheritedEnv.BB_DEFAULT_LANGUAGE;
   return {
-    ...hostToolchain.environment(stripThreadContextEnv(args.env)),
+    ...inheritedEnv,
     BB_APP_VERSION: args.context.appVersion,
     BB_BRIDGE_DIR: args.context.daemonBundleDir,
     BB_CLI_DIR: args.context.daemonBundleDir,

@@ -9,6 +9,7 @@ export interface DesktopAboutFacts {
   osType: string;
   platform: NodeJS.Platform;
   pluginSdkVersion: string;
+  russianRevision: string;
   version: string;
 }
 
@@ -74,6 +75,9 @@ export function buildDesktopAboutDetails(
 ): string {
   const lines: [string, string][] = [
     ["Version", facts.version],
+    ...(facts.russianRevision.length > 0
+      ? [["bb RU", facts.russianRevision] satisfies [string, string]]
+      : []),
     ["Build Type", facts.channel === "nightly" ? "Nightly" : "Stable"],
     ["Commit", facts.commit],
     ["Date", formatBuildDate(facts.buildDate, nowMs)],

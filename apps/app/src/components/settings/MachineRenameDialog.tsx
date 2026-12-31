@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { useState, type FormEvent, type RefObject } from "react";
 import type { Host } from "@bb/domain";
 import { Button } from "@bb/shared-ui/button";
@@ -58,6 +59,7 @@ function MachineRenameDialogContent({
   onRename: (host: Host, name: string) => void;
   inputRef: RefObject<HTMLInputElement | null>;
 }) {
+  const { t } = useLingui();
   const [nextName, setNextName] = useState(target.name);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -71,16 +73,16 @@ function MachineRenameDialogContent({
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Rename machine</DialogTitle>
+        <DialogTitle>{t`Rename machine`}</DialogTitle>
         <DialogDescription>
-          Choose a new name for {target.name}.
+          {t`Choose a new name for ${target.name}.`}
         </DialogDescription>
       </DialogHeader>
       <form className="space-y-4" onSubmit={handleSubmit}>
         <div className="space-y-2">
           <Input
             ref={inputRef}
-            aria-label="Machine name"
+            aria-label={t`Machine name`}
             value={nextName}
             maxLength={HOST_NAME_MAX_LENGTH}
             autoCorrect="off"
@@ -97,7 +99,7 @@ function MachineRenameDialogContent({
             type="submit"
             disabled={pending || nextName.trim().length === 0}
           >
-            Rename machine
+            {t`Rename machine`}
           </Button>
         </DialogFooter>
       </form>

@@ -1,3 +1,5 @@
+import { plural } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { useRef } from "react";
 import type { Thread } from "@bb/domain";
 import { Button } from "@bb/shared-ui/button";
@@ -9,7 +11,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@bb/shared-ui/dialog";
-import { formatChildThreadCount } from "@/lib/child-thread-copy";
 
 export interface ThreadArchiveDialogTarget {
   threads: readonly Thread[];
@@ -75,6 +76,7 @@ export function ThreadArchiveDialogContent<
   onOpenChange,
   onArchive,
 }: ThreadArchiveDialogContentProps<Target>) {
+  const { t } = useLingui();
   const { childThreadCount, threads, stopsRunningWork } = target;
   const single = threads.length === 1;
 
@@ -90,16 +92,16 @@ export function ThreadArchiveDialogContent<
     >
       <DialogHeader>
         <DialogTitle>
-          {single ? "Archive thread?" : `Archive ${threads.length} threads?`}
+          {single
+            ? t`Archive thread?`
+            : t`${plural(threads.length, { one: "Archive # thread?", other: "Archive # threads?" })}`}
         </DialogTitle>
         <DialogDescription>
-          {stopsRunningWork ? "This will stop current work. " : null}
-          {single ? "Its" : "Their"}{" "}
-          <span className="font-semibold">
-            {formatChildThreadCount(childThreadCount)}
-          </span>{" "}
-          will be archived too. Archived threads stay available and can be
-          unarchived.
+          {stopsRunningWork ? <>{t`This will stop current work.`} </> : null}
+          {single
+            ? t`${plural(childThreadCount, { one: "Its # child thread will be archived too.", other: "Its # child threads will be archived too." })}`
+            : t`${plural(childThreadCount, { one: "Their # child thread will be archived too.", other: "Their # child threads will be archived too." })}`}{" "}
+          {t`Archived threads stay available and can be unarchived.`}
         </DialogDescription>
       </DialogHeader>
       <DialogFooter>
@@ -109,10 +111,10 @@ export function ThreadArchiveDialogContent<
           disabled={pending}
           onClick={() => onOpenChange(false)}
         >
-          Cancel
+          {t`Cancel`}
         </Button>
         <Button type="submit" disabled={pending}>
-          Archive
+          {t`Archive`}
         </Button>
       </DialogFooter>
     </form>

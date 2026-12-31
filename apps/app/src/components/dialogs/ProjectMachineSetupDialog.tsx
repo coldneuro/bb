@@ -1,3 +1,5 @@
+import { translateProjectPathValidation } from "@/lib/project-path-validation-copy";
+import { useLingui } from "@lingui/react/macro";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import {
   getProjectPathValidationMessage,
@@ -96,6 +98,7 @@ function ProjectMachineSetupDialogContent({
   onOpenChange,
   onComplete,
 }: ProjectMachineSetupDialogContentProps) {
+  const { t } = useLingui();
   const hasRemote = target.gitRemoteUrl !== null;
   const [option, setOption] = useState<SetupOption>(
     hasRemote ? "clone" : "folder",
@@ -157,7 +160,9 @@ function ProjectMachineSetupDialogContent({
         const pathValidationMessage =
           getProjectPathValidationMessage(customClonePath);
         if (pathValidationMessage) {
-          setValidationMessage(pathValidationMessage);
+          setValidationMessage(
+            translateProjectPathValidation(pathValidationMessage, t),
+          );
           return;
         }
       }
@@ -173,12 +178,12 @@ function ProjectMachineSetupDialogContent({
     }
 
     if (folderPath === null) {
-      setValidationMessage("Choose a folder.");
+      setValidationMessage(t`Choose a folder.`);
       return;
     }
     if (isHostPathMissing(folderExistence, folderPath)) {
       setValidationMessage(
-        `That folder no longer exists on ${target.hostName}.`,
+        t`That folder no longer exists on ${target.hostName}.`,
       );
       return;
     }
@@ -191,7 +196,7 @@ function ProjectMachineSetupDialogContent({
   const errorMessage = addSource.isError
     ? getMutationErrorMessage({
         error: addSource.error,
-        fallbackMessage: `Couldn't set up ${target.projectName} on ${target.hostName}.`,
+        fallbackMessage: t`Couldn't set up ${target.projectName} on ${target.hostName}.`,
       })
     : null;
   const isTargetNotEmptyError =
@@ -204,7 +209,7 @@ function ProjectMachineSetupDialogContent({
   const cloneDestination: ReactNode = isEditingClonePath ? (
     <div className="flex items-center gap-1">
       <Input
-        aria-label="Clone destination"
+        aria-label={t`Clone destination`}
         className="h-7 flex-1 text-xs"
         value={clonePathDraft}
         disabled={pending}
@@ -226,7 +231,7 @@ function ProjectMachineSetupDialogContent({
         variant="ghost"
         size="icon"
         className="size-7 shrink-0"
-        aria-label="Use this destination"
+        aria-label={t`Use this destination`}
         disabled={pending}
         onClick={commitClonePathEdit}
       >
@@ -236,14 +241,14 @@ function ProjectMachineSetupDialogContent({
   ) : (
     <div className="flex items-start gap-2">
       <p className="min-w-0 flex-1 break-all text-xs text-muted-foreground">
-        into <span className="text-foreground">{clonePath ?? "…"}</span>
+        {t`Folder:`} <span className="text-foreground">{clonePath ?? "…"}</span>
       </p>
       <Button
         type="button"
         variant="outline"
         size="sm"
         className="h-6 shrink-0 gap-1 px-2 text-xs [&_[data-icon-root]]:size-3.5"
-        aria-label="Change clone destination"
+        aria-label={t`Change clone destination`}
         disabled={pending}
         onClick={() => {
           setClonePathDraft(clonePath ?? "");
@@ -251,7 +256,7 @@ function ProjectMachineSetupDialogContent({
         }}
       >
         <Icon name="FolderEdit" />
-        Change
+        {t`Change`}
       </Button>
     </div>
   );
@@ -260,26 +265,26 @@ function ProjectMachineSetupDialogContent({
     <>
       <DialogHeader>
         <DialogTitle>
-          Set up {target.projectName} on {target.hostName}
+          {t`Set up ${target.projectName} on ${target.hostName}`}
         </DialogTitle>
         <DialogDescription>
           {hasRemote
-            ? `${target.hostName} doesn't have this project yet. Pick how to get it there — this happens once.`
-            : `${target.hostName} doesn't have this project yet. Point at the project folder on ${target.hostName} — this happens once.`}
+            ? t`${target.hostName} doesn't have this project yet. Pick how to get it there — this happens once.`
+            : t`${target.hostName} doesn't have this project yet. Point at the project folder on ${target.hostName} — this happens once.`}
         </DialogDescription>
       </DialogHeader>
       <form className="space-y-4" onSubmit={handleSubmit}>
         {hasRemote ? (
           <div
             role="radiogroup"
-            aria-label="Setup method"
+            aria-label={t`Setup method`}
             className="flex flex-col gap-2"
           >
             <SetupOptionCard
               selected={option === "clone"}
               disabled={pending}
               onSelect={() => selectOption("clone")}
-              title="Clone from the project remote"
+              title={t`Clone from the project remote`}
             >
               <p className="break-all text-xs text-muted-foreground">
                 {target.gitRemoteUrl}
@@ -290,11 +295,10 @@ function ProjectMachineSetupDialogContent({
               selected={option === "folder"}
               disabled={pending}
               onSelect={() => selectOption("folder")}
-              title={`Use an existing folder on ${target.hostName}`}
+              title={t`Use an existing folder on ${target.hostName}`}
             >
               <p className="text-xs text-muted-foreground">
-                Browse {target.hostName}'s files and point at a checkout you
-                already have.
+                {t`Browse ${target.hostName}'s files and point at a checkout you already have.`}
               </p>
             </SetupOptionCard>
           </div>
@@ -318,7 +322,7 @@ function ProjectMachineSetupDialogContent({
               className="shrink-0"
               iconClassName="size-4"
             />
-            Cloning onto {target.hostName}… This can take a while.
+            {t`Cloning onto ${target.hostName}… This can take a while.`}
           </p>
         ) : null}
         {validationMessage ? (
@@ -331,8 +335,7 @@ function ProjectMachineSetupDialogContent({
             </p>
             {isTargetNotEmptyError ? (
               <p className="text-sm text-muted-foreground">
-                Pick a different destination, or use the existing-folder option
-                to point at what's already there.
+                {t`Pick a different destination, or use the existing-folder option to point at what's already there.`}
               </p>
             ) : null}
           </div>
@@ -344,10 +347,12 @@ function ProjectMachineSetupDialogContent({
             disabled={pending}
             onClick={() => onOpenChange(false)}
           >
-            Cancel
+            {t`Cancel`}
           </Button>
           <Button type="submit" disabled={submitDisabled}>
-            {option === "clone" ? "Clone & continue" : "Use folder & continue"}
+            {option === "clone"
+              ? t`Clone & continue`
+              : t`Use folder & continue`}
           </Button>
         </DialogFooter>
       </form>

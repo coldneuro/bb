@@ -1,3 +1,4 @@
+import { translateMessage, useLanguage, useTranslate } from "./language";
 import {
   experimental_ComposerRoot as ComposerRoot,
   experimental_FailedVoiceRecordings as FailedVoiceRecordings,
@@ -1030,6 +1031,9 @@ export function PromptBoxInternal({
 }: ExperimentalComposerInput) {
   const compactWhen = compact?.when ?? null;
   const compactPlaceholder = compact?.placeholder;
+  const t = useTranslate();
+  const languageRef = useRef("en");
+  languageRef.current = useLanguage();
   const renderer = useComposerRenderer();
   const rendererRef = useRef(renderer);
   rendererRef.current = renderer;
@@ -1913,7 +1917,10 @@ export function PromptBoxInternal({
                       window.location.href === href
                     )
                       rendererRef.current.showError(
-                        "The copied image could not be attached",
+                        translateMessage(
+                          "The copied image could not be attached",
+                          languageRef.current,
+                        ),
                       );
                   })
                   .finally(() => clearTimeout(timer));
@@ -2935,7 +2942,7 @@ export function PromptBoxInternal({
     setVoiceActionTransition("exiting");
     voice?.cancel();
   }, [voice]);
-  const attachmentUploadTitle = "Uploading attachments...";
+  const attachmentUploadTitle = t("Uploading attachments...");
   const effectiveSubmitTitle = isAttaching
     ? attachmentUploadTitle
     : !canSubmit && submitDisabledReason
@@ -3416,7 +3423,7 @@ export function PromptBoxInternal({
                         event.preventDefault();
                       }}
                       onClick={collapsePromptBox}
-                      aria-label="Collapse prompt box"
+                      aria-label={t("Collapse prompt box")}
                       className={cn(
                         CHROME_SUBTLE_ICON_BUTTON_FOREGROUND_CLASS,
                         COARSE_POINTER_PROMPT_ICON_ACTION_BUTTON_CLASS,
@@ -3450,7 +3457,7 @@ export function PromptBoxInternal({
             <ComposerPopupHost
               open={composerMenuOpen}
               placement={mentionMenuPlacement}
-              label={popupContribution?.popup.label ?? "Suggestions"}
+              label={popupContribution?.popup.label ?? t("Suggestions")}
               interactive={popupContribution !== null}
               popupKey={popupContribution?.key ?? null}
               popupRef={typeaheadMenuRef}
@@ -3589,7 +3596,7 @@ export function PromptBoxInternal({
                           aria-label={
                             !voice.isSupported
                               ? voice.unsupportedMessage
-                              : "Start voice input"
+                              : t("Start voice input")
                           }
                           disabled={!canStartVoiceInput}
                           onPointerDown={handleVoicePointerDown}
@@ -3615,7 +3622,7 @@ export function PromptBoxInternal({
                         type="button"
                         size="icon"
                         variant="secondary"
-                        aria-label="Stop run"
+                        aria-label={t("Stop run")}
                         onClick={onStop}
                         className={
                           showCompactLayout
@@ -3635,7 +3642,7 @@ export function PromptBoxInternal({
                         type="button"
                         size={showCompactLayout ? "icon" : "sm"}
                         variant="default"
-                        aria-label="Start voice input"
+                        aria-label={t("Start voice input")}
                         onPointerDown={handleVoicePointerDown}
                         onClick={startVoiceInput}
                         className={cn(

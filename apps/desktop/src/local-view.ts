@@ -1,3 +1,4 @@
+import { say } from "./native-text.js";
 import { stripVTControlCharacters } from "node:util";
 import { escapeHtmlText } from "@bb/text-utils";
 import { z } from "zod";
@@ -91,7 +92,7 @@ function renderRendererCrashView(viewModel: RendererCrashViewModel): string {
     <main class="shell shell-error">
       <h1>${escapeHtmlText(viewModel.title)}</h1>
       <p>${escapeHtmlText(viewModel.details)}</p>
-      <div class="actions"><a class="action" href="${escapeHtmlText(viewModel.reloadHref)}">Reload</a></div>
+      <div class="actions"><a class="action" href="${escapeHtmlText(viewModel.reloadHref)}">${escapeHtmlText(say("Reload", "Перезагрузить"))}</a></div>
     </main>
   `;
 }

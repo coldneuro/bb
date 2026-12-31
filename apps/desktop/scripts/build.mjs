@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { build } from "esbuild";
 import {
   isRussianDesktopBuild,
+  RUSSIAN_DESKTOP_REVISION,
   resolveDesktopReleaseChannel,
 } from "./desktop-release-channel.mjs";
 
@@ -82,6 +83,9 @@ const commonOptions = {
   define: {
     "process.env.BB_DESKTOP_RUSSIAN_BUILD": JSON.stringify(
       isRussianDesktopBuild(process.env) ? "1" : "0",
+    ),
+    "process.env.BB_DESKTOP_RUSSIAN_REVISION": JSON.stringify(
+      isRussianDesktopBuild(process.env) ? RUSSIAN_DESKTOP_REVISION : "",
     ),
     "process.env.BB_DESKTOP_BUILD_DATE": JSON.stringify(desktopBuildDate),
     "process.env.BB_DESKTOP_COMMIT": JSON.stringify(desktopCommit),

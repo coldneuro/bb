@@ -1,3 +1,6 @@
+import type { Translate } from "@/i18n/translate";
+import { msg } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { Button } from "@bb/shared-ui/button";
 import { ActivityMotion } from "@bb/shared-ui/activity-motion";
 import { ProviderRequirementBanner } from "./ProviderRequirementBanner";
@@ -15,27 +18,34 @@ interface ProviderCliBannerProps {
 function versionRequirementCopy(
   currentVersion: string | null,
   minimumSupportedVersion: string | null,
+  translate: Translate,
 ): string {
   if (currentVersion !== null && minimumSupportedVersion !== null) {
-    return `Installed ${currentVersion}; version ${minimumSupportedVersion} or newer is required.`;
+    return translate(
+      msg`Installed ${currentVersion}; version ${minimumSupportedVersion} or newer is required.`,
+    );
   }
   if (currentVersion !== null) {
-    return `Installed ${currentVersion}; a newer version is required.`;
+    return translate(
+      msg`Installed ${currentVersion}; a newer version is required.`,
+    );
   }
   if (minimumSupportedVersion !== null) {
-    return `Version ${minimumSupportedVersion} or newer is required.`;
+    return translate(
+      msg`Version ${minimumSupportedVersion} or newer is required.`,
+    );
   }
-  return "A newer version is required.";
+  return translate(msg`A newer version is required.`);
 }
 
-export function providerCliBlockedReason({
-  displayName,
-  installed,
-}: {
-  displayName: string;
-  installed: boolean;
-}): string {
-  return `${installed ? "Update" : "Install"} ${displayName} before starting a thread.`;
+export function providerCliBlockedReason(
+  provider: { displayName: string; installed: boolean },
+  translate: Translate,
+): string {
+  const { displayName, installed } = provider;
+  return installed
+    ? translate(msg`Update ${displayName} before starting a thread.`)
+    : translate(msg`Install ${displayName} before starting a thread.`);
 }
 
 export function ProviderCliBanner({
@@ -47,19 +57,21 @@ export function ProviderCliBanner({
   actionRunning,
   onAction,
 }: ProviderCliBannerProps) {
-  const blockedReason = providerCliBlockedReason({ displayName, installed });
+  const { t } = useLingui();
+  const provider = { displayName, installed };
+  const blockedReason = providerCliBlockedReason(provider, t);
   return (
     <ProviderRequirementBanner
       title={
         installed
-          ? `${displayName} update required`
-          : `${displayName} not installed`
+          ? t`${displayName} update required`
+          : t`${displayName} not installed`
       }
       description={
         installed ? (
           <>
             {blockedReason}{" "}
-            {versionRequirementCopy(currentVersion, minimumSupportedVersion)}
+            {versionRequirementCopy(currentVersion, minimumSupportedVersion, t)}
           </>
         ) : (
           blockedReason
@@ -77,10 +89,12 @@ export function ProviderCliBanner({
             {actionRunning ? (
               <>
                 <ActivityMotion motion="spin" icon="Spinner" />
-                {installed ? "Updating…" : "Installing…"}
+                {installed ? t`Updating…` : t`Installing…`}
               </>
+            ) : installed ? (
+              t`Update ${displayName}`
             ) : (
-              `${installed ? "Update" : "Install"} ${displayName}`
+              t`Install ${displayName}`
             )}
           </Button>
         ) : null

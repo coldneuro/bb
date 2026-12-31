@@ -1,3 +1,6 @@
+import type { MessageDescriptor } from "@lingui/core";
+import { msg, plural } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import type { ExperimentalThreadContextSegmentInput } from "@get-bb/plugin-sdk";
 import {
   ThreadContextSegmentMount,
@@ -66,7 +69,6 @@ import {
   ThreadTitle,
   useThreadTitleDisplayText,
 } from "@/components/thread/ThreadTitleMentions";
-import { childThreadNoun } from "@/lib/child-thread-copy";
 import { SIDEBAR_WORKING_STATUS_COLOR_CLASS } from "@bb/shared-ui/sidebar-row-classes";
 import { isNonImeKey } from "@bb/shared-ui/lib/ime-keyboard";
 
@@ -118,15 +120,14 @@ interface ThreadPromptContextBannerProps {
   onToggleSegment: (key: string) => void;
 }
 
-const ARCHIVED_THREAD_STATUS_LABEL = "Thread is archived";
+const ARCHIVED_THREAD_STATUS_LABEL = msg`Thread is archived`;
 const ENVIRONMENT_GONE_STATUS_COPY: Record<
   ThreadPromptEnvironmentGoneSection["status"],
-  { description: string; label: string }
+  { description: MessageDescriptor; label: MessageDescriptor }
 > = {
   destroyed: {
-    description:
-      "Environment unavailable. You can still view this thread’s history.",
-    label: "Environment unavailable",
+    description: msg`Environment unavailable. You can still view this thread’s history.`,
+    label: msg`Environment unavailable`,
   },
   removed: {
     label: machineRemovalLabels.removed,
@@ -170,6 +171,7 @@ function ChildThreadsBody({
   pendingInteractions: readonly ChildThreadQuestion[];
   onOpenQuestion: (interactionId: string) => void;
 }) {
+  const { t } = useLingui();
   return (
     <ul className="max-h-40 space-y-0.5 overflow-y-auto px-3 pt-1.5">
       {items.map((item) => {
@@ -184,7 +186,7 @@ function ChildThreadsBody({
               <Icon
                 name="CircleQuestion"
                 className="size-3.5 shrink-0 text-muted-foreground/75 no-underline"
-                aria-label="Needs input"
+                aria-label={t`Needs input`}
               />
             ) : (
               <ActivityMotion
@@ -195,7 +197,7 @@ function ChildThreadsBody({
                   "size-3.5 shrink-0 no-underline",
                   SIDEBAR_WORKING_STATUS_COLOR_CLASS,
                 )}
-                aria-label="Working"
+                aria-label={t`Working`}
               />
             )}
             {pending ? (
@@ -257,6 +259,7 @@ function ChildQuestionSummary({
 }
 
 function ChildThreadsHeaderIcon({ needsInput }: { needsInput: boolean }) {
+  const { t } = useLingui();
   return needsInput ? (
     <span className="relative mr-1 inline-flex shrink-0">
       <Icon
@@ -268,7 +271,7 @@ function ChildThreadsHeaderIcon({ needsInput }: { needsInput: boolean }) {
         <Icon
           name="CircleQuestion"
           className="size-3 text-foreground/80"
-          aria-label="Needs input"
+          aria-label={t`Needs input`}
         />
       </span>
     </span>
@@ -290,12 +293,13 @@ function ChildQuestionBackHeader({
   needsInput: boolean;
   onBack: () => void;
 }) {
+  const { t } = useLingui();
   return (
     <button
       ref={backButtonRef}
       type="button"
       id={SECTION_IDS.childThreads.toggle}
-      aria-label="Back to active child threads"
+      aria-label={t`Back to active child threads`}
       onClick={onBack}
       className={activityRowClass(
         "active",
@@ -315,7 +319,7 @@ function ChildQuestionBackHeader({
         state="active"
         className="min-w-0 flex-1 truncate text-left font-normal"
       >
-        Active child threads
+        {t`Active child threads`}
       </ActivityRowText>
     </button>
   );
@@ -334,6 +338,7 @@ function ChildQuestionBody({
   total: number;
   onStep: (offset: 1 | -1) => void;
 }) {
+  const { t } = useLingui();
   const position = `${index + 1} of ${total}`;
   const childTitle = useThreadTitleDisplayText(current.childTitle);
   const question = formatPendingInteractionSummary({
@@ -369,7 +374,7 @@ function ChildQuestionBody({
           <div className="-mr-1.5 flex shrink-0 items-center text-xs">
             <button
               type="button"
-              aria-label="Previous question"
+              aria-label={t`Previous question`}
               onClick={() => onStep(-1)}
               className={CHILD_QUESTION_STEP_BUTTON_CLASS}
             >
@@ -384,7 +389,7 @@ function ChildQuestionBody({
             </span>
             <button
               type="button"
-              aria-label="Next question"
+              aria-label={t`Next question`}
               onClick={() => onStep(1)}
               className={CHILD_QUESTION_STEP_BUTTON_CLASS}
             >
@@ -398,7 +403,7 @@ function ChildQuestionBody({
         ) : null}
       </div>
       <span aria-live="polite" className="sr-only">
-        {total > 1 ? `Question ${position}` : ""}
+        {total > 1 ? t`Question ${position}` : ""}
       </span>
       <div className="mt-1.5">{form}</div>
     </div>
@@ -456,6 +461,7 @@ function ActiveChildThreadsCard({
   isExpanded: boolean;
   onToggle: () => void;
 }) {
+  const { t } = useLingui();
   const { triggerRef, collapseRef, onTriggerClick, onCollapseClick } =
     useDisclosureFocusHandoff(isExpanded, onToggle);
   const cardRef = useRef<HTMLElement>(null);
@@ -611,7 +617,7 @@ function ActiveChildThreadsCard({
   return (
     <PromptStackCard
       rootRef={cardRef}
-      ariaLabel="Child threads"
+      ariaLabel={t`Child threads`}
       onKeyDown={closeQuestionOnEscape}
       className="overflow-hidden"
       style={{ minHeight: PROMPT_STACK_CARD_ROW_HEIGHT }}
@@ -631,8 +637,8 @@ function ActiveChildThreadsCard({
           aria-controls={SECTION_IDS.childThreads.body}
           aria-label={
             collapsedQuestion
-              ? `${items.length} active ${childThreadNoun(items.length)}, needs input: ${newestQuestionTitle}: ${collapsedQuestion.text}`
-              : `${items.length} active ${childThreadNoun(items.length)}`
+              ? t`${plural(items.length, { one: "# active child thread", other: "# active child threads" })}, needs input: ${newestQuestionTitle}: ${collapsedQuestion.text}`
+              : t`${plural(items.length, { one: "# active child thread", other: "# active child threads" })}`
           }
           onClick={onTriggerClick}
           className={activityRowClass(
@@ -658,7 +664,7 @@ function ActiveChildThreadsCard({
               state="active"
               className="min-w-0 flex-1 truncate text-left font-normal"
             >
-              Active child threads
+              {t`Active child threads`}
             </ActivityRowText>
           )}
           <PromptStackCountSlot count={items.length} />
@@ -702,7 +708,7 @@ function ActiveChildThreadsCard({
             buttonRef={collapseRef}
             className="rounded-none"
             controlsId={SECTION_IDS.childThreads.body}
-            label={`Collapse ${items.length} ${childThreadNoun(items.length)}`}
+            label={t`${plural(items.length, { one: "Collapse # child thread", other: "Collapse # child threads" })}`}
             onCollapse={onCollapseClick}
           />
         )}
@@ -765,6 +771,7 @@ function ReadOnlyContextBanner({
   expandedSegment,
   onToggleSegment,
 }: ReadOnlyContextBannerProps) {
+  const { t } = useLingui();
   const { slots: visibleSlots, observers } = useVisibleThreadContextSegments(
     input,
     READ_ONLY_CANDIDATES,
@@ -797,7 +804,7 @@ function ReadOnlyContextBanner({
     <>
       {observers}
       <PromptStackCard
-        ariaLabel="Thread history"
+        ariaLabel={t`Thread history`}
         className="overflow-hidden"
         style={{ minHeight: PROMPT_STACK_CARD_ROW_HEIGHT }}
       >
@@ -869,6 +876,7 @@ function WritableContextBanner({
   expandedSegment: string | null;
   onToggleSegment: (key: string) => void;
 }) {
+  const { t } = useLingui();
   const { slots, observers } = useThreadContextSegments(
     input,
     CORE_THREAD_CONTEXT_ITEMS,
@@ -902,7 +910,7 @@ function WritableContextBanner({
       {observers}
       {slots.length > 0 ? (
         <PromptStackCard
-          ariaLabel="Thread context before sending"
+          ariaLabel={t`Thread context before sending`}
           className="overflow-hidden"
           style={{ minHeight: PROMPT_CONTEXT_BANNER_COLLAPSED_HEIGHT }}
         >
@@ -929,6 +937,7 @@ export function ThreadPromptContextBanner({
   expandedSegment,
   onToggleSegment,
 }: ThreadPromptContextBannerProps) {
+  const { t } = useLingui();
   const isReadOnly =
     archivedSection !== null || environmentGoneSection !== null;
   if (isReadOnly) {
@@ -939,20 +948,26 @@ export function ThreadPromptContextBanner({
       <ReadOnlyContextBanner
         input={input}
         iconName={environmentGoneSection ? "CircleX" : "Archive"}
-        statusLabel={environmentGoneCopy?.label ?? ARCHIVED_THREAD_STATUS_LABEL}
-        description={environmentGoneCopy?.description ?? null}
+        statusLabel={t(
+          environmentGoneCopy?.label ?? ARCHIVED_THREAD_STATUS_LABEL,
+        )}
+        description={
+          environmentGoneCopy === null
+            ? null
+            : t(environmentGoneCopy.description)
+        }
         statusAction={
           archivedSection?.onUnarchive ? (
             <PendingBannerActionButton
               pending={Boolean(archivedSection.unarchivePending)}
-              label="Unarchive"
+              label={t`Unarchive`}
               pendingLabel="Unarchiving..."
               onClick={archivedSection.onUnarchive}
             />
           ) : environmentGoneSection?.onRestore ? (
             <PendingBannerActionButton
               pending={Boolean(environmentGoneSection.restorePending)}
-              label="Restore environment"
+              label={t`Restore environment`}
               pendingLabel="Restoring..."
               onClick={environmentGoneSection.onRestore}
             />

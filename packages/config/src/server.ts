@@ -1,4 +1,4 @@
-import type { FeatureFlags } from "@bb/domain";
+import type { AppLanguage, FeatureFlags } from "@bb/domain";
 import type { AppInstallKind, AppSourceOrigin } from "./app-install.js";
 import type { AppSurface } from "./app-surface.js";
 import type { AppUpdateMode } from "./app-update.js";
@@ -29,6 +29,7 @@ import {
   BB_SERVER_LAUNCH_ID_ENV,
   BB_APP_UPDATE_MODE_ENV,
   BB_CLI_LAUNCHER_ENV,
+  BB_DEFAULT_LANGUAGE_ENV,
   BB_TELEMETRY_ENV,
   BB_PERF_DIAGNOSTICS_ENV,
   BB_QUERY_PLAN_AUDIT_ENV,
@@ -67,6 +68,7 @@ export interface ServerConfig
   BB_SERVER_LAUNCH_ID?: string;
   BB_APP_UPDATE_MODE?: AppUpdateMode;
   BB_CLI_LAUNCHER?: string;
+  BB_DEFAULT_LANGUAGE?: AppLanguage;
   BB_TELEMETRY: boolean;
   BB_PERF_DIAGNOSTICS: boolean;
   BB_QUERY_PLAN_AUDIT: boolean;
@@ -216,6 +218,15 @@ export function loadServerConfig(
     value: readOptionalEnvVar({
       context: loader.context,
       definition: BB_CLI_LAUNCHER_ENV,
+      env: loader.env,
+    }),
+  });
+  assignIfDefined({
+    key: "BB_DEFAULT_LANGUAGE",
+    target: config,
+    value: readOptionalEnvVar({
+      context: loader.context,
+      definition: BB_DEFAULT_LANGUAGE_ENV,
       env: loader.env,
     }),
   });

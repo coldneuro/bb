@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import {
   ThreadTitle,
   useThreadTitleDisplayText,
@@ -10,15 +11,12 @@ interface ArchivedThreadToastDescriptionProps {
   threadTitle: string;
 }
 
-function formatArchivedChildThreadLabel(childThreadCount: number): string {
-  return `and ${formatChildThreadCount(childThreadCount)}`;
-}
-
 export function ArchivedThreadToastDescription({
   archivedThreadCount,
   onOpenThread,
   threadTitle,
 }: ArchivedThreadToastDescriptionProps) {
+  const { t } = useLingui();
   const childThreadCount = archivedThreadCount - 1;
   const displayTitle = useThreadTitleDisplayText(threadTitle);
 
@@ -38,7 +36,8 @@ export function ArchivedThreadToastDescription({
             +{childThreadCount}
           </span>
           <span className="sr-only">
-            {` ${formatArchivedChildThreadLabel(childThreadCount)}`}
+            {" "}
+            {t`and ${formatChildThreadCount(childThreadCount, t)}`}
           </span>
         </>
       ) : null}

@@ -1,3 +1,4 @@
+import { useTranslate } from "./language";
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,6 +38,7 @@ export function ComposerSendMenu({
   canSubmit: boolean;
   onSubmit: (() => void) | undefined;
 }) {
+  const t = useTranslate();
   const isCompactViewport = useIsCompactViewport();
   const { sendMenuItems: contributions, MenuEntry } =
     useComposerContributions();
@@ -59,7 +61,7 @@ export function ComposerSendMenu({
             name={queue ? "ListEnd" : "CornerDownRight"}
             className={cn("size-4", queue && "-scale-x-100")}
           />
-          {MODIFIER_LABELS[modifierKind ?? "steer"]}
+          {t(MODIFIER_LABELS[modifierKind ?? "steer"])}
         </DropdownMenuItem>
       ) : null}
       {contributions.map((contribution) => (
@@ -76,7 +78,7 @@ export function ComposerSendMenu({
     if (!canSubmit) return children;
     return (
       <CompactLongPressMenu
-        label="Send options"
+        label={t("Send options")}
         onOpenChange={handleOpenChange}
         items={items}
       >
@@ -114,7 +116,7 @@ export function ComposerSendMenu({
             type="button"
             size="sm"
             variant="ghost"
-            aria-label="Send options"
+            aria-label={t("Send options")}
             disabled={!canSubmit}
             aria-hidden={hasInput ? undefined : true}
             className={cn(
@@ -128,7 +130,11 @@ export function ComposerSendMenu({
             />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" side="top" mobileTitle="Send options">
+        <DropdownMenuContent
+          align="end"
+          side="top"
+          mobileTitle={t("Send options")}
+        >
           {items}
         </DropdownMenuContent>
       </DropdownMenu>

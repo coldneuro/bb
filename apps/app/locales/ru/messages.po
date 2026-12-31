@@ -13,10 +13,44 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/components/pickers/ModelReasoningPicker.tsx:980
+msgid " · {triggerReasoningLabel} reasoning"
+msgstr " · рассуждение: {triggerReasoningLabel}"
+
+#. placeholder {0}: selectedServiceTierOption.label
+#: src/components/pickers/ModelReasoningPicker.tsx:982
+msgid " ({0} mode)"
+msgstr " (режим {0})"
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1775
+msgid "· {systemNoticeCount} from bb"
+msgstr "· {systemNoticeCount} от bb"
+
+#. placeholder {0}: items.length
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:641
+msgid "{0, plural, one {# active child thread} other {# active child threads}}"
+msgstr "{0, plural, one {# активный дочерний тред} few {# активных дочерних треда} many {# активных дочерних тредов} other {# активных дочерних треда}}"
+
+#. placeholder {0}: items.length
+#. placeholder {1}: collapsedQuestion.text
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:640
+msgid "{0, plural, one {# active child thread} other {# active child threads}}, needs input: {newestQuestionTitle}: {1}"
+msgstr "{0, plural, one {# активный дочерний тред} few {# активных дочерних треда} many {# активных дочерних тредов} other {# активных дочерних треда}}, нужен ответ: {newestQuestionTitle}: {1}"
+
+#. placeholder {0}: threads.length
+#: src/components/dialogs/ThreadArchiveDialog.tsx:97
+msgid "{0, plural, one {Archive # thread?} other {Archive # threads?}}"
+msgstr "{0, plural, one {Архивировать # тред?} few {Архивировать # треда?} many {Архивировать # тредов?} other {Архивировать # треда?}}"
+
 #. placeholder {0}: active.length
 #: src/core-contributions/thread-actions.ts:417
 msgid "{0, plural, one {Archive # thread} other {Archive # threads}}"
 msgstr "{0, plural, one {Архивировать # тред} few {Архивировать # треда} many {Архивировать # тредов} other {Архивировать # треда}}"
+
+#. placeholder {0}: items.length
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:711
+msgid "{0, plural, one {Collapse # child thread} other {Collapse # child threads}}"
+msgstr "{0, plural, one {Свернуть # дочерний тред} few {Свернуть # дочерних треда} many {Свернуть # дочерних тредов} other {Свернуть # дочерних треда}}"
 
 #. placeholder {0}: threads.length
 #: src/core-contributions/thread-actions.ts:466
@@ -27,6 +61,11 @@ msgstr "{0, plural, one {Удалить # тред} few {Удалить # тре
 #: src/components/settings/CliSkillsSettingsSection.tsx:43
 msgid "{0, plural, one {Installed on # machine} other {Installed on # machines}}"
 msgstr "{0, plural, one {Установлено на # машине} few {Установлено на # машинах} many {Установлено на # машинах} other {Установлено на # машинах}}"
+
+#. placeholder {0}: rows.length
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:213
+msgid "{0, plural, one {Running # background activity} other {Running # background activities}}"
+msgstr "{0, plural, one {Выполняется # фоновое действие} few {Выполняются # фоновых действия} many {Выполняются # фоновых действий} other {Выполняются # фоновых действия}}"
 
 #. placeholder {0}: threads.length
 #: src/core-contributions/thread-actions.ts:432
@@ -39,19 +78,133 @@ msgstr "{0, plural, one {Разархивировать # тред} few {Раз�
 msgid "{0} (build {1})"
 msgstr "{0} (сборка {1})"
 
+#. placeholder {0}: provider.label
+#: src/components/pickers/ModelReasoningPicker.tsx:1147
+msgid "{0} (current thread)"
+msgstr "{0} (текущий тред)"
+
 #. placeholder {0}: project.name
 #: src/components/project/ProjectActionsMenu.tsx:128
 msgid "{0} actions"
 msgstr "Действия: {0}"
+
+#. placeholder {0}: connectedHost.name
+#: src/components/dialogs/AddMachineDialog.tsx:483
+#: src/components/dialogs/AddMachineDialog.tsx:614
+msgid "{0} connected"
+msgstr "{0}: подключено"
+
+#. placeholder {0}: target.hostName
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:272
+msgid "{0} doesn't have this project yet. Pick how to get it there — this happens once."
+msgstr "На машине {0} ещё нет этого проекта. Выберите, как его туда добавить. Это нужно сделать один раз."
+
+#. placeholder {0}: target.hostName
+#. placeholder {1}: target.hostName
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:273
+msgid "{0} doesn't have this project yet. Point at the project folder on {1} — this happens once."
+msgstr "На машине {0} ещё нет этого проекта. Укажите папку проекта на {1}. Это нужно сделать один раз."
+
+#. placeholder {0}: provider.displayName
+#: src/components/promptbox/server-placed-provider.ts:49
+msgid "{0} has no model to use yet"
+msgstr "Для {0} пока нет доступной модели"
 
 #. placeholder {0}: Math.ceil(android.size / 1024 / 1024)
 #: src/components/settings/MobileAppSection.tsx:90
 msgid "{0} MB"
 msgstr "{0} МБ"
 
+#. placeholder {0}: setupRequiredProvider.displayName
+#: src/components/promptbox/NewThreadComposer.tsx:2373
+msgid "{0} needs configuration"
+msgstr "{0}: нужна настройка"
+
+#. placeholder {0}: inputEnvironmentProvider.displayName
+#: src/components/promptbox/NewThreadComposer.tsx:1679
+msgid "{0} needs its plugin's control"
+msgstr "Для {0} нужен элемент управления из его плагина"
+
+#. placeholder {0}: state.pluginTitle
+#: src/components/promptbox/ComposerPlaceholder.tsx:70
+msgid "{0} stopped working."
+msgstr "{0}: работа прервана."
+
+#. placeholder {0}: running.length
+#: src/components/promptbox/banner/ThreadWorkflowStack.tsx:59
+msgid "{0} workflows running. Show all"
+msgstr "Выполняются рабочие процессы: {0}. Показать все"
+
+#. placeholder {0}: Math.floor(diffMs / HOUR_MS)
+#: src/lib/relative-time.ts:25
+msgid "{0}h ago"
+msgstr "{0} ч назад"
+
+#. placeholder {0}: Math.floor(diffMs / MINUTE_MS)
+#: src/lib/relative-time.ts:22
+msgid "{0}m ago"
+msgstr "{0} мин назад"
+
+#. placeholder {0}: Math.floor(diffMs / WEEK_MS)
+#: src/lib/relative-time.ts:35
+msgid "{0}w ago"
+msgstr "{0} нед. назад"
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:951
+msgid "{attachmentCount} attachments"
+msgstr "Вложений: {attachmentCount}"
+
 #: src/core-contributions/thread-actions.ts:117
 msgid "{childCount, plural, one {Applies to # thread with a parent} other {Applies to # threads with a parent}}"
 msgstr "{childCount, plural, one {Применяется к # дочернему треду} few {Применяется к # дочерним тредам} many {Применяется к # дочерним тредам} other {Применяется к # дочерним тредам}}"
+
+#: src/components/dialogs/ThreadDeleteDialog.tsx:77
+msgid "{childCount, plural, one {Its # child thread will be deleted too.} other {Its # child threads will be deleted too.}}"
+msgstr "{childCount, plural, one {Также будет удалён # дочерний тред.} few {Также будут удалены # дочерних треда.} many {Также будут удалены # дочерних тредов.} other {Также будут удалены # дочерних треда.}}"
+
+#: src/components/dialogs/ThreadDeleteDialog.tsx:78
+msgid "{childCount, plural, one {Their # child thread will be deleted too.} other {Their # child threads will be deleted too.}}"
+msgstr "{childCount, plural, one {Также будет удалён # дочерний тред.} few {Также будут удалены # дочерних треда.} many {Также будут удалены # дочерних тредов.} other {Также будут удалены # дочерних треда.}}"
+
+#: src/components/dialogs/ThreadArchiveDialog.tsx:102
+msgid "{childThreadCount, plural, one {Its # child thread will be archived too.} other {Its # child threads will be archived too.}}"
+msgstr "{childThreadCount, plural, one {Также будет архивирован # дочерний тред.} few {Также будут архивированы # дочерних треда.} many {Также будут архивированы # дочерних тредов.} other {Также будут архивированы # дочерних треда.}}"
+
+#: src/components/dialogs/ThreadArchiveDialog.tsx:103
+msgid "{childThreadCount, plural, one {Their # child thread will be archived too.} other {Their # child threads will be archived too.}}"
+msgstr "{childThreadCount, plural, one {Также будет архивирован # дочерний тред.} few {Также будут архивированы # дочерних треда.} many {Также будут архивированы # дочерних тредов.} other {Также будут архивированы # дочерних треда.}}"
+
+#: src/components/promptbox/ComposerBox.tsx:750
+msgid "{composerTitle} crashed"
+msgstr "{composerTitle}: сбой"
+
+#: src/lib/child-thread-copy.ts:13
+msgid "{count, plural, one {# child thread} other {# child threads}}"
+msgstr "{count, plural, one {# дочерний тред} few {# дочерних треда} many {# дочерних тредов} other {# дочерних треда}}"
+
+#: src/components/dialogs/ThreadDeleteDialog.tsx:70
+msgid "{count, plural, one {Delete # thread?} other {Delete # threads?}}"
+msgstr "{count, plural, one {Удалить # тред?} few {Удалить # треда?} many {Удалить # тредов?} other {Удалить # треда?}}"
+
+#: src/components/dialogs/ThreadDeleteDialog.tsx:87
+msgid "{count, plural, one {Delete # thread} other {Delete # threads}}"
+msgstr "{count, plural, one {Удалить # тред} few {Удалить # треда} many {Удалить # тредов} other {Удалить # треда}}"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:75
+msgid "{count, plural, one {Running # background agent} other {Running # background agents}}"
+msgstr "{count, plural, one {Работает # фоновый агент} few {Работают # фоновых агента} many {Работают # фоновых агентов} other {Работают # фоновых агента}}"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:85
+msgid "{count, plural, one {Running # background command} other {Running # background commands}}"
+msgstr "{count, plural, one {Выполняется # фоновая команда} few {Выполняются # фоновые команды} many {Выполняются # фоновых команд} other {Выполняются # фоновой команды}}"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:95
+msgid "{count, plural, one {Running # background script} other {Running # background scripts}}"
+msgstr "{count, plural, one {Выполняется # фоновый скрипт} few {Выполняются # фоновых скрипта} many {Выполняются # фоновых скриптов} other {Выполняются # фоновых скрипта}}"
+
+#: src/lib/relative-time.ts:32
+msgid "{days}d ago"
+msgstr "{days} дн. назад"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:392
 msgid "{defaultsCount, plural, one {Default shortcut} other {Default shortcuts}} for {commandLabel}"
@@ -61,26 +214,101 @@ msgstr "{defaultsCount, plural, one {Сочетание по умолчанию}
 msgid "{defaultsCount, plural, one {Default:} other {Defaults:}}"
 msgstr "{defaultsCount, plural, one {По умолчанию:} few {По умолчанию:} many {По умолчанию:} other {По умолчанию:}}"
 
+#: src/components/promptbox/banner/ProviderCliBanner.tsx:68
+msgid "{displayName} not installed"
+msgstr "{displayName}: не установлено"
+
+#: src/components/promptbox/banner/ProviderCliBanner.tsx:67
+msgid "{displayName} update required"
+msgstr "{displayName}: требуется обновление"
+
 #: src/lib/command-palette/palette-settings-actions.ts:27
 #: src/lib/command-palette/palette-settings-actions.ts:39
 msgid "{label} settings"
 msgstr "Настройки: {label}"
 
+#. placeholder {0}: row.description
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:202
+msgid "{label}: {0} · Model {model}"
+msgstr "{label}: {0} · Модель {model}"
+
+#: src/components/pickers/ReuseEnvironmentPicker.tsx:321
+msgid "+{additionalCount} more"
+msgstr "ещё {additionalCount}"
+
 #: src/components/settings/VoiceInputSettingsSection.tsx:82
 msgid "<0>Check microphone access</0> to see available devices."
 msgstr "<0>Проверьте доступ к микрофону</0>, чтобы увидеть доступные устройства."
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:950
+msgid "1 attachment"
+msgstr "1 вложение"
 
 #: src/components/settings/plugin-settings-copy.ts:26
 msgid "A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own."
 msgstr "Агент на базе pi-durable, настроенный для bb. Он работает внутри сервера bb без отдельной машины."
 
+#: src/components/dialogs/AddMachineDialog.tsx:180
+msgid "A new machine has to reach this server over the network. Set up at least one route for it to get here."
+msgstr "Новая машина должна подключиться к этому серверу по сети. Настройте хотя бы один способ подключения."
+
+#: src/components/promptbox/banner/ProviderCliBanner.tsx:38
+msgid "A newer version is required."
+msgstr "Требуется более новая версия."
+
+#: src/components/pickers/PermissionModePicker.tsx:28
+msgid "Accept Edits"
+msgstr "Разрешать правки"
+
 #: src/components/settings/plugin-settings-copy.ts:7
 msgid "ACP providers"
 msgstr "Провайдеры ACP"
 
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:322
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:667
+msgid "Active child threads"
+msgstr "Активные дочерние треды"
+
+#: src/components/dialogs/AddMachineDialog.tsx:151
+#: src/components/dialogs/AddMachineDialog.tsx:162
+#: src/components/dialogs/AddMachineDialog.tsx:564
+msgid "Add a machine"
+msgstr "Добавить машину"
+
+#: src/components/dialogs/ProjectPathDialog.tsx:147
+#: src/components/dialogs/ProjectPathDialog.tsx:165
+msgid "Add folder"
+msgstr "Добавить папку"
+
 #: src/components/project/ProjectActionsMenu.tsx:89
 msgid "Add local path"
 msgstr "Добавить локальный путь"
+
+#: src/components/dialogs/ProjectPathDialog.tsx:141
+#: src/components/dialogs/ProjectPathDialog.tsx:159
+msgid "Add project"
+msgstr "Добавить проект"
+
+#: src/components/dialogs/ProjectPathDialog.tsx:145
+msgid "Add project source"
+msgstr "Добавить источник проекта"
+
+#: src/components/dialogs/ProjectPathDialog.tsx:163
+msgid "Add source"
+msgstr "Добавить источник"
+
+#: src/components/promptbox/VoiceRecordingBar.tsx:127
+msgid "Add to draft"
+msgstr "Добавить в черновик"
+
+#: src/components/promptbox/server-placed-provider.ts:9
+msgid "Agent chooses"
+msgstr "Выберет агент"
+
+#: src/components/pickers/SessionOptionsMenu.tsx:217
+#: src/components/pickers/SessionOptionsMenu.tsx:252
+msgid "Agent options"
+msgstr "Параметры агента"
 
 #: src/components/settings/settings-search.ts:130
 msgid "agents"
@@ -89,6 +317,12 @@ msgstr "агенты"
 #: src/components/settings/settings-sections.ts:11
 msgid "AI services"
 msgstr "AI-сервисы"
+
+#: src/components/pickers/ProjectSelector.tsx:123
+#: src/components/pickers/ProjectSelector.tsx:132
+#: src/components/pickers/ProjectSelector.tsx:311
+msgid "All projects"
+msgstr "Все проекты"
 
 #: src/components/settings/plugin-settings-copy.ts:37
 msgid "Allow Claude Code to read and write its native auto-memory for bb threads."
@@ -103,6 +337,10 @@ msgstr "Разрешить Codex использовать сохранённую
 #: src/components/settings/settings-search.ts:153
 msgid "Allow faster service tiers"
 msgstr "Разрешить ускоренные режимы"
+
+#: src/components/promptbox/MicrophonePreferences.tsx:32
+msgid "Allow mic access in your settings."
+msgstr "Разрешите доступ к микрофону в настройках."
 
 #. placeholder {0}: status.shadowedBy.path
 #: src/components/settings/CliCommandSettingsSection.tsx:32
@@ -125,6 +363,11 @@ msgstr "Агент работает на сервере bb и обращаетс
 msgid "analytics"
 msgstr "аналитика"
 
+#. placeholder {0}: formatChildThreadCount(childThreadCount, t)
+#: src/components/thread/ArchivedThreadToastDescription.tsx:40
+msgid "and {0}"
+msgstr "и {0}"
+
 #. placeholder {0}: status.shadowedBy.path
 #: src/components/settings/CliCommandSettingsSection.tsx:37
 msgid "Another bb at {0} comes first on your PATH. Remove it to install this one."
@@ -139,14 +382,27 @@ msgstr "Ссылки на приложения"
 msgid "Appearance"
 msgstr "Внешний вид"
 
+#: src/components/pickers/PermissionModePicker.tsx:29
+msgid "Applies edits inside the thread's folders automatically. Anything beyond them asks you first."
+msgstr "Правки внутри папок треда применяются автоматически. На всё остальное сначала запрашивается разрешение."
+
 #: src/components/settings/plugin-settings-copy.ts:85
 msgid "Approvals in Full Access"
 msgstr "Подтверждения в режиме полного доступа"
 
+#: src/components/pickers/PermissionModePicker.tsx:30
+msgid "Approve for me"
+msgstr "Проверять за меня"
+
+#: src/components/dialogs/ThreadArchiveDialog.tsx:117
 #: src/core-contributions/thread-actions.ts:388
 #: src/core-contributions/thread-actions.ts:393
 msgid "Archive"
 msgstr "Архивировать"
+
+#: src/components/dialogs/ThreadArchiveDialog.tsx:96
+msgid "Archive thread?"
+msgstr "Архивировать тред?"
 
 #: src/components/settings/SettingsSidebar.tsx:477
 msgid "Archived"
@@ -156,28 +412,53 @@ msgstr "Архив"
 msgid "Archived threads"
 msgstr "Архивные треды"
 
-#: src/views/SettingsView.tsx:1042
+#: src/components/dialogs/ThreadArchiveDialog.tsx:104
+msgid "Archived threads stay available and can be unarchived."
+msgstr "Архивные треды остаются доступны, их можно вернуть из архива."
+
+#: src/components/promptbox/follow-up-placeholder.ts:50
+msgid "Ask a follow-up"
+msgstr "Напишите сообщение"
+
+#: src/components/promptbox/NewThreadPromptBox.tsx:160
+msgid "Ask anything."
+msgstr "Спросите что угодно."
+
+#: src/components/promptbox/NewThreadPromptBox.tsx:161
+msgid "Ask anything. @ to mention files, folders, or sections"
+msgstr "Спросите что угодно. @ — упомянуть файлы, папки или разделы"
+
+#: src/views/SettingsView.tsx:1045
 msgid "Ask before archiving a thread with unarchived child threads."
 msgstr "Спрашивать перед архивацией треда, у которого есть неархивированные дочерние треды."
 
 #: src/components/settings/settings-search.ts:80
-#: src/views/SettingsView.tsx:928
+#: src/views/SettingsView.tsx:931
 msgid "Ask before quitting"
 msgstr "Спрашивать перед выходом"
 
-#: src/views/SettingsView.tsx:1029
+#: src/views/SettingsView.tsx:1032
 msgid "Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server."
 msgstr "Запрашивать подтверждение, если выход из приложения остановит агентов на сервере bb этого компьютера. Настройка видна, пока окно использует этот сервер."
+
+#: src/components/promptbox/follow-up-placeholder.ts:25
+msgid "Ask for a follow-up. @ to mention files, folders, sections, or threads"
+msgstr "Напишите следующее сообщение. @ — упомянуть файлы, папки, разделы или треды"
+
+#: src/components/promptbox/NewThreadComposer.tsx:697
+msgid "Attachment upload failed"
+msgstr "Не удалось загрузить вложение"
 
 #: src/components/settings/settings-search.ts:133
 msgid "audio"
 msgstr "аудио"
 
+#: src/components/pickers/PermissionModePicker.tsx:23
 #: src/core-contributions/thread-actions.ts:80
 msgid "Auto"
 msgstr "Автоматически"
 
-#: src/views/SettingsView.tsx:1126
+#: src/views/SettingsView.tsx:1129
 msgid "Automatically copy selected terminal text and show a notification. Does not affect text elsewhere in the app. Linux middle-click paste uses the primary selection independently."
 msgstr "Автоматически копировать выделенный в терминале текст и показывать уведомление. Не влияет на текст в остальных местах приложения. Вставка средней кнопкой мыши в Linux использует primary selection независимо от этой настройки."
 
@@ -193,9 +474,41 @@ msgstr "Доступно через TestFlight."
 msgid "Back"
 msgstr "Назад"
 
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:302
+msgid "Back to active child threads"
+msgstr "Назад к активным дочерним тредам"
+
 #: src/components/settings/settings-search.ts:77
 msgid "background"
 msgstr "фон"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:129
+msgid "Background activity"
+msgstr "Фоновая активность"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:70
+msgid "Background agent"
+msgstr "Фоновый агент"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:72
+msgid "Background agents"
+msgstr "Фоновые агенты"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:80
+msgid "Background command"
+msgstr "Фоновая команда"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:82
+msgid "Background commands"
+msgstr "Фоновые команды"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:90
+msgid "Background script"
+msgstr "Фоновый скрипт"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:92
+msgid "Background scripts"
+msgstr "Фоновые скрипты"
 
 #: src/components/settings/settings-search.ts:251
 msgid "badges"
@@ -214,6 +527,10 @@ msgstr "BB спрашивает разрешения, прежде чем отк
 msgid "bb CLI skills"
 msgstr "Навыки bb CLI"
 
+#: src/views/SettingsView.tsx:552
+msgid "bb couldn’t connect to its local editor helper. Make sure the bb desktop app or CLI is running on this device, then retry. If it is already running, a remote browser origin may need to be configured."
+msgstr "bb не удалось подключиться к локальному помощнику редактора. Убедитесь, что на этом устройстве запущено приложение bb или CLI, и повторите попытку. Если они уже работают, возможно, нужно разрешить адрес удалённого браузера в настройках."
+
 #: src/components/settings/plugin-settings-copy.ts:9
 msgid "BB guide"
 msgstr "Руководство BB"
@@ -222,13 +539,17 @@ msgstr "Руководство BB"
 msgid "bb harness"
 msgstr "bb harness"
 
-#: src/views/SettingsView.tsx:680
+#: src/views/SettingsView.tsx:683
 msgid "bb puts this in front of every branch it creates for a worktree, such as {draft}{MANAGED_BRANCH_PREFIX_EXAMPLE_SLUG}. Leave it empty for no prefix."
 msgstr "bb ставит его перед именем каждой ветки, которую создаёт для worktree, например {draft}{MANAGED_BRANCH_PREFIX_EXAMPLE_SLUG}. Оставьте пустым, чтобы не добавлять префикс."
 
-#: src/views/SettingsView.tsx:1243
+#: src/views/SettingsView.tsx:1246
 msgid "Become an early adopter"
 msgstr "Получать функции в раннем доступе"
+
+#: src/views/SettingsView.tsx:559
+msgid "Blocked"
+msgstr "Заблокировано"
 
 #: src/views/SettingsView.tsx:263
 #: src/views/SettingsView.tsx:270
@@ -239,26 +560,121 @@ msgstr "Синий"
 msgid "branch name"
 msgstr "имя ветки"
 
+#. placeholder {0}: target.hostName
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:301
+msgid "Browse {0}'s files and point at a checkout you already have."
+msgstr "Просмотрите файлы на {0} и укажите уже имеющуюся рабочую копию."
+
+#: src/components/dialogs/ProjectPathDialog.tsx:324
+msgid "Browse to the project folder on {selectedHostName}, or edit the path directly."
+msgstr "Перейдите к папке проекта на {selectedHostName} или измените путь вручную."
+
+#: src/components/dialogs/ProjectPathDialog.tsx:325
+msgid "Browse to the project folder, or edit the path directly."
+msgstr "Перейдите к папке проекта или измените путь вручную."
+
 #: src/components/settings/settings-sections.ts:14
 msgid "Browser"
 msgstr "Браузер"
 
+#: src/components/promptbox/MicrophonePreferences.tsx:33
+msgid "Can't open this mic. Choose another."
+msgstr "Не удалось открыть этот микрофон. Выберите другой."
+
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:350
+#: src/components/dialogs/ThreadArchiveDialog.tsx:114
+#: src/components/promptbox/banner/QueuedMessageSendTimeDialog.tsx:217
 #: src/components/settings/InstallCliSkillsDialog.tsx:127
 #: src/components/settings/KeyboardSettingsSection.tsx:817
 msgid "Cancel"
 msgstr "Отмена"
 
+#: src/components/dialogs/RemotePathBrowser.tsx:517
+msgid "Cancel new folder"
+msgstr "Отменить создание папки"
+
+#: src/components/promptbox/VoiceInputTextarea.tsx:97
+#: src/components/promptbox/VoiceRecordingBar.tsx:66
+msgid "Cancel recording"
+msgstr "Отменить запись"
+
+#: src/components/promptbox/VoiceInputTextarea.tsx:96
+#: src/components/promptbox/VoiceRecordingBar.tsx:66
+msgid "Cancel transcription"
+msgstr "Отменить расшифровку"
+
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:259
+msgid "Change"
+msgstr "Изменить"
+
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:251
+msgid "Change clone destination"
+msgstr "Изменить папку для клонирования"
+
+#: src/components/dialogs/ProjectPathDialog.tsx:149
+msgid "Change folder"
+msgstr "Изменить папку"
+
+#: src/components/promptbox/banner/QueuedMessageSendTimeDialog.tsx:180
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1096
+msgid "Change send time"
+msgstr "Изменить время отправки"
+
+#. placeholder {0}: index + 1
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1090
+msgid "Change when queued message {0} sends"
+msgstr "Изменить время отправки сообщения {0} в очереди"
+
+#: src/components/dialogs/AddMachineDialog.tsx:153
+msgid "Checking machine access…"
+msgstr "Проверяем доступ с других машин…"
+
 #: src/components/settings/MobileAppSection.tsx:95
 msgid "Checking the latest release…"
 msgstr "Проверяем последнюю версию…"
+
+#: src/lib/child-thread-copy.ts:5
+msgid "child thread"
+msgstr "дочерний тред"
 
 #: src/components/settings/settings-search.ts:90
 msgid "child threads"
 msgstr "дочерние треды"
 
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:620
+msgid "Child threads"
+msgstr "Дочерние треды"
+
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:181
+#: src/components/dialogs/ProjectPathDialog.tsx:289
+msgid "Choose a folder."
+msgstr "Выберите папку."
+
+#. placeholder {0}: target.name
+#: src/components/settings/MachineRenameDialog.tsx:78
+msgid "Choose a new name for {0}."
+msgstr "Выберите новое имя для {0}."
+
+#: src/components/dialogs/RenameDialogContent.tsx:50
+msgid "Choose a new name for this project."
+msgstr "Выберите новое название проекта."
+
+#: src/components/dialogs/ProjectPathDialog.tsx:289
+msgid "Choose a project folder."
+msgstr "Выберите папку проекта."
+
+#: src/components/pickers/EnvironmentPicker.tsx:351
+#: src/components/pickers/EnvironmentPicker.tsx:352
+msgid "Choose environment"
+msgstr "Выбрать окружение"
+
 #: src/components/settings/InstallCliSkillsDialog.tsx:77
 msgid "Choose the machines to install them onto. Each one gets the skills in ~/.agents/skills and ~/.claude/skills, replacing any copy already there."
 msgstr "Выберите машины, на которые их установить. На каждой навыки появятся в ~/.agents/skills и ~/.claude/skills, заменяя уже имеющуюся копию."
+
+#: src/components/promptbox/banner/QueuedMessageSendTimeDialog.tsx:182
+msgid "Choose when this message should send."
+msgstr "Выберите, когда отправить это сообщение."
 
 #: src/components/settings/plugin-settings-copy.ts:71
 msgid "Claude Artifacts"
@@ -292,6 +708,35 @@ msgstr "Очистить поиск по настройкам"
 msgid "Clear shortcut for {commandLabel}"
 msgstr "Очистить сочетание для «{commandLabel}»"
 
+#: src/components/pickers/model-load-error-message.tsx:36
+msgid "CLI not found"
+msgstr "CLI не найден"
+
+#: src/components/promptbox/VoiceInputButton.tsx:82
+msgid "Click to open voice preferences."
+msgstr "Нажмите, чтобы открыть настройки голоса."
+
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:354
+msgid "Clone & continue"
+msgstr "Клонировать и продолжить"
+
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:212
+msgid "Clone destination"
+msgstr "Папка для клонирования"
+
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:287
+msgid "Clone from the project remote"
+msgstr "Клонировать из удалённого репозитория проекта"
+
+#. placeholder {0}: target.hostName
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:325
+msgid "Cloning onto {0}… This can take a while."
+msgstr "Клонируем на {0}… Это может занять время."
+
+#: src/components/promptbox/MicrophonePreferencesPopoverContent.tsx:36
+msgid "Close voice preferences"
+msgstr "Закрыть настройки голоса"
+
 #: src/components/settings/plugin-settings-copy.ts:99
 msgid "Codex memory"
 msgstr "Память Codex"
@@ -299,6 +744,35 @@ msgstr "Память Codex"
 #: src/components/settings/plugin-settings-copy.ts:11
 msgid "Codex provider"
 msgstr "Провайдер Codex"
+
+#. placeholder {0}: running.length
+#: src/components/promptbox/banner/ThreadWorkflowStack.tsx:89
+msgid "Collapse {0} workflows"
+msgstr "Свернуть рабочие процессы: {0}"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:465
+msgid "Collapse background activity"
+msgstr "Свернуть фоновую активность"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:73
+msgid "Collapse background agents"
+msgstr "Свернуть фоновых агентов"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:83
+msgid "Collapse background commands"
+msgstr "Свернуть фоновые команды"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:93
+msgid "Collapse background scripts"
+msgstr "Свернуть фоновые скрипты"
+
+#: src/components/promptbox/banner/ThreadMachineStatus.tsx:149
+msgid "Collapse machine status"
+msgstr "Свернуть состояние машины"
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1844
+msgid "Collapse queued messages"
+msgstr "Свернуть сообщения в очереди"
 
 #: src/components/settings/experiment-settings-copy.ts:14
 msgid "Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain."
@@ -308,9 +782,24 @@ msgstr "Собирать профили загрузки процессора и
 msgid "Command descriptions"
 msgstr "Описания команд"
 
+#: src/components/dialogs/AddMachineDialog.tsx:531
+#: src/components/dialogs/AddMachineDialog.tsx:710
+msgid "Command expired"
+msgstr "Срок действия команды истёк"
+
+#. placeholder {0}: formatCountdown(remaining)
+#: src/components/dialogs/AddMachineDialog.tsx:727
+msgid "Command expires in {0}"
+msgstr "Команда действует ещё {0}"
+
 #: src/components/settings/CliCommandSettingsSection.tsx:48
 msgid "Command line"
 msgstr "Командная строка"
+
+#: src/components/dialogs/AddMachineDialog.tsx:528
+#: src/components/dialogs/AddMachineDialog.tsx:705
+msgid "Command used"
+msgstr "Команда уже использована"
 
 #: src/components/settings/AiServicesSettingsSection.tsx:47
 #: src/components/settings/settings-search.ts:169
@@ -321,9 +810,30 @@ msgstr "Сообщения коммитов"
 msgid "Community"
 msgstr "Сообщество"
 
+#. placeholder {0}: formatCompactTokenCount(compactBeforeSend.tokens)
+#: src/components/promptbox/FollowUpPromptBox.tsx:764
+msgid "Compact {0} tokens, then send (Enter)"
+msgstr "Сжать {0} токенов, затем отправить (Enter)"
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:73
+msgid "Compact {tokensLabel}"
+msgstr "Сжать {tokensLabel}"
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:60
+msgid "Compact {tokensLabel} tokens before sending"
+msgstr "Сжать {tokensLabel} токенов перед отправкой"
+
 #: src/components/settings/experiment-settings-copy.ts:9
 msgid "Compact before resuming expired sessions"
 msgstr "Сжимать контекст перед продолжением сессии"
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:112
+msgid "Compact first"
+msgstr "Сначала сжать"
+
+#: src/components/promptbox/ComposerBox.tsx:749
+msgid "Composer"
+msgstr "Поле ввода"
 
 #: src/components/settings/plugin-settings-copy.ts:12
 msgid "Concurrency limit"
@@ -333,6 +843,13 @@ msgstr "Лимит параллельных задач"
 #: src/components/settings/ProvidersSettingsSection.tsx:373
 msgid "Configuration"
 msgstr "Конфигурация"
+
+#. placeholder {0}: inputEnvironmentProvider.displayName
+#. placeholder {0}: setupRequiredProvider.displayName
+#: src/components/promptbox/NewThreadComposer.tsx:1681
+#: src/components/promptbox/NewThreadComposer.tsx:2388
+msgid "Configure {0}"
+msgstr "Настроить {0}"
 
 #: src/components/settings/settings-search.ts:90
 msgid "confirm"
@@ -346,26 +863,98 @@ msgstr "Подключите машину, чтобы установить их 
 msgid "Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again."
 msgstr "Подключите сервер MCP к bb один раз, чтобы его инструменты стали доступны агентам. Управляйте подключениями командой bb mcp-gateway. Значения заголовков, в том числе ключи API, хранятся на сервере в зашифрованном виде и после сохранения больше не отображаются."
 
+#: src/views/SettingsView.tsx:553
+msgid "Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access."
+msgstr "Подключите этот браузер к bb на этом устройстве, чтобы найти установленные редакторы. bb обратится к локальному помощнику только после нажатия «Включить». Браузер может запросить доступ к локальной сети."
+
+#: src/components/promptbox/MicrophonePreferences.tsx:106
+msgid "Connecting to microphone…"
+msgstr "Подключаемся к микрофону…"
+
+#: src/components/promptbox/MicrophonePreferences.tsx:93
+msgid "Connecting…"
+msgstr "Подключение…"
+
+#: src/components/dialogs/AddMachineDialog.tsx:516
+#: src/components/dialogs/AddMachineDialog.tsx:738
+msgid "Copied"
+msgstr "Скопировано"
+
+#: src/components/dialogs/AddMachineDialog.tsx:738
+msgid "Copy"
+msgstr "Копировать"
+
+#: src/components/dialogs/AddMachineDialog.tsx:516
+msgid "Copy command"
+msgstr "Копировать команду"
+
 #: src/core-contributions/thread-actions.ts:207
 #: src/core-contributions/thread-actions.ts:210
 msgid "Copy link"
 msgstr "Скопировать ссылку"
 
-#: src/views/SettingsView.tsx:927
+#: src/views/SettingsView.tsx:930
 msgid "Copy on select"
 msgstr "Копировать при выделении"
+
+#: src/components/dialogs/ProviderCliInstallLogDialog.tsx:74
+msgid "Copy setup log"
+msgstr "Копировать журнал настройки"
+
+#: src/components/dialogs/ProjectPathDialog.tsx:308
+msgid "Could not derive a project name from that path."
+msgstr "Не удалось определить название проекта по этому пути."
+
+#: src/components/pickers/model-load-error-message.tsx:25
+msgid "Could not load models for {providerLabel}."
+msgstr "Не удалось загрузить модели {providerLabel}."
+
+#: src/components/pickers/ModelReasoningMenu.tsx:251
+#: src/components/pickers/ModelReasoningPicker.tsx:347
+msgid "Could not load models."
+msgstr "Не удалось загрузить модели."
 
 #: src/components/plugin/PluginSettings.tsx:572
 msgid "Could not load plugin settings."
 msgstr "Не удалось загрузить настройки плагина."
 
+#: src/components/promptbox/NewThreadComposer.tsx:417
+msgid "Could not load the project's execution defaults."
+msgstr "Не удалось загрузить параметры запуска проекта."
+
+#: src/components/promptbox/banner/ThreadMachineStatus.tsx:54
+msgid "Could not resume the machine."
+msgstr "Не удалось возобновить работу машины."
+
+#: src/components/dialogs/AddMachineDialog.tsx:164
+msgid "Couldn’t check whether machines can reach this server."
+msgstr "Не удалось проверить, доступен ли этот сервер другим машинам."
+
 #: src/components/settings/ApplicationLinkApprovalsSettings.tsx:28
 msgid "Couldn't remove app link approval"
 msgstr "Не удалось удалить разрешение для ссылок приложения"
 
-#: src/views/SettingsView.tsx:865
+#. placeholder {0}: target.projectName
+#. placeholder {1}: target.hostName
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:199
+msgid "Couldn't set up {0} on {1}."
+msgstr "Не удалось настроить {0} на {1}."
+
+#: src/views/SettingsView.tsx:868
 msgid "Create"
 msgstr "Создать"
+
+#: src/components/dialogs/RemotePathBrowser.tsx:502
+msgid "Create folder"
+msgstr "Создать папку"
+
+#: src/components/dialogs/RemotePathBrowser.tsx:467
+msgid "Create new folder"
+msgstr "Создать новую папку"
+
+#: src/components/pickers/ProjectSelector.tsx:144
+msgid "Creating..."
+msgstr "Создание..."
 
 #: src/components/settings/KeyboardSettingsSection.tsx:385
 msgid "Custom"
@@ -394,24 +983,48 @@ msgstr "Тёмная"
 msgid "debug"
 msgstr "отладка"
 
+#: src/components/pickers/ModelReasoningMenu.tsx:382
 #: src/views/SettingsView.tsx:257
 #: src/views/SettingsView.tsx:271
 msgid "Default"
 msgstr "По умолчанию"
+
+#: src/views/SettingsView.tsx:565
+#: src/views/SettingsView.tsx:606
+msgid "Default apps"
+msgstr "Приложения по умолчанию"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:431
 msgid "Default shortcut left unbound: also used by {defaultConflictNames}."
 msgstr "Сочетание по умолчанию не назначено: оно также используется для {defaultConflictNames}."
 
 #: src/components/settings/settings-search.ts:85
-#: src/views/SettingsView.tsx:921
+#: src/views/SettingsView.tsx:924
 msgid "Default thread followup behavior"
 msgstr "Поведение дополнений к треду по умолчанию"
 
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1119
 #: src/core-contributions/thread-actions.ts:456
 #: src/core-contributions/thread-actions.ts:459
 msgid "Delete"
 msgstr "Удалить"
+
+#. placeholder {0}: index + 1
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1113
+msgid "Delete queued message {0}"
+msgstr "Удалить сообщение {0} из очереди"
+
+#: src/components/dialogs/ThreadDeleteDialog.tsx:86
+msgid "Delete thread"
+msgstr "Удалить тред"
+
+#: src/components/dialogs/ThreadDeleteDialog.tsx:69
+msgid "Delete thread?"
+msgstr "Удалить тред?"
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1312
+msgid "Deleting…"
+msgstr "Удаление…"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:360
 #: src/components/settings/KeyboardSettingsSection.tsx:384
@@ -430,6 +1043,10 @@ msgstr "диктовка"
 #: src/components/settings/MobileAppSection.tsx:63
 msgid "Direct download for Android phones."
 msgstr "Прямая загрузка для телефонов Android."
+
+#: src/views/SettingsView.tsx:401
+msgid "Directory default"
+msgstr "Для папок"
 
 #. placeholder {0}: plugin.id
 #: src/components/plugin/PluginSettings.tsx:683
@@ -453,13 +1070,30 @@ msgstr "Отключить контекстное окно на миллион �
 msgid "Disable Workflow tool"
 msgstr "Отключить инструмент Workflow"
 
+#: src/components/promptbox/FailedVoiceRecordings.tsx:72
+#: src/components/promptbox/FailedVoiceRecordings.tsx:79
+msgid "Discard recording"
+msgstr "Удалить запись"
+
 #: src/components/settings/InstallCliSkillsDialog.tsx:47
 msgid "Disconnected"
 msgstr "Отключена"
 
+#: src/components/promptbox/banner/ThreadModelFallbackCard.tsx:75
+msgid "Dismiss model fallback"
+msgstr "Скрыть сообщение о замене модели"
+
+#: src/components/pickers/ProjectSelector.tsx:347
+msgid "Don't work in a project"
+msgstr "Не работать в проекте"
+
 #: src/components/sidebar/SidebarFooterCustomizeHeader.tsx:29
 msgid "Done"
 msgstr "Готово"
+
+#: src/components/promptbox/FailedVoiceRecordings.tsx:102
+msgid "Download"
+msgstr "Скачать"
 
 #: src/components/settings/MobileAppSection.tsx:105
 msgid "Download Android APK"
@@ -477,7 +1111,11 @@ msgstr "Скачайте APK и откройте его на телефоне, �
 msgid "Drag to reorder."
 msgstr "Перетащите элементы, чтобы изменить порядок."
 
-#: src/views/SettingsView.tsx:1054
+#: src/components/dialogs/RemotePathBrowser.tsx:399
+msgid "Drive"
+msgstr "Диск"
+
+#: src/views/SettingsView.tsx:1057
 msgid "Earlier messages stay in the thread for you to read. The agent doesn't see them."
 msgstr "Прежние сообщения остаются в треде, и вы можете их читать. Агент их не видит."
 
@@ -489,12 +1127,46 @@ msgstr "Ранний доступ"
 msgid "Early adopter"
 msgstr "Ранний доступ"
 
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1072
+msgid "Edit"
+msgstr "Изменить"
+
+#: src/components/dialogs/RemotePathBrowser.tsx:447
+msgid "Edit path"
+msgstr "Изменить путь"
+
+#. placeholder {0}: index + 1
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1066
+msgid "Edit queued message {0}"
+msgstr "Изменить сообщение {0} в очереди"
+
+#. placeholder {0}: editor.queuedMessageIndex + 1
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1269
+msgid "Editing queued message {0}"
+msgstr "Редактирование сообщения {0} в очереди"
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1310
+msgid "Editing…"
+msgstr "Изменение…"
+
+#: src/components/pickers/PermissionModePicker.tsx:21
+msgid "Edits"
+msgstr "Правки"
+
+#: src/views/SettingsView.tsx:562
+msgid "Enable"
+msgstr "Включить"
+
 #. placeholder {0}: plugin.id
 #: src/components/plugin/PluginSettings.tsx:683
 msgid "Enable {0}"
 msgstr "Включить {0}"
 
-#: src/views/SettingsView.tsx:635
+#: src/views/SettingsView.tsx:557
+msgid "Enabling…"
+msgstr "Включаем…"
+
+#: src/views/SettingsView.tsx:638
 msgid "English"
 msgstr "Английский"
 
@@ -502,17 +1174,83 @@ msgstr "Английский"
 msgid "enter"
 msgstr "enter"
 
-#: src/views/SettingsView.tsx:626
+#: src/components/promptbox/NewThreadComposer.tsx:469
+#: src/components/promptbox/NewThreadComposer.tsx:2004
+msgid "Enter a prompt or attach a file."
+msgstr "Введите запрос или прикрепите файл."
+
+#: src/views/SettingsView.tsx:629
 msgid "Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run."
 msgstr "Enter добавляет дополнение: оно выполнится, когда агент остановится. Command+Enter (Ctrl+Enter в Windows и Linux) направляет текущий запуск."
 
-#: src/views/SettingsView.tsx:631
+#: src/components/dialogs/ProjectPathDialog.tsx:204
+msgid "Enter an absolute path on {hostName} to the project folder."
+msgstr "Введите абсолютный путь к папке проекта на {hostName}."
+
+#: src/components/dialogs/ProjectPathDialog.tsx:206
+msgid "Enter an absolute path to the project folder."
+msgstr "Введите абсолютный путь к папке проекта."
+
+#: src/components/dialogs/ProjectPathDialog.tsx:193
+msgid "Enter an absolute Windows path on {hostName} to the project folder, such as C:\\Users\\me\\repo."
+msgstr "Введите абсолютный путь Windows к папке проекта на {hostName}, например C:\\Users\\me\\repo."
+
+#: src/components/dialogs/ProjectPathDialog.tsx:196
+msgid "Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo."
+msgstr "Введите абсолютный путь Windows к папке проекта, например C:\\Users\\me\\repo."
+
+#: src/components/dialogs/ProjectPathDialog.tsx:181
+msgid "Enter an absolute WSL path on {hostName} to the project folder, such as /home/me/repo or /mnt/c/..."
+msgstr "Введите абсолютный путь WSL к папке проекта на {hostName}, например /home/me/repo или /mnt/c/..."
+
+#: src/components/dialogs/ProjectPathDialog.tsx:184
+msgid "Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/..."
+msgstr "Введите абсолютный путь WSL к папке проекта, например /home/me/repo или /mnt/c/..."
+
+#: src/views/SettingsView.tsx:634
 msgid "Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later."
 msgstr "Enter направляет текущий запуск сразу. Command+Enter (Ctrl+Enter в Windows и Linux) добавляет дополнение на потом."
+
+#: src/components/pickers/EnvironmentPicker.tsx:409
+#: src/components/pickers/EnvironmentPicker.tsx:474
+#: src/components/pickers/EnvironmentPicker.tsx:475
+#: src/components/pickers/ReuseEnvironmentPicker.tsx:171
+#: src/components/pickers/ReuseEnvironmentPicker.tsx:205
+#: src/components/promptbox/ThreadEnvironmentSummary.tsx:138
+msgid "Environment"
+msgstr "Окружение"
+
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:130
+#: src/lib/environment-workspace-display.ts:117
+msgid "Environment unavailable"
+msgstr "Окружение недоступно"
+
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:129
+msgid "Environment unavailable. You can still view this thread’s history."
+msgstr "Окружение недоступно. Историю этого треда по-прежнему можно посмотреть."
 
 #: src/components/settings/settings-sections.ts:23
 msgid "Environment variables"
 msgstr "Переменные окружения"
+
+#: src/components/dialogs/ProjectPathDialog.tsx:407
+msgid "Every machine is offline. Bring one online to browse its folders."
+msgstr "Все машины не в сети. Подключите одну из них, чтобы просмотреть её папки."
+
+#. placeholder {0}: target.projectName
+#. placeholder {1}: target.hostName
+#: src/components/dialogs/ProjectPathDialog.tsx:321
+msgid "Every thread in {0} on {1} can read and write this folder. Pick a folder outside the project's checkout."
+msgstr "Все треды проекта {0} на {1} смогут читать и изменять эту папку. Выберите папку вне рабочей копии проекта."
+
+#: src/components/pickers/ModelReasoningPicker.tsx:1257
+#: src/components/promptbox/FollowUpPromptBox.tsx:821
+msgid "Exit handoff"
+msgstr "Отменить передачу"
+
+#: src/components/promptbox/banner/ThreadPromptModeCard.tsx:30
+msgid "Exit plan mode"
+msgstr "Выйти из режима планирования"
 
 #: src/components/plugin/management/PluginNameTag.tsx:25
 msgid "Experimental"
@@ -521,6 +1259,15 @@ msgstr "Эксперимент"
 #: src/components/settings/settings-sections.ts:28
 msgid "Experiments"
 msgstr "Эксперименты"
+
+#. placeholder {0}: formatCountdown(remaining)
+#: src/components/dialogs/AddMachineDialog.tsx:537
+msgid "Expires in {0}"
+msgstr "Действует ещё {0}"
+
+#: src/lib/reasoning-labels.ts:28
+msgid "Extra High"
+msgstr "Очень высокий"
 
 #: src/components/settings/settings-search.ts:193
 #: src/components/settings/SplitDimmingSetting.tsx:9
@@ -539,9 +1286,21 @@ msgstr "Не удалось изменить уведомления родите
 msgid "Failed to change parent notifications."
 msgstr "Не удалось изменить уведомления родительского треда."
 
+#: src/components/promptbox/banner/QueuedMessageSendTimeDialog.tsx:112
+msgid "Failed to change when the queued message sends"
+msgstr "Не удалось изменить время отправки сообщения"
+
 #: src/core-contributions/thread-actions.ts:220
 msgid "Failed to copy thread link"
 msgstr "Не удалось скопировать ссылку на тред"
+
+#: src/components/promptbox/ThreadEnvironmentSummary.tsx:158
+msgid "Failed to copy value"
+msgstr "Не удалось скопировать значение"
+
+#: src/components/pickers/ModelReasoningPicker.tsx:348
+msgid "Failed to load models"
+msgstr "Не удалось загрузить модели"
 
 #: src/core-contributions/thread-actions.ts:246
 msgid "Failed to mark thread read"
@@ -593,29 +1352,86 @@ msgstr "Не удалось открепить треды."
 msgid "Favicon color"
 msgstr "Цвет значка вкладки"
 
+#: src/components/pickers/ModelReasoningMenu.tsx:544
+msgid "Fewer models"
+msgstr "Меньше моделей"
+
+#: src/views/SettingsView.tsx:407
+msgid "File default"
+msgstr "Для файлов"
+
 #: src/components/settings/settings-sections.ts:15
 msgid "Files"
 msgstr "Файлы"
+
+#: src/components/promptbox/composer-host-state.ts:43
+msgid "Finish voice input first."
+msgstr "Сначала завершите голосовой ввод."
 
 #: src/core-contributions/thread-actions.ts:169
 msgid "Focus split"
 msgstr "Перейти к треду в соседней панели"
 
+#: src/components/dialogs/RemotePathBrowser.tsx:481
+msgid "Folder name"
+msgstr "Имя папки"
+
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:244
+msgid "Folder:"
+msgstr "Папка:"
+
 #: src/components/settings/settings-search.ts:86
 msgid "follow-up"
 msgstr "дополнение"
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:973
+msgid "From"
+msgstr "От"
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:971
+msgid "From {senderLabel}"
+msgstr "От {senderLabel}"
+
+#: src/components/pickers/ModelReasoningMenu.tsx:406
+#: src/components/pickers/SessionOptionsMenu.tsx:260
+msgid "from the next turn"
+msgstr "со следующего хода"
+
+#: src/components/pickers/PermissionModePicker.tsx:19
+msgid "Full"
+msgstr "Полный"
+
+#: src/components/pickers/PermissionModePicker.tsx:32
+msgid "Full Access"
+msgstr "Полный доступ"
 
 #: src/components/settings/settings-sections.ts:9
 msgid "General"
 msgstr "Общие"
 
-#: src/views/SettingsView.tsx:1246
+#: src/components/dialogs/AddMachineDialog.tsx:719
+msgid "Generate a new command"
+msgstr "Создать новую команду"
+
+#: src/components/dialogs/AddMachineDialog.tsx:533
+msgid "Get a new command"
+msgstr "Получить новую команду"
+
+#: src/views/SettingsView.tsx:1249
 msgid "Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice."
 msgstr "Новые эксперименты будут включаться автоматически раньше, чтобы вы могли попробовать функции до общего выпуска. Ранний доступ можно выключить в любой момент. Выбранные вручную настройки экспериментов сохранятся."
+
+#: src/components/promptbox/banner/MobileAppUpdateBanner.tsx:27
+msgid "Get the latest app"
+msgstr "Скачать новую версию приложения"
 
 #: src/components/settings/settings-search.ts:123
 msgid "git"
 msgstr "git"
+
+#: src/views/SettingsView.tsx:1139
+msgid "Git"
+msgstr "Git"
 
 #: src/components/settings/plugin-settings-copy.ts:14
 msgid "GitHub PR Status"
@@ -633,6 +1449,14 @@ msgstr "Назад"
 msgid "Go forward"
 msgstr "Вперёд"
 
+#: src/components/dialogs/RemotePathBrowser.tsx:359
+msgid "Go to parent folder"
+msgstr "Перейти в родительскую папку"
+
+#: src/components/dialogs/RemotePathBrowser.tsx:345
+msgid "Go to path"
+msgstr "Перейти по пути"
+
 #: src/components/settings/MobileAppSection.tsx:70
 msgid "Google Play access is under review. For now, return here for updates."
 msgstr "Публикация в Google Play проходит проверку. Пока обновления можно скачивать здесь."
@@ -641,6 +1465,16 @@ msgstr "Публикация в Google Play проходит проверку. �
 #: src/views/SettingsView.tsx:272
 msgid "Green"
 msgstr "Зелёный"
+
+#: src/components/pickers/ModelReasoningMenu.tsx:483
+msgid "Hand off to new thread"
+msgstr "Передать в новый тред"
+
+#: src/components/pickers/ModelReasoningPicker.tsx:1110
+#: src/components/pickers/ModelReasoningPicker.tsx:1267
+#: src/components/promptbox/FollowUpPromptBox.tsx:810
+msgid "Handoff to new thread"
+msgstr "Передача в новый тред"
 
 #: src/components/settings/CommunitySettingsSection.tsx:67
 msgid "Help"
@@ -670,17 +1504,36 @@ msgstr "Скрыть с нижней панели"
 msgid "hide models"
 msgstr "скрыть модели"
 
-#: src/views/SettingsView.tsx:1167
+#: src/components/plugin/PluginPanelRightPanelHost.tsx:915
+#: src/views/RootComposeView.tsx:262
+#: src/views/thread-detail/SplitWorkspaceSecondaryPanelHost.tsx:207
+#: src/views/thread-detail/ThreadDetailHeader.tsx:237
+msgid "Hide right panel"
+msgstr "Скрыть правую панель"
+
+#: src/views/SettingsView.tsx:1170
 msgid "Hide the custom models from config.json in every model picker, so a screen share does not show them."
 msgstr "Скрывать пользовательские модели из config.json во всех списках моделей, чтобы они не попали в демонстрацию экрана."
+
+#: src/lib/reasoning-labels.ts:27
+msgid "High"
+msgstr "Высокий"
 
 #: src/components/settings/settings-search.ts:94
 msgid "history"
 msgstr "история"
 
+#: src/components/pickers/EnvironmentPicker.tsx:266
+msgid "Host is offline"
+msgstr "Машина не в сети"
+
 #: src/components/settings/experiment-settings-copy.ts:26
 msgid "Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear."
 msgstr "Для встроенных визуализаций HTML BB передаёт связанные изображения, стили, скрипты и медиафайлы, чтобы они загружались через bb connect. Страницы с большим числом файлов или с крупными файлами открываются дольше."
+
+#: src/components/promptbox/MicrophonePreferences.tsx:115
+msgid "Input device"
+msgstr "Устройство ввода"
 
 #: src/components/settings/settings-search.ts:130
 msgid "install"
@@ -695,6 +1548,14 @@ msgstr "Установить"
 #: src/components/settings/CliCommandSettingsSection.tsx:69
 msgid "Install {CLI_COMMAND_SETTING_LABEL}"
 msgstr "Установить {CLI_COMMAND_SETTING_LABEL}"
+
+#: src/components/promptbox/banner/ProviderCliBanner.tsx:97
+msgid "Install {displayName}"
+msgstr "Установить {displayName}"
+
+#: src/components/promptbox/banner/ProviderCliBanner.tsx:48
+msgid "Install {displayName} before starting a thread."
+msgstr "Установите {displayName}, прежде чем запускать тред."
 
 #: src/components/settings/CliSkillsSettingsSection.tsx:79
 msgid "Install {settingLabel}"
@@ -722,6 +1583,14 @@ msgstr "Установите их в ~/.agents/skills и ~/.claude/skills, чт�
 msgid "Installed"
 msgstr "Установлено"
 
+#: src/components/promptbox/banner/ProviderCliBanner.tsx:30
+msgid "Installed {currentVersion}; a newer version is required."
+msgstr "Установлена версия {currentVersion}; нужна более новая."
+
+#: src/components/promptbox/banner/ProviderCliBanner.tsx:25
+msgid "Installed {currentVersion}; version {minimumSupportedVersion} or newer is required."
+msgstr "Установлена версия {currentVersion}; нужна {minimumSupportedVersion} или новее."
+
 #. placeholder {0}: status.installedPath
 #: src/components/settings/CliCommandSettingsSection.tsx:26
 msgid "Installed at {0}, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb."
@@ -746,6 +1615,7 @@ msgstr "Установленные плагины"
 msgid "Installed the bb CLI skills on {0}"
 msgstr "Навыки bb CLI установлены: {0}"
 
+#: src/components/promptbox/banner/ProviderCliBanner.tsx:92
 #: src/components/settings/CliSkillsSettingsSection.tsx:81
 #: src/components/settings/InstallCliSkillsDialog.tsx:134
 msgid "Installing…"
@@ -755,8 +1625,8 @@ msgstr "Установка…"
 msgid "interface"
 msgstr "интерфейс"
 
-#: src/views/SettingsView.tsx:878
-#: src/views/SettingsView.tsx:945
+#: src/views/SettingsView.tsx:881
+#: src/views/SettingsView.tsx:948
 msgid "Interface"
 msgstr "Интерфейс"
 
@@ -772,35 +1642,69 @@ msgstr "Присоединиться в TestFlight"
 msgid "Join the server for support, feedback, and announcements."
 msgstr "Присоединяйтесь к серверу, чтобы получить помощь, оставить отзыв и читать объявления."
 
+#: src/lib/relative-time.ts:19
+msgid "just now"
+msgstr "только что"
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:61
+msgid "Keep all {tokensLabel} tokens of history"
+msgstr "Сохранить все {tokensLabel} токенов истории"
+
 #: src/components/settings/plugin-settings-copy.ts:15
 msgid "Keep Awake"
 msgstr "Предотвращение сна"
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:117
+msgid "Keep full history"
+msgstr "Сохранить всю историю"
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:73
+msgid "Keep history"
+msgstr "Сохранить историю"
 
 #: src/components/settings/settings-sections.ts:13
 msgid "Keyboard"
 msgstr "Клавиатура"
 
 #: src/components/settings/settings-search.ts:72
-#: src/views/SettingsView.tsx:930
+#: src/views/SettingsView.tsx:933
 msgid "Language"
 msgstr "Язык"
 
-#: src/views/SettingsView.tsx:948
+#: src/views/SettingsView.tsx:951
 msgid "Language of the bb interface."
 msgstr "Язык интерфейса bb."
+
+#. placeholder {0}: formatRelativeTime({ timestamp: host.lastSeenAt, now })
+#: src/components/pickers/EnvironmentPicker.tsx:1038
+#: src/components/pickers/MachinePicker.tsx:235
+msgid "last seen {0}"
+msgstr "последнее подключение: {0}"
 
 #: src/views/SettingsView.tsx:246
 #: src/views/SettingsView.tsx:252
 msgid "Light"
 msgstr "Светлая"
 
-#: src/views/SettingsView.tsx:1089
+#: src/views/SettingsView.tsx:1092
 msgid "Links"
 msgstr "Ссылки"
 
 #: src/components/settings/experiment-settings-copy.ts:18
 msgid "List plugins with updates on the Updates page, update them one by one or all at once, and count them in the sidebar updates badge."
 msgstr "Показывать на странице «Обновления» плагины с новыми версиями и обновлять их по одному или все сразу. Число доступных обновлений отображается на значке в боковой панели."
+
+#: src/components/promptbox/MicrophonePreferences.tsx:92
+msgid "Listening"
+msgstr "Слушаем"
+
+#: src/components/promptbox/MicrophonePreferences.tsx:84
+msgid "Live microphone preview"
+msgstr "Проверка микрофона в реальном времени"
+
+#: src/components/promptbox/MicrophonePreferences.tsx:87
+msgid "Live preview"
+msgstr "Проверка звука"
 
 #: src/components/settings/VoiceInputSettingsSection.tsx:134
 #: src/components/settings/VoiceInputSettingsSection.tsx:145
@@ -811,6 +1715,20 @@ msgstr "Загрузить микрофоны"
 msgid "Load the Custom thread list in pages on desktop and mobile when using default sorting and grouping. Pinned threads are always shown."
 msgstr "На компьютере и телефоне список тредов в режиме «Вручную» загружается частями при стандартной сортировке и группировке. Закреплённые треды отображаются всегда."
 
+#: src/components/promptbox/ComposerPlaceholder.tsx:46
+msgid "Loading composer"
+msgstr "Загрузка поля ввода"
+
+#: src/components/pickers/EnvironmentPicker.tsx:438
+#: src/components/pickers/EnvironmentPicker.tsx:482
+msgid "Loading environments"
+msgstr "Загрузка окружений"
+
+#: src/components/dialogs/LazyRemotePathBrowser.tsx:13
+msgid "Loading folders…"
+msgstr "Загрузка папок…"
+
+#: src/components/promptbox/MicrophonePreferencesSplit.tsx:9
 #: src/components/settings/VoiceInputSettingsSection.tsx:134
 msgid "Loading microphones"
 msgstr "Загрузка микрофонов"
@@ -819,13 +1737,60 @@ msgstr "Загрузка микрофонов"
 msgid "Loading microphones."
 msgstr "Загрузка микрофонов."
 
+#: src/components/pickers/ModelReasoningMenuSplit.tsx:10
+msgid "Loading model picker"
+msgstr "Загрузка списка моделей"
+
+#: src/components/pickers/ModelReasoningMenu.tsx:164
+#: src/components/pickers/ModelReasoningPicker.tsx:1024
+msgid "Loading models"
+msgstr "Загрузка моделей"
+
+#: src/components/promptbox/NewThreadComposer.tsx:430
+msgid "Loading models from the selected machine..."
+msgstr "Загружаем модели с выбранной машины..."
+
+#: src/components/pickers/ModelReasoningPicker.tsx:350
+#: src/components/pickers/ModelReasoningPicker.tsx:974
+#: src/components/promptbox/FollowUpPromptBox.tsx:753
+#: src/components/promptbox/FollowUpPromptBox.tsx:782
+#: src/components/promptbox/NewThreadPromptBox.tsx:295
+msgid "Loading models..."
+msgstr "Загрузка моделей..."
+
+#: src/components/pickers/ProjectSelector.tsx:120
+msgid "Loading projects…"
+msgstr "Загрузка проектов…"
+
+#: src/components/promptbox/banner/LazyQueuedMessagesList.tsx:208
+msgid "Loading queued messages"
+msgstr "Загрузка сообщений в очереди"
+
+#: src/components/pickers/ModelReasoningMenu.tsx:313
+msgid "Loading reasoning levels"
+msgstr "Загрузка уровней рассуждения"
+
 #: src/components/settings/LazySettingsSidebar.tsx:19
 msgid "Loading settings navigation"
 msgstr "Загрузка навигации по настройкам"
 
+#: src/components/promptbox/NewThreadComposer.tsx:421
+msgid "Loading the project's execution defaults..."
+msgstr "Загружаем параметры запуска проекта..."
+
+#: src/components/dialogs/RemotePathBrowser.tsx:254
+#: src/components/pickers/ProjectSelector.tsx:128
 #: src/components/settings/ApplicationLinkApprovalsSettings.tsx:41
 msgid "Loading…"
 msgstr "Загрузка…"
+
+#: src/lib/environment-workspace-display.ts:120
+msgid "Local"
+msgstr "Локально"
+
+#: src/views/SettingsView.tsx:567
+msgid "Local editor integration"
+msgstr "Интеграция с локальным редактором"
 
 #: src/components/settings/settings-search.ts:73
 msgid "locale"
@@ -835,6 +1800,57 @@ msgstr "локаль"
 msgid "logs"
 msgstr "логи"
 
+#: src/lib/reasoning-labels.ts:25
+msgid "Low"
+msgstr "Низкий"
+
+#: src/components/dialogs/ProjectPathDialog.tsx:338
+#: src/components/dialogs/ProjectPathDialog.tsx:358
+#: src/components/pickers/MachinePicker.tsx:127
+#: src/components/pickers/MachinePicker.tsx:141
+#: src/components/pickers/MachinePicker.tsx:166
+#: src/components/pickers/MachinePicker.tsx:167
+msgid "Machine"
+msgstr "Машина"
+
+#: src/lib/machine-removal-display.ts:13
+msgid "Machine cleanup failed"
+msgstr "Не удалось очистить машину"
+
+#: src/components/promptbox/banner/ThreadMachineStatus.tsx:82
+msgid "Machine is paused"
+msgstr "Машина приостановлена"
+
+#: src/components/promptbox/banner/ThreadMachineStatus.tsx:81
+msgid "Machine is pausing…"
+msgstr "Машина приостанавливается…"
+
+#: src/components/promptbox/banner/ThreadMachineStatus.tsx:79
+msgid "Machine is resuming…"
+msgstr "Машина возобновляет работу…"
+
+#: src/components/settings/MachineRenameDialog.tsx:85
+msgid "Machine name"
+msgstr "Имя машины"
+
+#: src/components/dialogs/AddMachineDialog.tsx:436
+#: src/components/dialogs/AddMachineDialog.tsx:677
+msgid "Machine operating system"
+msgstr "Операционная система машины"
+
+#: src/lib/machine-removal-display.ts:12
+msgid "Machine removal in progress"
+msgstr "Машина удаляется"
+
+#: src/lib/machine-removal-display.ts:11
+msgid "Machine removed"
+msgstr "Машина удалена"
+
+#: src/components/promptbox/banner/ThreadMachineStatus.tsx:92
+msgid "Machine status"
+msgstr "Состояние машины"
+
+#: src/components/pickers/EnvironmentPicker.tsx:865
 #: src/components/settings/settings-sections.ts:17
 msgid "Machines"
 msgstr "Машины"
@@ -842,6 +1858,10 @@ msgstr "Машины"
 #: src/components/settings/experiment-settings-copy.ts:22
 msgid "Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in."
 msgstr "Машины получают список способов подключения из раздела «Настройки → Машины», например bb connect, Tailscale, локальную сеть или собственный адрес. Они выбирают первый доступный способ в заданном порядке. В разделе «Настройки → Устройства» можно подключать браузеры, телефоны и компьютеры, а также требовать вход. Для подключения по локальной сети вход обязателен. Выключение эксперимента также отключает обязательный вход."
+
+#: src/components/dialogs/AddMachineDialog.tsx:650
+msgid "macOS or Linux"
+msgstr "macOS или Linux"
 
 #: src/core-contributions/thread-actions.ts:233
 #: src/core-contributions/thread-actions.ts:255
@@ -857,17 +1877,41 @@ msgstr "Отметить прочитанным или непрочитанны�
 msgid "Mark unread"
 msgstr "Отметить непрочитанным"
 
+#: src/lib/reasoning-labels.ts:29
+msgid "Max"
+msgstr "Максимальный"
+
 #: src/components/settings/experiment-settings-copy.ts:37
 #: src/components/settings/plugin-settings-copy.ts:16
 msgid "MCP connections"
 msgstr "Подключения MCP"
 
+#: src/components/pickers/ModelReasoningMenu.tsx:297
+msgid "Med"
+msgstr "Средн."
+
+#: src/lib/reasoning-labels.ts:26
+msgid "Medium"
+msgstr "Средний"
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1198
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1210
+msgid "Messages above send together"
+msgstr "Сообщения выше отправятся вместе"
+
+#: src/components/promptbox/MicrophonePreferences.tsx:119
+#: src/components/promptbox/MicrophonePreferencesPopoverContent.tsx:31
 #: src/components/settings/settings-search.ts:132
 #: src/components/settings/settings-search.ts:175
 #: src/components/settings/VoiceInputSettingsSection.tsx:112
 msgid "Microphone"
 msgstr "Микрофон"
 
+#: src/components/promptbox/VoiceInputButton.tsx:39
+msgid "Microphone warning: open voice preferences"
+msgstr "Проблема с микрофоном: откройте настройки голоса"
+
+#: src/components/pickers/ModelReasoningPicker.tsx:352
 #: src/core-contributions/thread-actions.ts:112
 msgid "Mixed"
 msgstr "Разные настройки"
@@ -884,6 +1928,25 @@ msgstr "Загрузка мобильного приложения"
 msgid "Mobile apps"
 msgstr "Мобильные приложения"
 
+#: src/components/pickers/ModelReasoningMenu.tsx:160
+#: src/components/pickers/ModelReasoningPicker.tsx:1110
+msgid "Model"
+msgstr "Модель"
+
+#: src/components/promptbox/banner/ThreadModelFallbackCard.tsx:53
+#: src/components/promptbox/banner/ThreadModelFallbackCard.tsx:65
+msgid "Model fallback"
+msgstr "Модель заменена"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:246
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:502
+msgid "Model: {model}"
+msgstr "Модель: {model}"
+
+#: src/components/pickers/ModelReasoningMenu.tsx:153
+msgid "Models"
+msgstr "Модели"
+
 #: src/components/plugin/PluginSidebarFooterItems.tsx:402
 msgid "More"
 msgstr "Ещё"
@@ -892,23 +1955,54 @@ msgstr "Ещё"
 msgid "More footer actions"
 msgstr "Другие действия нижней панели"
 
+#: src/components/pickers/ModelReasoningMenu.tsx:544
+#: src/components/pickers/ModelReasoningMenu.tsx:646
+msgid "More models"
+msgstr "Другие модели"
+
 #: src/components/settings/experiment-settings-copy.ts:46
 msgid "Move the bb server to another machine from Settings → Machines, and export or import server data with bb server."
 msgstr "Перенесите сервер bb на другую машину из раздела «Настройки → Машины». Для экспорта и импорта данных сервера используйте команду bb server."
+
+#: src/components/promptbox/NewThreadComposer.tsx:409
+msgid "Moving attachments to the selected project..."
+msgstr "Переносим вложения в выбранный проект..."
 
 #: src/components/settings/experiment-settings-copy.ts:21
 msgid "Multiple server routes and device sign-in"
 msgstr "Несколько способов подключения к серверу и вход с устройств"
 
 #: src/components/settings/settings-search.ts:76
-#: src/views/SettingsView.tsx:920
+#: src/views/SettingsView.tsx:923
 msgid "Navigate to threads on creation"
 msgstr "Переходить в тред после создания"
 
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:189
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:274
+msgid "Needs input"
+msgstr "Нужен ответ"
+
+#. placeholder {0}: String(host.lastRejectedProtocolVersion)
+#: src/lib/host-update-status.ts:39
+msgid "Needs update · daemon protocol {0} · server protocol {HOST_DAEMON_PROTOCOL_VERSION}"
+msgstr "Нужно обновление · протокол службы {0} · протокол сервера {HOST_DAEMON_PROTOCOL_VERSION}"
+
 #: src/components/settings/settings-search.ts:122
-#: src/views/SettingsView.tsx:656
+#: src/views/SettingsView.tsx:659
 msgid "New branch prefix"
 msgstr "Префикс новых веток"
+
+#: src/components/dialogs/RemotePathBrowser.tsx:435
+msgid "New folder"
+msgstr "Новая папка"
+
+#: src/components/dialogs/RemotePathBrowser.tsx:477
+msgid "New folder name"
+msgstr "Имя новой папки"
+
+#: src/components/pickers/ProjectSelector.tsx:145
+msgid "New project"
+msgstr "Новый проект"
 
 #: src/components/settings/settings-search.ts:77
 msgid "new thread"
@@ -923,13 +2017,85 @@ msgstr "Новый тред"
 msgid "New thread in environment"
 msgstr "Новый тред в окружении"
 
+#: src/components/promptbox/ThreadEnvironmentSummary.tsx:183
+#: src/components/promptbox/ThreadEnvironmentSummary.tsx:193
+msgid "New thread in this environment"
+msgstr "Новый тред в этом окружении"
+
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:392
+msgid "Next question"
+msgstr "Следующий вопрос"
+
 #: src/components/settings/ApplicationLinkApprovalsSettings.tsx:48
 msgid "No apps are always allowed."
 msgstr "Нет приложений, которым всегда разрешено."
 
-#: src/views/SettingsView.tsx:694
+#: src/components/promptbox/MicrophonePreferences.tsx:108
+msgid "No audio detected. Try another mic."
+msgstr "Звук не обнаружен. Попробуйте другой микрофон."
+
+#: src/components/promptbox/ComposerPlaceholder.tsx:58
+msgid "No composer plugin is enabled."
+msgstr "Не включён ни один плагин поля ввода."
+
+#: src/components/pickers/ReuseEnvironmentPicker.tsx:229
+msgid "No environments match."
+msgstr "Подходящих окружений нет."
+
+#: src/components/pickers/EnvironmentPicker.tsx:339
+msgid "No host"
+msgstr "Нет машины"
+
+#: src/components/pickers/EnvironmentPicker.tsx:264
+msgid "No host connected"
+msgstr "Нет подключённой машины"
+
+#: src/views/SettingsView.tsx:400
+msgid "No local app can open directories."
+msgstr "Нет локальных приложений, которые могут открывать папки."
+
+#: src/views/SettingsView.tsx:406
+msgid "No local app can open files."
+msgstr "Нет локальных приложений, которые могут открывать файлы."
+
+#: src/components/dialogs/ProjectPathDialog.tsx:327
+msgid "No machine is online. Start one to choose a project folder."
+msgstr "Нет машин в сети. Запустите одну из них, чтобы выбрать папку проекта."
+
+#: src/components/pickers/EnvironmentPicker.tsx:880
+#: src/components/pickers/MachinePicker.tsx:253
+msgid "No machines found"
+msgstr "Машины не найдены"
+
+#: src/components/pickers/ModelReasoningMenu.tsx:253
+#: src/components/pickers/ModelReasoningPicker.tsx:365
+msgid "No models available"
+msgstr "Нет доступных моделей"
+
+#: src/components/pickers/ModelReasoningMenu.tsx:222
+msgid "No models match your search"
+msgstr "Подходящих моделей нет"
+
+#: src/views/SettingsView.tsx:697
 msgid "No prefix"
 msgstr "Без префикса"
+
+#: src/components/pickers/ProjectSelector.tsx:125
+#: src/components/pickers/ProjectSelector.tsx:135
+msgid "No project"
+msgstr "Без проекта"
+
+#: src/components/pickers/ProjectSelector.tsx:285
+msgid "No projects found"
+msgstr "Проекты не найдены"
+
+#: src/components/promptbox/banner/ThreadPromptModeCard.tsx:42
+msgid "No prompt text."
+msgstr "Нет текста запроса."
+
+#: src/components/pickers/PermissionModePicker.tsx:33
+msgid "No sandbox and no approvals — the agent can run anything on your machine."
+msgstr "Без песочницы и подтверждений: агент может запускать на вашем компьютере что угодно."
 
 #: src/components/settings/SettingsSidebar.tsx:230
 msgid "No settings found"
@@ -939,19 +2105,58 @@ msgstr "Настройки не найдены"
 msgid "No shortcuts match “{search}”."
 msgstr "Нет сочетаний, подходящих под «{search}»."
 
+#: src/lib/reasoning-labels.ts:24
+msgid "None"
+msgstr "Нет"
+
 #: src/components/settings/CliSkillsSettingsSection.tsx:54
 #: src/components/settings/InstallCliSkillsDialog.tsx:33
 msgid "Not installed"
 msgstr "Не установлено"
+
+#: src/components/pickers/EnvironmentPicker.tsx:1106
+msgid "Not set up for this project"
+msgstr "Не настроено для этого проекта"
+
+#: src/components/pickers/model-load-error-message.tsx:38
+msgid "Not signed in"
+msgstr "Вход не выполнен"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:185
+msgid "Nothing printed yet"
+msgstr "Вывода пока нет"
+
+#: src/components/pickers/ReuseEnvironmentPicker.tsx:224
+msgid "Nothing to reuse yet."
+msgstr "Пока нечего использовать повторно."
 
 #: src/core-contributions/thread-actions.ts:111
 #: src/core-contributions/thread-actions.ts:337
 msgid "Notify parent"
 msgstr "Уведомить родительский тред"
 
+#: src/components/pickers/SessionOptionsMenu.tsx:73
 #: src/core-contributions/thread-actions.ts:82
 msgid "Off"
 msgstr "Выключено"
+
+#: src/components/dialogs/ProjectPathDialog.tsx:378
+#: src/components/pickers/EnvironmentPicker.tsx:339
+msgid "Offline"
+msgstr "Не в сети"
+
+#: src/components/pickers/SessionOptionsMenu.tsx:67
+msgid "On"
+msgstr "Включено"
+
+#. placeholder {0}: host.name
+#: src/components/pickers/EnvironmentPicker.tsx:1046
+msgid "On {0}"
+msgstr "На {0}"
+
+#: src/components/dialogs/AddMachineDialog.tsx:433
+msgid "On the other machine, run:"
+msgstr "Выполните на другой машине:"
 
 #: src/components/settings/settings-search.ts:77
 msgid "open"
@@ -967,13 +2172,21 @@ msgid "Open in split"
 msgstr "Открыть рядом"
 
 #: src/components/settings/settings-search.ts:112
-#: src/views/SettingsView.tsx:925
+#: src/views/SettingsView.tsx:928
 msgid "Open links in the in-app browser"
 msgstr "Открывать ссылки во встроенном браузере"
 
-#: src/views/SettingsView.tsx:1094
+#: src/components/dialogs/AddMachineDialog.tsx:626
+msgid "Open machine"
+msgstr "Открыть машину"
+
+#: src/views/SettingsView.tsx:1097
 msgid "Open web links inside bb."
 msgstr "Открывать веб-ссылки внутри bb."
+
+#: src/components/pickers/SessionOptionsMenu.tsx:189
+msgid "Options"
+msgstr "Параметры"
 
 #: src/views/SettingsView.tsx:259
 #: src/views/SettingsView.tsx:273
@@ -985,15 +2198,32 @@ msgstr "Оранжевый"
 msgid "Out of date"
 msgstr "Устарело"
 
+#. placeholder {0}: row.description
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:179
+msgid "Output of {0}"
+msgstr "Вывод: {0}"
+
 #: src/components/settings/settings-search.ts:189
-#: src/views/SettingsView.tsx:785
-#: src/views/SettingsView.tsx:807
+#: src/views/SettingsView.tsx:788
+#: src/views/SettingsView.tsx:810
 msgid "Palette"
 msgstr "Палитра"
 
 #: src/views/SettingsView.tsx:288
 msgid "Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt."
 msgstr "Палитры меняют цвета bb, включая подсветку синтаксиса в сравнениях и предпросмотре файлов. Выберите готовую палитру или опишите свою в запросе."
+
+#: src/components/pickers/PermissionModePicker.tsx:107
+msgid "Permission mode"
+msgstr "Режим доступа"
+
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:338
+msgid "Pick a different destination, or use the existing-folder option to point at what's already there."
+msgstr "Выберите другую папку или используйте вариант с существующей папкой, чтобы указать уже имеющиеся файлы."
+
+#: src/components/pickers/ReuseEnvironmentPicker.tsx:162
+msgid "Pick an environment"
+msgstr "Выберите окружение"
 
 #: src/core-contributions/thread-actions.ts:276
 #: src/core-contributions/thread-actions.ts:282
@@ -1005,6 +2235,11 @@ msgstr "Закрепить"
 #: src/views/SettingsView.tsx:274
 msgid "Pink"
 msgstr "Розовый"
+
+#: src/components/promptbox/banner/ThreadPromptModeCard.tsx:23
+#: src/components/promptbox/banner/ThreadPromptModeCard.tsx:24
+msgid "Plan"
+msgstr "План"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:511
 msgid "Plugin commands"
@@ -1043,9 +2278,25 @@ msgstr "порт"
 msgid "preferences"
 msgstr "настройки"
 
+#: src/components/promptbox/MicrophonePreferences.tsx:128
+msgid "Preferred microphone (unavailable)"
+msgstr "Предпочитаемый микрофон (недоступен)"
+
 #: src/components/settings/VoiceInputSettingsSection.tsx:98
 msgid "Preferred microphone is disconnected. Using another input until it reconnects."
 msgstr "Выбранный микрофон отключён. Пока он не подключится снова, используется другой вход."
+
+#: src/components/promptbox/MicrophonePreferences.tsx:161
+msgid "Preferred microphone unavailable. Using another input until it returns."
+msgstr "Предпочитаемый микрофон недоступен. До его подключения используется другое устройство."
+
+#: src/components/dialogs/AddMachineDialog.tsx:473
+msgid "Preparing a command…"
+msgstr "Готовим команду…"
+
+#: src/components/dialogs/AddMachineDialog.tsx:603
+msgid "Preparing an enrollment command…"
+msgstr "Готовим команду подключения…"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:116
 msgid "Press a non-modifier key."
@@ -1059,22 +2310,79 @@ msgstr "Нажмите клавиши"
 msgid "Prevent Codex from starting native subagents so agents use bb for delegation."
 msgstr "Запретить Codex запускать встроенных субагентов, чтобы делегирование шло через BB."
 
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:377
+msgid "Previous question"
+msgstr "Предыдущий вопрос"
+
 #: src/components/settings/settings-search.ts:137
 #: src/components/settings/settings-search.ts:141
 msgid "privacy"
 msgstr "приватность"
 
-#: src/views/SettingsView.tsx:1163
+#: src/views/SettingsView.tsx:1166
 msgid "Privacy & diagnostics"
 msgstr "Конфиденциальность и диагностика"
+
+#: src/components/pickers/ProjectSelector.tsx:206
+#: src/components/pickers/ProjectSelector.tsx:207
+#: src/components/pickers/ProjectSelector.tsx:245
+#: src/components/pickers/ProjectSelector.tsx:297
+#: src/components/promptbox/ThreadEnvironmentSummary.tsx:96
+msgid "Project"
+msgstr "Проект"
+
+#: src/components/dialogs/RenameDialogContent.tsx:58
+msgid "Project name"
+msgstr "Название проекта"
+
+#: src/components/dialogs/RenameDialogContent.tsx:32
+msgid "Project name cannot be empty."
+msgstr "Название проекта не может быть пустым."
+
+#: src/components/dialogs/ProjectPathDialog.tsx:427
+msgid "Project name:"
+msgstr "Название проекта:"
+
+#: src/components/dialogs/ProjectPathDialog.tsx:412
+#: src/components/dialogs/RemotePathBrowser.tsx:324
+msgid "Project path"
+msgstr "Путь к проекту"
+
+#: src/lib/project-path-validation-copy.ts:11
+msgid "Project path must be an absolute path."
+msgstr "Путь к проекту должен быть абсолютным."
+
+#: src/lib/project-path-validation-copy.ts:12
+msgid "Project path must point to a project directory, not the filesystem root."
+msgstr "Путь должен вести к папке проекта, а не к корню файловой системы."
 
 #: src/components/project/ProjectActionsMenu.tsx:69
 msgid "Project settings"
 msgstr "Настройки проекта"
 
+#: src/components/pickers/ProjectSelector.tsx:170
+msgid "Project: {triggerLabel}"
+msgstr "Проект: {triggerLabel}"
+
 #: src/components/settings/settings-sections.ts:16
 msgid "Projects"
 msgstr "Проекты"
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:95
+msgid "Prompt cache expired"
+msgstr "Срок кэша запросов истёк"
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:131
+msgid "Prompt cache expired: compacting {tokensLabel} tokens before sending"
+msgstr "Срок кэша запросов истёк: перед отправкой сожмём {tokensLabel} токенов"
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:132
+msgid "Prompt cache expired: keeping all {tokensLabel} tokens"
+msgstr "Срок кэша запросов истёк: сохраняем все {tokensLabel} токенов"
+
+#: src/components/pickers/model-load-error-message.tsx:34
+msgid "Provider plugin failed to load"
+msgstr "Не удалось загрузить плагин провайдера"
 
 #: src/components/settings/plugin-settings-copy.ts:17
 msgid "Provider retry"
@@ -1084,9 +2392,23 @@ msgstr "Повтор запросов к провайдеру"
 msgid "Provider usage"
 msgstr "Использование провайдеров"
 
+#: src/components/pickers/ModelReasoningPicker.tsx:994
+msgid "Provider, model and reasoning"
+msgstr "Провайдер, модель и рассуждение"
+
+#. placeholder {0}: toggleShortcut.label
+#: src/components/pickers/ModelReasoningPicker.tsx:993
+msgid "Provider, model and reasoning ({0})"
+msgstr "Провайдер, модель и рассуждение ({0})"
+
+#: src/components/pickers/ModelReasoningPicker.tsx:1131
 #: src/components/settings/settings-sections.ts:10
 msgid "Providers"
 msgstr "Провайдеры"
+
+#: src/lib/environment-workspace-display.ts:108
+msgid "Provisioning"
+msgstr "Подготовка"
 
 #: src/views/SettingsView.tsx:264
 #: src/views/SettingsView.tsx:275
@@ -1097,18 +2419,73 @@ msgstr "Фиолетовый"
 msgid "Push notifications"
 msgstr "Пуш-уведомления"
 
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:406
+msgid "Question {position}"
+msgstr "Вопрос {position}"
+
 #: src/components/settings/settings-search.ts:86
 msgid "queue"
 msgstr "очередь"
 
-#: src/views/SettingsView.tsx:625
-#: src/views/SettingsView.tsx:986
+#: src/components/promptbox/banner/LazyQueuedMessagesList.tsx:101
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1769
+#: src/views/SettingsView.tsx:628
+#: src/views/SettingsView.tsx:989
 msgid "Queue"
 msgstr "В очередь"
+
+#: src/components/promptbox/follow-up-placeholder.ts:18
+msgid "Queue a message for when the host reconnects"
+msgstr "Сообщение встанет в очередь до переподключения машины"
+
+#: src/components/promptbox/follow-up-placeholder.ts:16
+msgid "Queue a message to run after the stop"
+msgstr "Сообщение встанет в очередь и отправится после остановки"
+
+#: src/components/promptbox/FollowUpPromptBox.tsx:779
+msgid "Queue follow-up (Enter)"
+msgstr "Поставить сообщение в очередь (Enter)"
+
+#: src/components/promptbox/FollowUpPromptBox.tsx:780
+msgid "Queue follow-up (Enter), {modifierShortcut} to steer"
+msgstr "Поставить сообщение в очередь (Enter), {modifierShortcut} — вмешаться сейчас"
+
+#: src/components/promptbox/follow-up-placeholder.ts:42
+msgid "Queue for after the stop"
+msgstr "В очередь, до остановки"
+
+#: src/components/promptbox/FollowUpPromptBox.tsx:768
+msgid "Queue for after the stop (Enter)"
+msgstr "Поставить в очередь до остановки (Enter)"
+
+#: src/components/promptbox/follow-up-placeholder.ts:44
+msgid "Queue for when the host is back"
+msgstr "В очередь, пока машина не в сети"
+
+#. placeholder {0}: index + 1
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1139
+msgid "Queued message {0} actions"
+msgstr "Действия с сообщением {0} в очереди"
+
+#: src/components/promptbox/banner/LazyQueuedMessagesList.tsx:86
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1745
+msgid "Queued messages"
+msgstr "Сообщения в очереди"
+
+#: src/components/pickers/ModelReasoningMenu.tsx:264
+#: src/components/pickers/ModelReasoningMenu.tsx:268
+#: src/components/pickers/ModelReasoningMenu.tsx:317
+msgid "Reasoning"
+msgstr "Рассуждение"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:134
 msgid "Record shortcut for {label}, current shortcut {formattedShortcut}"
 msgstr "Записать сочетание для «{label}», текущее сочетание: {formattedShortcut}"
+
+#: src/components/promptbox/VoiceInputTextarea.tsx:112
+#: src/components/promptbox/VoiceRecordingBar.tsx:86
+msgid "Recording"
+msgstr "Запись"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:133
 msgid "Recording shortcut for {label}. Press keys or Escape to cancel."
@@ -1138,14 +2515,33 @@ msgstr "Сведения о выпуске недоступны. APK всё ра
 msgid "Release idle agent sessions"
 msgstr "Освобождать неактивные сессии агентов"
 
+#: src/components/promptbox/ComposerBox.tsx:755
+#: src/components/promptbox/ComposerPlaceholder.tsx:71
+msgid "Reload"
+msgstr "Перезагрузить"
+
 #: src/components/settings/settings-search.ts:118
 msgid "remote"
 msgstr "удалённый"
+
+#: src/lib/environment-workspace-display.ts:120
+msgid "Remote"
+msgstr "Удалённо"
 
 #: src/components/project/ProjectActionsMenu.tsx:102
 #: src/components/settings/CliCommandSettingsSection.tsx:72
 msgid "Remove"
 msgstr "Удалить"
+
+#. placeholder {0}: target.name
+#: src/components/dialogs/ProjectDeleteDialog.tsx:53
+msgid "Remove \"{0}\" and all of its threads? This cannot be undone."
+msgstr "Удалить «{0}» и все его треды? Это действие нельзя отменить."
+
+#. placeholder {0}: target.label
+#: src/components/dialogs/ProjectSourceDeleteDialog.tsx:53
+msgid "Remove \"{0}\" from this project? This cannot be undone."
+msgstr "Удалить «{0}» из этого проекта? Это действие нельзя отменить."
 
 #: src/components/settings/CliCommandSettingsSection.tsx:68
 msgid "Remove {CLI_COMMAND_SETTING_LABEL}"
@@ -1155,11 +2551,46 @@ msgstr "Удалить {CLI_COMMAND_SETTING_LABEL}"
 msgid "Remove {scheme} approval"
 msgstr "Удалить разрешение для {scheme}"
 
+#: src/components/dialogs/ProjectDeleteDialog.tsx:54
+msgid "Remove project"
+msgstr "Удалить проект"
+
+#: src/components/dialogs/ProjectDeleteDialog.tsx:52
+msgid "Remove project?"
+msgstr "Удалить проект?"
+
+#: src/components/promptbox/banner/QueuedMessageSendTimeDialog.tsx:209
+msgid "Remove send time"
+msgstr "Убрать время отправки"
+
+#: src/components/dialogs/ProjectSourceDeleteDialog.tsx:54
+msgid "Remove source"
+msgstr "Удалить источник"
+
+#: src/components/dialogs/ProjectSourceDeleteDialog.tsx:52
+msgid "Remove source?"
+msgstr "Удалить источник?"
+
 #: src/components/project/ProjectActionsMenu.tsx:79
 #: src/core-contributions/thread-actions.ts:349
 #: src/core-contributions/thread-actions.ts:352
 msgid "Rename"
 msgstr "Переименовать"
+
+#: src/components/settings/MachineRenameDialog.tsx:76
+#: src/components/settings/MachineRenameDialog.tsx:102
+msgid "Rename machine"
+msgstr "Переименовать машину"
+
+#: src/components/dialogs/RenameDialogContent.tsx:48
+#: src/components/dialogs/RenameDialogContent.tsx:75
+msgid "Rename project"
+msgstr "Переименовать проект"
+
+#. placeholder {0}: index + 1
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:911
+msgid "Reorder queued message {0}"
+msgstr "Переместить сообщение {0} в очереди"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:810
 msgid "Replace binding"
@@ -1184,16 +2615,50 @@ msgstr "Сбросить все"
 msgid "Reset shortcut for {commandLabel}"
 msgstr "Сбросить сочетание для «{commandLabel}»"
 
-#: src/views/SettingsView.tsx:929
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:970
+msgid "Restore environment"
+msgstr "Восстановить окружение"
+
+#: src/components/promptbox/banner/ThreadMachineStatus.tsx:138
+msgid "Resume"
+msgstr "Возобновить"
+
+#: src/views/SettingsView.tsx:932
 msgid "Resume interrupted threads after a restart"
 msgstr "Возобновлять прерванные треды после перезапуска"
 
-#: src/views/SettingsView.tsx:1066
+#: src/views/SettingsView.tsx:1069
 msgid "Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward."
 msgstr "Возобновлять треды после обновления, сбоя или перезапуска и сообщать агенту, на чём прервалась работа. Сообщения из очереди отправляются после возобновления."
 
+#: src/components/promptbox/banner/ThreadMachineStatus.tsx:138
+#: src/components/promptbox/ComposerPlaceholder.tsx:66
+#: src/components/promptbox/FailedVoiceRecordings.tsx:93
+#: src/views/SettingsView.tsx:561
+msgid "Retry"
+msgstr "Повторить"
+
+#: src/components/promptbox/FailedVoiceRecordings.tsx:93
+#: src/views/SettingsView.tsx:556
+msgid "Retrying…"
+msgstr "Повторяем…"
+
+#: src/components/pickers/EnvironmentPicker.tsx:345
+#: src/components/pickers/EnvironmentPicker.tsx:346
+msgid "Reuse"
+msgstr "Повторно"
+
+#: src/components/pickers/ReuseEnvironmentPicker.tsx:204
+#: src/components/pickers/ReuseEnvironmentPicker.tsx:231
+msgid "Reuse an existing environment"
+msgstr "Использовать существующее окружение"
+
+#: src/components/pickers/EnvironmentPicker.tsx:626
+msgid "Reuse existing"
+msgstr "Использовать существующее"
+
 #: src/components/settings/settings-search.ts:117
-#: src/views/SettingsView.tsx:926
+#: src/views/SettingsView.tsx:929
 msgid "Rewrite localhost links"
 msgstr "Переписывать localhost-ссылки"
 
@@ -1209,9 +2674,53 @@ msgstr "Запускает треды BB с Claude Code."
 msgid "Run bb threads with Codex."
 msgstr "Запускает треды BB с Codex."
 
-#: src/views/SettingsView.tsx:636
+#: src/components/dialogs/AddMachineDialog.tsx:695
+msgid "Run in PowerShell"
+msgstr "Запустите в PowerShell"
+
+#: src/components/dialogs/AddMachineDialog.tsx:571
+msgid "Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server."
+msgstr "Запустите эту команду на машине, которую хотите добавить. Команда установит bb и будет поддерживать подключение машины к этому серверу."
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:71
+msgid "Running background agent:"
+msgstr "Работает фоновый агент:"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:81
+msgid "Running background command:"
+msgstr "Выполняется фоновая команда:"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:91
+msgid "Running background script:"
+msgstr "Выполняется фоновый скрипт:"
+
+#: src/views/SettingsView.tsx:639
 msgid "Russian"
 msgstr "Русский"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:169
+msgid "Said"
+msgstr "Сообщение"
+
+#: src/components/pickers/PermissionModePicker.tsx:31
+msgid "Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you."
+msgstr "Та же песочница с папками, а запросы проверяются автоматически. Рискованные действия всё равно могут потребовать вашего решения."
+
+#: src/components/promptbox/banner/QueuedMessageSendTimeDialog.tsx:220
+msgid "Save"
+msgstr "Сохранить"
+
+#: src/components/dialogs/ProjectPathDialog.tsx:167
+msgid "Save folder"
+msgstr "Сохранить папку"
+
+#: src/components/dialogs/ProjectPathDialog.tsx:161
+msgid "Save path"
+msgstr "Сохранить путь"
+
+#: src/components/promptbox/banner/QueuedMessageSendTimeDialog.tsx:220
+msgid "Saving…"
+msgstr "Сохранение…"
 
 #: src/components/settings/settings-search.ts:137
 msgid "screen share"
@@ -1221,9 +2730,35 @@ msgstr "демонстрация экрана"
 msgid "Search"
 msgstr "Поиск"
 
+#: src/components/pickers/ReuseEnvironmentPicker.tsx:211
+#: src/components/pickers/ReuseEnvironmentPicker.tsx:214
+#: src/components/pickers/ReuseEnvironmentPicker.tsx:215
+msgid "Search environments"
+msgstr "Поиск окружений"
+
 #: src/components/settings/KeyboardSettingsSection.tsx:785
 msgid "Search keyboard shortcuts"
 msgstr "Поиск сочетаний клавиш"
+
+#: src/components/pickers/EnvironmentPicker.tsx:486
+#: src/components/pickers/EnvironmentPicker.tsx:495
+#: src/components/pickers/EnvironmentPicker.tsx:496
+#: src/components/pickers/MachinePicker.tsx:173
+#: src/components/pickers/MachinePicker.tsx:180
+#: src/components/pickers/MachinePicker.tsx:181
+msgid "Search machines"
+msgstr "Поиск машин"
+
+#: src/components/pickers/ModelReasoningPicker.tsx:1312
+#: src/components/pickers/ModelReasoningPicker.tsx:1313
+msgid "Search models"
+msgstr "Поиск моделей"
+
+#: src/components/pickers/ProjectSelector.tsx:220
+#: src/components/pickers/ProjectSelector.tsx:235
+#: src/components/pickers/ProjectSelector.tsx:236
+msgid "Search projects"
+msgstr "Поиск проектов"
 
 #: src/components/settings/KeyboardSettingsSection.tsx:627
 msgid "Search results"
@@ -1241,13 +2776,77 @@ msgstr "Поиск сочетаний"
 msgid "Search threads"
 msgstr "Поиск по тредам"
 
+#: src/components/dialogs/ProjectPathDialog.tsx:347
+msgid "Select a machine"
+msgstr "Выберите машину"
+
+#: src/components/promptbox/NewThreadComposer.tsx:457
+msgid "Select a model."
+msgstr "Выберите модель."
+
+#: src/components/promptbox/NewThreadComposer.tsx:425
+msgid "Select a provider."
+msgstr "Выберите провайдера."
+
+#: src/components/promptbox/NewThreadComposer.tsx:465
+msgid "Select an environment."
+msgstr "Выберите окружение."
+
+#: src/components/pickers/ModelReasoningPicker.tsx:360
+#: src/components/pickers/ModelReasoningPicker.tsx:364
+#: src/components/pickers/ModelReasoningPicker.tsx:366
+msgid "Select model"
+msgstr "Выберите модель"
+
 #: src/components/settings/experiment-settings-copy.ts:30
 msgid "Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting."
 msgstr "Выберите треды в боковой панели и откройте действие для общего ответа, чтобы отправить им одно сообщение из общего поля ввода. В активных тредах сообщение встанет в очередь или будет передано агенту сразу согласно настройке отправки."
 
-#: src/views/SettingsView.tsx:1179
+#: src/components/promptbox/VoiceRecordingBar.tsx:156
+msgid "Send"
+msgstr "Отправить"
+
+#: src/components/promptbox/follow-up-placeholder.ts:46
+msgid "Send a follow-up"
+msgstr "Напишите сообщение"
+
+#: src/components/promptbox/follow-up-placeholder.ts:20
+msgid "Send a follow-up message"
+msgstr "Напишите следующее сообщение"
+
+#: src/views/SettingsView.tsx:1182
 msgid "Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server."
 msgstr "Отправлять анонимные данные об использовании, например запуски приложения, ход настройки и использование функций, чтобы помочь улучшать bb. Выключение вступает в силу сразу для этого сервера."
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:869
+msgid "Send now"
+msgstr "Отправить сейчас"
+
+#. placeholder {0}: index + 1
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:867
+msgid "Send queued message {0} now"
+msgstr "Отправить сообщение {0} из очереди сейчас"
+
+#: src/components/promptbox/banner/QueuedMessageSendTimeDialog.tsx:104
+msgid "Send time removed"
+msgstr "Время отправки убрано"
+
+#: src/components/promptbox/VoiceRecordingBar.tsx:136
+msgid "Send voice input"
+msgstr "Отправить голосовой ввод"
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:118
+msgid "Send with all {tokensLabel} tokens."
+msgstr "Отправить со всеми {tokensLabel} токенов."
+
+#. placeholder {0}: formatScheduleTime(sendAt, Date.now())
+#: src/components/promptbox/banner/QueuedMessageSendTimeDialog.tsx:105
+msgid "Sending {0}"
+msgstr "Отправка: {0}"
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1313
+msgid "Sending…"
+msgstr "Отправка…"
 
 #: src/components/settings/experiment-settings-copy.ts:45
 msgid "Server move"
@@ -1257,8 +2856,32 @@ msgstr "Перенос сервера"
 msgid "Server performance diagnostics"
 msgstr "Диагностика производительности сервера"
 
-#: src/components/layout/AppLayout.tsx:684
-#: src/components/layout/AppLayout.tsx:715
+#. placeholder {0}: target.projectName
+#. placeholder {1}: target.hostName
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:268
+msgid "Set up {0} on {1}"
+msgstr "Настройка {0} на {1}"
+
+#: src/components/dialogs/AddMachineDialog.tsx:178
+#: src/components/promptbox/NewThreadComposer.tsx:2367
+msgid "Set up machine access"
+msgstr "Настроить доступ для машин"
+
+#. placeholder {0}: host.name
+#: src/components/pickers/EnvironmentPicker.tsx:1095
+msgid "Set up on {0}…"
+msgstr "Настроить на {0}…"
+
+#: src/components/promptbox/follow-up-placeholder.ts:12
+msgid "Setting up environment..."
+msgstr "Подготовка окружения..."
+
+#: src/components/promptbox/follow-up-placeholder.ts:38
+msgid "Setting up..."
+msgstr "Подготовка..."
+
+#: src/components/layout/AppLayout.tsx:685
+#: src/components/layout/AppLayout.tsx:716
 #: src/components/settings/LazySettingsSidebar.tsx:13
 #: src/components/settings/settings-page-title.ts:41
 #: src/components/settings/SettingsSidebar.tsx:378
@@ -1280,11 +2903,16 @@ msgstr "Результаты поиска по настройкам"
 
 #: src/components/settings/CommunitySettingsSection.tsx:70
 #: src/components/settings/settings-search.ts:361
+#: src/views/SettingsView.tsx:581
 msgid "Setup guide"
 msgstr "Руководство по настройке"
 
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:280
+msgid "Setup method"
+msgstr "Способ настройки"
+
 #: src/components/settings/settings-search.ts:140
-#: src/views/SettingsView.tsx:1160
+#: src/views/SettingsView.tsx:1163
 msgid "Share anonymous usage data"
 msgstr "Отправлять анонимные данные об использовании"
 
@@ -1300,8 +2928,13 @@ msgstr "подсказки сочетаний клавиш"
 msgid "Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn."
 msgstr "Показывать запросы Claude Code на подтверждение в режиме полного доступа. Это касается правил permissions.ask, обработчиков PreToolUse, запрашивающих подтверждение, и встроенных проверок безопасности Claude Code. Если выключить настройку, все запросы подтверждаются автоматически и треды без присмотра продолжают работу. Вступит в силу на следующем ходе."
 
+#: src/components/pickers/model-load-error-message.tsx:83
+#: src/components/pickers/model-load-error-message.tsx:103
+msgid "Show details"
+msgstr "Показать подробности"
+
 #: src/components/settings/settings-search.ts:144
-#: src/views/SettingsView.tsx:1161
+#: src/views/SettingsView.tsx:1164
 msgid "Show diagnostic events"
 msgstr "Показывать диагностические события"
 
@@ -1320,19 +2953,26 @@ msgid "Show keyboard hints when holding CMD / Control"
 msgstr "Показывать подсказки клавиш при удержании CMD / Control"
 
 #: src/components/settings/settings-search.ts:93
-#: src/views/SettingsView.tsx:923
+#: src/views/SettingsView.tsx:926
 msgid "Show messages from before a context clear"
 msgstr "Показывать сообщения до очистки контекста"
 
-#: src/views/SettingsView.tsx:1191
+#: src/views/SettingsView.tsx:1194
 msgid "Show provider environment resolution and unhandled provider events for troubleshooting."
 msgstr "Показывать определение окружения провайдера и необработанные события провайдера для диагностики."
+
+#: src/components/plugin/PluginPanelRightPanelHost.tsx:915
+#: src/views/RootComposeView.tsx:262
+#: src/views/thread-detail/SplitWorkspaceSecondaryPanelHost.tsx:207
+#: src/views/thread-detail/ThreadDetailHeader.tsx:238
+msgid "Show right panel"
+msgstr "Показать правую панель"
 
 #: src/components/settings/CommunitySettingsSection.tsx:80
 msgid "Show setup guide"
 msgstr "Открыть руководство по настройке"
 
-#: src/views/SettingsView.tsx:1078
+#: src/views/SettingsView.tsx:1081
 msgid "Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output."
 msgstr "Показывать краткое описание команд, которые читают, перечисляют или ищут файлы. Выключите, чтобы видеть текст команд и раскрывать каждую, чтобы посмотреть её вывод."
 
@@ -1354,6 +2994,10 @@ msgstr "Навигация боковой панели"
 msgid "Sidebar pagination"
 msgstr "Постраничная загрузка списка тредов"
 
+#: src/components/promptbox/NewThreadComposer.tsx:2347
+msgid "Sign in"
+msgstr "Войти"
+
 #: src/components/settings/CliSkillsSettingsSection.tsx:66
 #: src/components/sidebar/sidebarNavigationItems.ts:112
 msgid "Skills"
@@ -1363,36 +3007,131 @@ msgstr "Навыки"
 msgid "Source code, issues, and releases for the bb project."
 msgstr "Исходный код, задачи и релизы проекта bb."
 
+#: src/components/promptbox/MicrophonePreferences.tsx:109
+msgid "Speak to check your microphone."
+msgstr "Скажите что-нибудь, чтобы проверить микрофон."
+
 #: src/components/settings/settings-search.ts:133
 #: src/components/settings/settings-search.ts:176
 msgid "speech"
 msgstr "речь"
 
+#: src/components/pickers/ModelReasoningMenu.tsx:365
+#: src/components/pickers/ModelReasoningMenu.tsx:369
+msgid "Speed"
+msgstr "Скорость"
+
 #: src/components/settings/plugin-settings-copy.ts:65
 msgid "Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host."
 msgstr "Запускать Claude Code с браузерными инструментами Claude в Chrome. На машине, где работает Claude Code, нужны расширение Chrome и вход в аккаунт claude.ai."
+
+#: src/components/promptbox/VoiceInputTextarea.tsx:146
+msgid "Start voice input"
+msgstr "Начать голосовой ввод"
+
+#: src/components/promptbox/VoiceInputButton.tsx:86
+msgid "Start voice input · Right-click for voice preferences"
+msgstr "Начать голосовой ввод · Правая кнопка мыши — настройки голоса"
+
+#: src/components/promptbox/follow-up-placeholder.ts:14
+#: src/components/promptbox/NewThreadComposer.tsx:406
+msgid "Starting thread..."
+msgstr "Запуск треда..."
+
+#: src/components/promptbox/follow-up-placeholder.ts:40
+msgid "Starting..."
+msgstr "Запуск..."
 
 #: src/components/settings/settings-search.ts:86
 msgid "steer"
 msgstr "направить"
 
-#: src/views/SettingsView.tsx:630
-#: src/views/SettingsView.tsx:986
+#: src/views/SettingsView.tsx:633
+#: src/views/SettingsView.tsx:989
 msgid "Steer"
 msgstr "Направить"
+
+#: src/components/promptbox/FollowUpPromptBox.tsx:776
+msgid "Steer current run (Enter)"
+msgstr "Вмешаться в текущий ход (Enter)"
+
+#: src/components/promptbox/FollowUpPromptBox.tsx:777
+msgid "Steer current run (Enter), {modifierShortcut} to queue"
+msgstr "Вмешаться в текущий ход (Enter), {modifierShortcut} — в очередь"
+
+#. placeholder {0}: index + 1
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:866
+msgid "Steer queued message {0} when ready"
+msgstr "Вмешаться сообщением {0} из очереди, когда агент будет готов"
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:869
+msgid "Steer when ready"
+msgstr "Вмешаться, когда агент будет готов"
+
+#: src/components/promptbox/FollowUpPromptBox.tsx:773
+msgid "Steer when ready (Enter)"
+msgstr "Вмешаться, когда агент будет готов (Enter)"
+
+#: src/components/promptbox/FollowUpPromptBox.tsx:774
+msgid "Steer when ready (Enter), {modifierShortcut} to queue"
+msgstr "Вмешаться, когда агент будет готов (Enter), {modifierShortcut} — в очередь"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:272
+msgid "Stop"
+msgstr "Остановить"
 
 #: src/components/settings/ProvidersSettingsSection.tsx:392
 msgid "Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes."
 msgstr "Останавливает агентов после указанного времени бездействия и освобождает память. Треды сохраняют историю и продолжают работу после следующего сообщения. Проверка выполняется каждые 5 минут."
 
+#: src/components/promptbox/VoiceInputTextarea.tsx:121
+msgid "Stop and add text"
+msgstr "Остановить и добавить текст"
+
+#: src/components/promptbox/VoiceRecordingBar.tsx:104
+msgid "Stop and add to draft"
+msgstr "Остановить и добавить в черновик"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:76
+msgid "Stop background agent: {description}"
+msgstr "Остановить фонового агента: {description}"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:86
+msgid "Stop background command: {description}"
+msgstr "Остановить фоновую команду: {description}"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:96
+msgid "Stop background script: {description}"
+msgstr "Остановить фоновый скрипт: {description}"
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1268
+msgid "Stop editing queued message"
+msgstr "Закончить редактирование сообщения в очереди"
+
 #: src/components/settings/settings-search.ts:136
-#: src/views/SettingsView.tsx:1159
+#: src/views/SettingsView.tsx:1162
 msgid "Streamer mode"
 msgstr "Режим стримера"
 
-#: src/views/SettingsView.tsx:924
+#: src/components/promptbox/FollowUpPromptBox.tsx:785
+#: src/components/promptbox/NewThreadPromptBox.tsx:296
+msgid "Submit (Enter)"
+msgstr "Отправить (Enter)"
+
+#: src/components/promptbox/composer-host-state.ts:44
+#: src/components/promptbox/FollowUpPromptBox.tsx:751
+#: src/components/promptbox/FollowUpPromptBox.tsx:762
+#: src/components/promptbox/NewThreadPromptBox.tsx:293
+msgid "Submitting..."
+msgstr "Отправка..."
+
+#: src/views/SettingsView.tsx:927
 msgid "Summarize shell commands"
 msgstr "Кратко описывать shell-команды"
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:113
+msgid "Summarize the history, then send."
+msgstr "Сначала кратко изложить историю, затем отправить."
 
 #: src/components/layout/LanguageToggleButton.tsx:15
 msgid "Switch interface to English"
@@ -1402,11 +3141,18 @@ msgstr "Переключить интерфейс на английский"
 msgid "Switch interface to Russian"
 msgstr "Переключить интерфейс на русский"
 
+#. placeholder {0}: modelLabel(fallback.originalModel)
+#. placeholder {1}: modelLabel(fallback.fallbackModel)
+#: src/components/promptbox/banner/ThreadModelFallbackCard.tsx:71
+msgid "Switched from {0} to {1}"
+msgstr "Модель {0} заменена на {1}"
+
 #: src/views/SettingsView.tsx:245
 #: src/views/SettingsView.tsx:253
 msgid "System"
 msgstr "Как в системе"
 
+#: src/components/promptbox/MicrophonePreferences.tsx:123
 #: src/components/settings/VoiceInputSettingsSection.tsx:48
 #: src/components/settings/VoiceInputSettingsSection.tsx:52
 msgid "System default"
@@ -1421,7 +3167,7 @@ msgstr "Бирюзовый"
 msgid "telemetry"
 msgstr "телеметрия"
 
-#: src/views/SettingsView.tsx:1123
+#: src/views/SettingsView.tsx:1126
 msgid "Terminals"
 msgstr "Терминалы"
 
@@ -1429,6 +3175,40 @@ msgstr "Терминалы"
 #: src/components/settings/AiServicesSettingsSection.tsx:262
 msgid "Test {0}"
 msgstr "Проверить: {0}"
+
+#. placeholder {0}: target.hostName
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:186
+msgid "That folder no longer exists on {0}."
+msgstr "Этой папки больше нет на {0}."
+
+#. placeholder {0}: fallback.title
+#: src/components/promptbox/ComposerBox.tsx:754
+msgid "The {crashedPluginId} plugin's composer stopped working; showing {0} until you reload it."
+msgstr "Поле ввода из плагина {crashedPluginId} перестало работать. До перезагрузки используется {0}."
+
+#: src/components/promptbox/ComposerBox.tsx:753
+msgid "The {crashedPluginId} plugin's composer stopped working."
+msgstr "Поле ввода из плагина {crashedPluginId} перестало работать."
+
+#: src/components/promptbox/ComposerPlaceholder.tsx:65
+msgid "The composer couldn't load."
+msgstr "Не удалось загрузить поле ввода."
+
+#: src/components/dialogs/AddMachineDialog.tsx:131
+msgid "The new machine will connect to the bb server on {serverMachineName}. Keep that computer on so the new machine can keep working."
+msgstr "Новая машина подключится к серверу bb на {serverMachineName}. Не выключайте этот компьютер, чтобы новая машина могла работать."
+
+#: src/components/dialogs/AddMachineDialog.tsx:128
+msgid "The new machine will connect to your bb server. Keep the server machine on so the new machine can keep working."
+msgstr "Новая машина подключится к вашему серверу bb. Не выключайте компьютер с сервером, чтобы новая машина могла работать."
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:79
+msgid "The next send keeps all {tokensLabel} tokens. Click to compact first"
+msgstr "При следующей отправке сохранятся все {tokensLabel} токенов. Нажмите, чтобы сначала сжать историю"
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:78
+msgid "The prompt cache expired. The next send compacts {tokensLabel} tokens first. Click to keep full history"
+msgstr "Срок кэша запросов истёк. Перед отправкой будут сжаты {tokensLabel} токенов. Нажмите, чтобы сохранить всю историю"
 
 #: src/components/settings/InstallCliSkillsDialog.tsx:66
 msgid "the selected machine"
@@ -1439,19 +3219,46 @@ msgid "The skills go in ~/.agents/skills and ~/.claude/skills on {singleHostName
 msgstr "Навыки будут установлены в ~/.agents/skills и ~/.claude/skills на {singleHostName}, заменяя уже имеющуюся копию."
 
 #: src/components/settings/settings-search.ts:185
-#: src/views/SettingsView.tsx:742
-#: src/views/SettingsView.tsx:744
-#: src/views/SettingsView.tsx:751
+#: src/views/SettingsView.tsx:745
+#: src/views/SettingsView.tsx:747
+#: src/views/SettingsView.tsx:754
 msgid "Theme"
 msgstr "Тема"
+
+#: src/components/dialogs/ThreadDeleteDialog.tsx:81
+msgid "This action cannot be undone."
+msgstr "Это действие нельзя отменить."
+
+#: src/components/promptbox/MicrophonePreferences.tsx:104
+msgid "This browser can't use a mic."
+msgstr "Этот браузер не поддерживает микрофон."
 
 #: src/components/settings/VoiceInputSettingsSection.tsx:72
 msgid "This browser does not expose microphone devices."
 msgstr "Этот браузер не предоставляет доступ к микрофонам."
 
+#: src/components/promptbox/composer-host-state.ts:46
+#: src/components/promptbox/ComposerBox.tsx:525
+msgid "This composer can't submit right now."
+msgstr "Сейчас отправить запрос нельзя."
+
+#: src/components/promptbox/NewThreadComposer.tsx:2027
+msgid "This composer is not ready to submit yet."
+msgstr "Поле ввода ещё не готово к отправке."
+
 #: src/components/settings/SettingsSidebar.tsx:465
 msgid "This device"
 msgstr "Это устройство"
+
+#: src/components/dialogs/RemotePathBrowser.tsx:260
+msgid "This folder is empty."
+msgstr "Эта папка пуста."
+
+#: src/components/pickers/EnvironmentPicker.tsx:987
+#: src/components/pickers/EnvironmentPicker.tsx:1049
+#: src/components/pickers/MachinePicker.tsx:225
+msgid "this machine"
+msgstr "эта машина"
 
 #: src/components/settings/SettingsSidebar.tsx:461
 msgid "This phone"
@@ -1461,14 +3268,50 @@ msgstr "Этот телефон"
 msgid "This plugin is not installed."
 msgstr "Этот плагин не установлен."
 
-#: src/views/SettingsView.tsx:683
+#: src/views/SettingsView.tsx:686
 msgid "This prefix cannot start a valid git branch name."
 msgstr "С такого префикса не может начинаться допустимое имя git-ветки."
 
+#: src/lib/machine-removal-display.ts:21
+msgid "This thread is unavailable while its machine is being removed. Its history will be preserved."
+msgstr "Тред недоступен, пока удаляется его машина. История сохранится."
+
+#: src/lib/machine-removal-display.ts:22
+msgid "This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone."
+msgstr "Тред недоступен, пока не завершена очистка машины. Повторите очистку в настройках машины или удалите машину без очистки, если её больше нет."
+
+#: src/components/promptbox/CompactBeforeSendChip.tsx:103
+msgid "This thread sat idle past its prompt cache, so your next message re-processes all {tokensLabel} tokens, which is slower and costs more."
+msgstr "Срок кэша запросов этого треда истёк, поэтому следующее сообщение заново обработает все {tokensLabel} токенов. Это медленнее и дороже."
+
+#: src/lib/machine-removal-display.ts:20
+msgid "This thread’s machine was removed. You can still view its history."
+msgstr "Машина этого треда удалена. Историю по-прежнему можно посмотреть."
+
+#: src/components/dialogs/ThreadArchiveDialog.tsx:100
+msgid "This will stop current work."
+msgstr "Текущая работа будет остановлена."
+
 #: src/components/settings/settings-search.ts:89
-#: src/views/SettingsView.tsx:922
+#: src/views/SettingsView.tsx:925
 msgid "Thread archive confirmation"
 msgstr "Подтверждение архивации треда"
+
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:913
+msgid "Thread context before sending"
+msgstr "Контекст треда перед отправкой"
+
+#: src/components/promptbox/ThreadEnvironmentSummary.tsx:42
+msgid "Thread details: {label}"
+msgstr "Сведения о треде: {label}"
+
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:807
+msgid "Thread history"
+msgstr "История треда"
+
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:123
+msgid "Thread is archived"
+msgstr "Тред в архиве"
 
 #: src/core-contributions/thread-actions.ts:218
 msgid "Thread link copied"
@@ -1479,9 +3322,13 @@ msgstr "Ссылка на тред скопирована"
 msgid "Thread titles"
 msgstr "Названия тредов"
 
-#: src/views/SettingsView.tsx:963
+#: src/views/SettingsView.tsx:966
 msgid "Threads"
 msgstr "Треды"
+
+#: src/components/pickers/model-load-error-message.tsx:40
+msgid "Timed out"
+msgstr "Время ожидания истекло"
 
 #: src/views/SettingsView.tsx:348
 msgid "Tint browser tabs to tell instances apart."
@@ -1491,9 +3338,53 @@ msgstr "Меняет цвет значка вкладки, чтобы разли
 msgid "Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles."
 msgstr "В списке действий показывать краткое описание команды Bash от Claude. В запросах подтверждения по-прежнему видна сама команда. Вступит в силу со следующего сообщения в каждом треде. Заголовки уже показанных команд сохранятся."
 
+#: src/components/promptbox/banner/ThreadTodoCard.tsx:162
+msgid "To-do list"
+msgstr "Список задач"
+
+#. placeholder {0}: summary.aria
+#: src/components/promptbox/banner/ThreadTodoCard.tsx:172
+msgid "To-do list: {0}"
+msgstr "Список задач: {0}"
+
+#: src/components/promptbox/banner/QueuedMessagesList.tsx:1759
+msgid "Toggle queued messages"
+msgstr "Показать или скрыть сообщения в очереди"
+
+#: src/components/layout/AppLayout.tsx:275
+msgid "Toggle sidebar"
+msgstr "Показать или скрыть боковую панель"
+
+#. placeholder {0}: shortcut.label
+#: src/components/layout/AppLayout.tsx:274
+msgid "Toggle sidebar ({0})"
+msgstr "Показать или скрыть боковую панель ({0})"
+
+#: src/lib/relative-time.ts:68
+msgid "Tomorrow {clock}"
+msgstr "Завтра в {clock}"
+
+#: src/components/promptbox/VoiceInputTextarea.tsx:112
+#: src/components/promptbox/VoiceRecordingBar.tsx:86
+msgid "Transcribing"
+msgstr "Расшифровка"
+
+#: src/components/promptbox/VoiceRecordingBar.tsx:136
+msgid "Transcribing and sending"
+msgstr "Расшифровка и отправка"
+
+#: src/components/promptbox/VoiceInputTextarea.tsx:120
+#: src/components/promptbox/VoiceRecordingBar.tsx:103
+msgid "Transcribing voice input"
+msgstr "Расшифровка голосового ввода"
+
 #: src/components/settings/settings-search.ts:173
 msgid "transcription"
 msgstr "расшифровка"
+
+#: src/components/promptbox/FailedVoiceRecordings.tsx:43
+msgid "Transcription did not finish"
+msgstr "Расшифровка не завершена"
 
 #: src/components/settings/settings-search.ts:73
 msgid "translation"
@@ -1503,6 +3394,12 @@ msgstr "перевод"
 msgid "troubleshooting"
 msgstr "диагностика"
 
+#: src/components/dialogs/AddMachineDialog.tsx:169
+#: src/components/dialogs/AddMachineDialog.tsx:424
+#: src/components/dialogs/AddMachineDialog.tsx:577
+msgid "Try again"
+msgstr "Повторить"
+
 #: src/components/settings/ApplicationLinkApprovalsSettings.tsx:29
 msgid "Try again."
 msgstr "Повторите попытку."
@@ -1511,6 +3408,13 @@ msgstr "Повторите попытку."
 msgid "Turn this off to use the default service tier for all new turns, including those from queued messages and automations."
 msgstr "Выключите, чтобы все новые ходы выполнялись в обычном режиме, в том числе сообщения из очереди и задачи автоматизаций."
 
+#: src/components/promptbox/composer-host-state.ts:47
+#: src/components/promptbox/ComposerBox.tsx:514
+#: src/components/promptbox/NewThreadComposer.tsx:2026
+msgid "Type a message first."
+msgstr "Сначала введите сообщение."
+
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:963
 #: src/core-contributions/thread-actions.ts:393
 msgid "Unarchive"
 msgstr "Вернуть из архива"
@@ -1523,6 +3427,17 @@ msgstr "не назначено"
 msgid "Unassigned"
 msgstr "Не назначено"
 
+#: src/components/promptbox/FollowUpPromptBox.tsx:755
+#: src/components/promptbox/FollowUpPromptBox.tsx:784
+#: src/components/promptbox/MicrophonePreferences.tsx:90
+#: src/views/SettingsView.tsx:444
+msgid "Unavailable"
+msgstr "Недоступно"
+
+#: src/lib/environment-workspace-display.ts:110
+msgid "Unavailable — machine removed"
+msgstr "Недоступно — машина удалена"
+
 #: src/core-contributions/thread-actions.ts:282
 #: src/core-contributions/thread-actions.ts:305
 msgid "Unpin"
@@ -1532,6 +3447,22 @@ msgstr "Открепить"
 msgid "Unsupported"
 msgstr "Не поддерживается"
 
+#: src/components/promptbox/banner/ProviderCliBanner.tsx:95
+msgid "Update {displayName}"
+msgstr "Обновить {displayName}"
+
+#: src/components/promptbox/banner/ProviderCliBanner.tsx:47
+msgid "Update {displayName} before starting a thread."
+msgstr "Обновите {displayName}, прежде чем запускать тред."
+
+#: src/components/dialogs/ProjectPathDialog.tsx:143
+msgid "Update project path"
+msgstr "Изменить путь к проекту"
+
+#: src/components/promptbox/banner/MobileAppUpdateBanner.tsx:18
+msgid "Update the bb app"
+msgstr "Обновите приложение bb"
+
 #: src/components/settings/MobileAppSection.tsx:76
 msgid "Updated"
 msgstr "Обновлено"
@@ -1540,22 +3471,52 @@ msgstr "Обновлено"
 msgid "Updates"
 msgstr "Обновления"
 
+#: src/components/promptbox/banner/ProviderCliBanner.tsx:92
+msgid "Updating…"
+msgstr "Обновление…"
+
+#: src/components/promptbox/composer-host-state.ts:41
+#: src/components/promptbox/NewThreadComposer.tsx:412
+msgid "Uploading attachments..."
+msgstr "Загружаем вложения..."
+
 #: src/components/settings/settings-search.ts:113
 #: src/components/settings/settings-search.ts:118
 msgid "url"
 msgstr "url"
 
+#. placeholder {0}: target.hostName
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:298
+msgid "Use an existing folder on {0}"
+msgstr "Использовать существующую папку на {0}"
+
 #: src/components/settings/KeyboardSettingsSection.tsx:120
 msgid "Use Command, Control, or Alt with a key."
 msgstr "Используйте Command, Control или Alt вместе с клавишей."
+
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:355
+msgid "Use folder & continue"
+msgstr "Выбрать папку и продолжить"
+
+#: src/components/dialogs/ProjectMachineSetupDialog.tsx:234
+msgid "Use this destination"
+msgstr "Использовать эту папку"
 
 #: src/components/settings/VoiceInputSettingsSection.tsx:100
 msgid "Used for prompt voice input."
 msgstr "Используется для голосового ввода в поле запроса."
 
+#: src/components/promptbox/ThreadEnvironmentSummary.tsx:155
+msgid "Value copied"
+msgstr "Значение скопировано"
+
 #: src/components/settings/MobileAppSection.tsx:74
 msgid "Version"
 msgstr "Версия"
+
+#: src/components/promptbox/banner/ProviderCliBanner.tsx:35
+msgid "Version {minimumSupportedVersion} or newer is required."
+msgstr "Нужна версия {minimumSupportedVersion} или новее."
 
 #: src/components/settings/CommunitySettingsSection.tsx:107
 msgid "View on GitHub"
@@ -1567,6 +3528,28 @@ msgstr "Открыть на GitHub"
 #: src/components/settings/VoiceInputSettingsSection.tsx:122
 msgid "Voice input"
 msgstr "Голосовой ввод"
+
+#: src/components/promptbox/FailedVoiceRecordings.tsx:48
+#: src/components/promptbox/FailedVoiceRecordings.tsx:58
+msgid "Voice input failed"
+msgstr "Не удалось распознать голосовой ввод"
+
+#: src/components/promptbox/MicrophonePreferencesPopoverContent.tsx:23
+#: src/components/promptbox/MicrophonePreferencesPopoverContent.tsx:24
+msgid "Voice preferences"
+msgstr "Настройки голоса"
+
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:158
+msgid "Waiting for"
+msgstr "Ожидает"
+
+#: src/components/dialogs/AddMachineDialog.tsx:474
+msgid "Waiting for it to connect…"
+msgstr "Ждём подключения…"
+
+#: src/components/dialogs/AddMachineDialog.tsx:604
+msgid "Waiting for the machine to connect…"
+msgstr "Ждём подключения машины…"
 
 #: src/components/settings/CommunitySettingsSection.tsx:71
 msgid "Walk through connecting an agent, adding projects, plugins, and devices again."
@@ -1580,7 +3563,12 @@ msgstr "веб"
 msgid "Web"
 msgstr "Веб"
 
-#: src/views/SettingsView.tsx:975
+#. placeholder {0}: row.description
+#: src/components/promptbox/banner/ThreadBackgroundCommandsCard.tsx:154
+msgid "What {0} is doing"
+msgstr "Что делает {0}"
+
+#: src/views/SettingsView.tsx:978
 msgid "What Enter does in the prompt box while the thread runs."
 msgstr "Что делает Enter в поле ввода, пока тред выполняется."
 
@@ -1588,13 +3576,41 @@ msgstr "Что делает Enter в поле ввода, пока тред вы
 msgid "When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi)."
 msgstr "Если в неактивном треде накопилось не менее 100 тысяч токенов и срок действия кеша запроса истёк, BB предложит сжать контекст перед отправкой следующего сообщения. Работает с провайдерами, которые поддерживают сжатие, например Claude Code и Pi."
 
-#: src/views/SettingsView.tsx:939
+#: src/views/SettingsView.tsx:942
 msgid "When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {exampleHref} → {rewrittenHref}"
 msgstr "Когда настройка включена, localhost-адреса переписываются на тот же хост или IP-адрес, по которому вы открываете BB. Например: {exampleHref} → {rewrittenHref}"
 
 #: src/core-contributions/thread-actions.ts:81
 msgid "When stuck"
 msgstr "При затруднении"
+
+#: src/components/dialogs/AddMachineDialog.tsx:651
+msgid "Windows"
+msgstr "Windows"
+
+#: src/lib/project-path-validation-copy.ts:13
+msgid "Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo."
+msgstr "Сетевые пути Windows не поддерживаются. Подключите сетевую папку как диск и укажите путь вида C:\\Users\\me\\repo."
+
+#: src/components/pickers/ProjectSelector.tsx:126
+msgid "Work in a project"
+msgstr "Работать в проекте"
+
+#: src/components/promptbox/banner/ThreadWorkflowCard.tsx:96
+msgid "Workflow"
+msgstr "Рабочий процесс"
+
+#: src/components/promptbox/banner/ThreadWorkflowCard.tsx:106
+msgid "Workflow: {name}"
+msgstr "Рабочий процесс: {name}"
+
+#: src/components/promptbox/banner/ThreadWorkflowStack.tsx:51
+msgid "Workflows"
+msgstr "Рабочие процессы"
+
+#: src/components/promptbox/banner/ThreadPromptContextBanner.tsx:200
+msgid "Working"
+msgstr "Работает"
 
 #: src/components/settings/settings-search.ts:123
 msgid "worktree"
@@ -1604,7 +3620,19 @@ msgstr "worktree"
 msgid "Worktree"
 msgstr "Рабочие деревья Git"
 
+#: src/components/pickers/ModelReasoningMenu.tsx:297
+msgid "XHigh"
+msgstr "Очень выс."
+
 #: src/views/SettingsView.tsx:260
 #: src/views/SettingsView.tsx:278
 msgid "Yellow"
 msgstr "Жёлтый"
+
+#: src/lib/relative-time.ts:29
+msgid "Yesterday"
+msgstr "Вчера"
+
+#: src/views/SettingsView.tsx:550
+msgid "Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb."
+msgstr "Браузер заблокировал доступ к bb на этом устройстве. Разрешите этому сайту доступ к локальной сети в настройках браузера и перезагрузите bb."

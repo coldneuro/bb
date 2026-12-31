@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro";
+import type { Translate } from "@/i18n/translate";
 import type { Host } from "@bb/domain";
 import { HOST_DAEMON_PROTOCOL_VERSION } from "@bb/host-daemon-contract/protocol";
 
@@ -26,9 +28,14 @@ export function hostUpdateIsStalled(host: Host, now: number): boolean {
   );
 }
 
-export function formatHostUpdateStatus(host: Host): string | null {
+export function formatHostUpdateStatus(
+  host: Host,
+  translate: Translate,
+): string | null {
   if (!hostNeedsUpdate(host)) {
     return null;
   }
-  return `Needs update · daemon protocol ${host.lastRejectedProtocolVersion} · server protocol ${HOST_DAEMON_PROTOCOL_VERSION}`;
+  return translate(
+    msg`Needs update · daemon protocol ${String(host.lastRejectedProtocolVersion)} · server protocol ${HOST_DAEMON_PROTOCOL_VERSION}`,
+  );
 }

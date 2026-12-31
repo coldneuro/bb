@@ -1,3 +1,4 @@
+import { i18n } from "@/i18n/i18n";
 import {
   PERSONAL_PROJECT_ID,
   type ProjectSource,
@@ -207,6 +208,7 @@ describe("resolveNewThreadProjectDefaultsState", () => {
 
 describe("resolveNewThreadSubmitDisabledReason", () => {
   const readyState = {
+    translate: i18n._.bind(i18n),
     environmentProviderInputsBlocker: null,
     environmentSetupRequiredReason: null,
     isCopyingAttachments: false,

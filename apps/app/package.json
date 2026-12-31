@@ -16,6 +16,7 @@
     "lint": "oxlint src vite.config.ts vite.dev.config.ts vite.profiling.config.ts vite-bundle-stats.ts vite-font-preload.ts vite-split-prefetch.ts vite-forkable-plugin-paths.ts vite-shared-ui-seam.ts vite-core-plugin-sdk-app.ts vite-react-compiler.ts vite-journey-chunks.ts vite-plugin-zod-runtime.ts vite-lingui-macro.ts && node scripts/i18n-catalog-gate.mjs",
     "i18n:extract": "lingui extract --clean",
     "i18n:gate": "node scripts/i18n-catalog-gate.mjs",
+    "i18n:baseline": "node scripts/i18n-untranslated-strings.mjs --update && oxfmt locales/untranslated-baseline.json",
     "typecheck": "tsrs --noEmit && tsrs --noEmit -p tsconfig.node.json",
     "lint:type-aware": "oxlint -c ../../.oxlintrc.type-aware.json",
     "test": "node scripts/generate-pwa-icons.mjs --check && vitest run --config vitest.config.ts",
